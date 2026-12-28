@@ -6,9 +6,8 @@
 [4] Eight hours.
 [5] And one more thing to know.
 [6] Not every tubing makes the same drop. Look at the pack it came in. It tells you how many drops make one milliliter. Ours says fifteen.
-[7] Now let's see.
-[8] Thirty one drops in a minute. That's about one drop every two seconds. And it's always a whole number, because nobody has ever seen half a drop.
-[9] Now imagine you have the small one, the microdrip, for a child. Let's change the tubing.
-[10] This one needs sixty drops to make a milliliter.
-[11] One hundred twenty five. And here's a little gift. With this tubing, the drops in a minute and the milliliters in an hour are always the same number. You can check it in your head.
+[7] Thirty one drops in a minute. That's about one drop every two seconds. And it's always a whole number, because nobody has ever seen half a drop.
+[8] Now imagine you have the small one, the microdrip, for a child. Let's change the tubing.
+[9] This one needs sixty drops to make a milliliter.
+[10] One hundred twenty five. And here's a little gift. With this tubing, the drops in a minute and the milliliters in an hour are always the same number. You can check it in your head.
 [z] Then you stand there, you look at the chamber, and you count. Check it again after fifteen minutes, because patients move their arms. There's a counter for this in the tools, and I'll show you later.

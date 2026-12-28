@@ -38,7 +38,7 @@ function renderThemeStudio() {
 
 const CL_TABS = [["Outfit", "outfit"], ["Hat & hair", "hat"], ["Glasses", "glasses"], ["Mask", "mask"], ["Animation", "move"]];
 const CL_CROP = { hat: "3 0 21 16", glasses: "8 6 13 9", mask: "5 4 17 13" };
-const CL_AN = [["own", "Nurse"], ["duck", "Duck"], ["goat", "Goat"], ["cat", "Cat"]];
+const CL_AN = [["own", "Doctor"], ["duck", "Duck"], ["goat", "Goat"], ["cat", "Cat"]];
 const clFirst = a => { const s = PB.dK.skin.find(x => x[4] && x[4].animal === a); return s ? s[0] : PB.dT.skin; };
 function clThumb(t, id) {
   if (t === "animal" && id === "own") return `<span class="st88-ic">${duckSVG(settings.buddy.v, "cts")}</span>`;

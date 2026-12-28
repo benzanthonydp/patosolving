@@ -47,7 +47,7 @@ function stateOf(r) {
   return b && TYPED[b.code] && !(r.alerts || []).some(a => HOLDS[a.code]) ? "typed" : "hold";
 }
 const holdOf = r => { const a = (r.alerts || []).find(x => HOLDS[x.code]), h = HOLDS[a ? a.code : "SAFETY_HALT"]; return h.map(s => s.replace("{cap}", settings.ivCatchupCapPct)); };
-const nice = s => String(s == null ? "" : s).replace(/m\^2/g, "m²").replace(/\bPaCO2\b/g, "PaCO₂").replace(/ x /g, " × ").replace(/ ?-> ?/g, " → ").replace(/<=/g, "≤").replace(/>=/g, "≥").replace(/\bsqrt\(/g, "√(").replace(/\bMg[S]O4\b/g, "magnesium sulfate").replace(/(\d) ([CF])\b/g, "$1 °$2").replace(/ \((?:WITHIN LIMIT|UNSAFE)\)/, "").replace(/\b\d{4}-\d\d-\d\d\b/g, dayTx);
+const nice = s => String(s == null ? "" : s).replace(/ ?\((?:V\d\d|M-\d)[^)]*\)/g, "").replace(/\b(?:Pass \d+ )?V\d\d[A-Z]?\d?(?:-REV)?:? ?/g, "").replace(/m\^2/g, "m²").replace(/\bPaCO2\b/g, "PaCO₂").replace(/ x /g, " × ").replace(/ ?-> ?/g, " → ").replace(/<=/g, "≤").replace(/>=/g, "≥").replace(/\bsqrt\(/g, "√(").replace(/\bMg[S]O4\b/g, "magnesium sulfate").replace(/(\d) ([CF])\b/g, "$1 °$2").replace(/ \((?:WITHIN LIMIT|UNSAFE)\)/, "").replace(/\b\d{4}-\d\d-\d\d\b/g, dayTx);
 const uTx = u => ({ C: "°C", F: "°F" })[u] || nice(u);
 const unitR = r => r.unit && !(/[A-Za-z]/.test(r.primaryDisplay) && r.primaryDisplay.includes(r.unit)) ? uTx(r.unit) : ""; /* some answers have the unit in them already */
 /* the answer: one number, or a few with a name each */
@@ -68,21 +68,21 @@ let C = null; /* the open calculator. id, i: what is typed, f: the lit box, r: t
 const freshC = id => { const i = newInputs(id); C = { id, i, f: "", r: null, bad: "" }; C.f = boxesOf(id, i).find(k => i[k] === "") || boxesOf(id, i)[0] || rowKeys(id, i)[0] || ""; if (!C.f) C.r = PatoMath.solveCalculator(id, inputsFor(id, i), policy()); }; /* nothing to fill in (a known fluid): the answer is there at once */
 function openCalc(id) {
   freshC(id); appSt.recentCalcs = [id, ...appSt.recentCalcs.filter(x => x !== id)].slice(0, 8); saveSt();
-  if (isSplit() && (tab === "dose" || tab === "iv") && TAB_OF[id] === tab) { paneIn(); return; } go("calc");
+  if (isSplit() && isList(tab) && TAB_OF[id] === tab) { paneIn(); return; } go("calc");
 }
 const paneIn = () => { const p = $("#cp-pane"), l = $("#grp-rows"); if (!p) { showScreen(); return; } p.innerHTML = cpHTML(); l.querySelectorAll("[data-calc]").forEach(b => { const on = b.dataset.calc === C.id; b.classList.toggle("sel", on); if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); scrollTo(0, 0); waveEl(p); };
-const nameBtn = id => `<button type="button" class="sv-nm" id="cp-name" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(F[id].t)}. Others in ${GRP_OF[id][1]}"><b>${esc(F[id].t)}</b>${ico(IC.down, 16)}</button>`;
-const cpTools = id => `<button type="button" class="iconbtn sv-pin${pins.some(g => g[1].includes(id)) ? " on" : ""}" id="cp-pin" aria-haspopup="menu" aria-expanded="false" aria-label="Pin to a group">${ico(IC.pin, 20)}</button><button type="button" class="iconbtn" id="cp-again" aria-label="Start again">${ico(IC.redo, 20)}</button>`;
+const nameBtn = id => `<button type="button" class="sv-nm" id="cp-name" aria-haspopup="dialog" aria-label="${esc(F[id].t)}. Others in ${GRP_OF[id][1]}"><b>${esc(F[id].t)}</b>${ico(IC.down, 16)}</button>`;
+const cpTools = id => `<button type="button" class="iconbtn sv-pin${pinIn(id) ? " on" : ""}" id="cp-pin" aria-haspopup="dialog" aria-label="Pin to a group">${ico(IC.pin, 20)}</button><button type="button" class="iconbtn" id="cp-again" aria-label="Start again">${ico(IC.redo, 20)}</button>`;
 function renderCalc() {
   const id = C.id; if (isSplit()) { childBar(TNAME[TAB_OF[id]]); V().innerHTML = `<div class="nx-split"><div class="nx-l">${listHTML(TAB_OF[id], id)}</div><div class="nx-r" id="cp-pane">${cpHTML()}</div></div>`; const l = $(".nx-l"), e = l.querySelector(".sel"); if (e) l.scrollTop = Math.max(0, e.offsetTop - l.offsetTop - l.clientHeight / 2); return; }
   bar(backBtn() + nameBtn(id), cpTools(id)); V().innerHTML = cpHTML();
 }
-const cpHTML = () => { const id = C.id, one = layNow === "one", k = hasPad(); return `<div class="sv-cp${k ? "" : " nopad"}">${isSplit() ? `<div class="sv-hd">${nameBtn(id)}<span>${cpTools(id)}</span></div>` : ""}<div class="sv-m">${ansHTML()}${eqHTML()}${rowsHTML()}${chHTML()}</div>${!one && k ? `<div class="sv-k">${padHTML()}</div>` : ""}</div>`; };
+const cpHTML = () => { const id = C.id, one = layNow === "one", k = hasPad(); return `<div class="sv-cp${k ? "" : " nopad"}">${isSplit() ? `<div class="sv-hd">${nameBtn(id)}<span>${cpTools(id)}</span></div>` : ""}<div class="sv-m">${ansHTML()}${modeHTML()}${eqHTML()}${rowsHTML()}${chHTML()}</div>${!one && k ? `<div class="sv-k">${padHTML()}</div>` : ""}</div>`; };
 const hasPad = () => C && boxesOf(C.id, C.i).some(k => /num|time/.test(kindOf(C.id, k, C.i)));
 /* only the parts that changed are drawn again, so a box that is typed in keeps its place */
 function cpDraw(all) {
   if (!C || !$(".sv-cp")) return; if (all) { const p = $("#cp-pane"), y = scrollY; if (p) p.innerHTML = cpHTML(); else V().innerHTML = cpHTML(); drawPad(); scrollTo(0, y); return; }
-  $(".sv-ans").outerHTML = ansHTML(); const e = $(".sv-eq"); if (e) e.outerHTML = eqHTML(); const w = $(".sv-rowsb"); if (w) w.outerHTML = rowsHTML(); padLit();
+  $(".sv-ans").outerHTML = ansHTML(); const e = $(".sv-nb"); if (e) e.outerHTML = eqHTML(); const w = $(".sv-rowsb"); if (w) w.outerHTML = rowsHTML(); drawPad();
 }
 
 /* the answer, or the HOLD card in its place. The number of a HOLD is not here, not in the copied text, not in the log and not read aloud: only in the Steps */
@@ -96,44 +96,57 @@ function ansHTML() {
     return box(`${p ? `<dl class="sv-parts">${p.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>` : `<div class="sv-n${t.length > 9 ? " l" : ""}${t.length > 20 ? " xl" : ""}"><b>${esc(t)}</b>${unitR(r) ? `<span>${esc(unitR(r))}</span>` : ""}</div>`}${sec.length ? `<small class="sv-sec">${sec.map(esc).join("<br>")}</small>` : ""}${n.slice(0, 2).map(a => `<p class="sv-note">${ico(a.tier === "critical" ? IC.shield : IC.alert, 16)}<span>${esc(NOTES_[a.code])}</span></p>`).join("")}<div class="sv-acts"><button type="button" class="btn" data-do="steps">${ico(IC.steps, 17)}<span>Steps</span>${n.length > 2 ? `<small>+${n.length - 2}</small>` : ""}</button><button type="button" class="btn ghost" data-do="copy">${ico(IC.cp, 16)}<span>Copy</span></button></div>`);
   }
   const m = rk.length ? rk.filter(k => C.i[k] !== "").length : 0, any = boxesOf(id, C.i).some(k => C.i[k] !== "" && !(KEEP[id] || []).includes(k)) || m > 0;
-  return box(`<h2>${esc(F[id].q)}</h2>${C.bad ? `<p class="sv-miss">${esc(C.bad)}</p>` : any ? `<p>${rk.length ? `${m} of ${rk.length} picked` : missing(id, C.i) ? "Fill in the boxes" : "Now press ="}</p>` : `<button type="button" class="nx-link" id="cp-try" data-do="example">Try an example</button>`}`);
+  return box(`<h2>${esc(F[id].q)}</h2>${rk.length ? "" : '<div class="sv-n wait" aria-hidden="true"><b>–</b></div>'}${C.bad ? `<p class="sv-miss">${esc(C.bad)}</p>` : any ? `<p class="sv-go1">${rk.length ? `${m} of ${rk.length} picked` : missing(id, C.i) ? "Fill in the boxes" : "Tap ="}</p>` : `<button type="button" class="nx-link" id="cp-try" data-do="example">Try an example</button>`}`);
 }
 
-/* the formula, with boxes to fill */
+/* the formula in words. Each name turns into the number that is typed */
 const opTx = s => `<span class="sv-op">${esc(s)}</span>`;
-function boxHTML(k) {
-  const { id, i } = C, kd = kindOf(id, k, i), u = unitOf(id, k, i), v = i[k], opt = canSkip(id, k, i), on = C.f === k, l = lblOf(id, k), shown = kd === "date" ? (v ? dayTx(v) : "Choose") : kd === "pick" ? wordOf(id, k, v) : v;
-  const u2 = u.k ? `<button type="button" class="sv-u" data-u="${u.k}" aria-haspopup="menu" aria-expanded="false" aria-label="Unit of ${esc(l)}, ${esc(u.v)}">${esc(uTx(u.v))}${ico(IC.down, 12)}</button>` : u.v && kd !== "date" ? `<span class="sv-u">${esc(uTx(u.v))}</span>` : "";
-  return `<span class="sv-box${on ? " on" : ""}${C.bad && C.f === k ? " need" : ""}${kd === "date" ? " wide" : ""}"><button type="button" class="sv-b" data-${kd === "pick" ? "c" : "b"}="${k}"${kd === "pick" ? ' aria-haspopup="menu" aria-expanded="false"' : ` aria-pressed="${on}"`} aria-label="${esc(l)}${v ? ", " + esc(shown) + (u.v ? " " + esc(u.v) : "") : opt ? ", you may skip it" : ", empty"}"><small>${esc(l)}</small><b${v === "" ? ' class="no"' : ""}>${v !== "" || kd !== "num" && kd !== "time" ? esc(shown) : on ? '<i class="sv-cur"></i>' : opt ? "skip" : "–"}</b></button>${u2}</span>`;
-}
-const tokHTML = t => Array.isArray(t) ? `<span class="sv-fr"><span>${partHTML(t[0])}</span><i></i><span>${partHTML(t[1])}</span></span>` : defOf(C.id, t) ? boxHTML(t) : opTx(t);
-/* a sign stays with the box after it, so no line ends with a loose × */
+const shown = k => { const v = C.i[k], kd = kindOf(C.id, k, C.i); return v === "" ? "" : kd === "date" ? dayTx(v) : kd === "pick" ? wordOf(C.id, k, v) : v; };
+const tokTx = k => { const v = shown(k), u = uTx(unitOf(C.id, k, C.i).v || ""); return `<span class="sv-t${v ? " in" : ""}${C.f === k ? " on" : ""}">${v ? `<b>${esc(v)}</b>${u ? ` ${esc(u)}` : ""}` : esc(lblOf(C.id, k))}</span>`; };
+const tokHTML = t => Array.isArray(t) ? `<span class="sv-fr"><span>${partHTML(t[0])}</span><i></i><span>${partHTML(t[1])}</span></span>` : defOf(C.id, t) ? tokTx(t) : opTx(t);
+/* a sign stays with the name after it, so no line ends with a loose × */
 const lineHTML = l => l.map((t, n) => { const op = x => typeof x === "string" && !defOf(C.id, x); return op(t) && n + 1 < l.length ? "" : n && op(l[n - 1]) ? `<span class="sv-g">${tokHTML(l[n - 1])}${tokHTML(t)}</span>` : tokHTML(t); }).join("");
 const partHTML = p => Array.isArray(p) ? p.map(tokHTML).join("") : tokHTML(p);
+/* one row for each number: its name, what is typed, its unit */
+function boxHTML(k) {
+  const { id, i } = C, kd = kindOf(id, k, i), u = unitOf(id, k, i), v = shown(k), opt = canSkip(id, k, i), on = C.f === k, l = lblOf(id, k), pick = kd === "pick" || kd === "date";
+  const u2 = u.k ? `<button type="button" class="sv-u" data-u="${u.k}" aria-haspopup="dialog" aria-label="Unit of ${esc(l)}, ${esc(u.v)}">${esc(uTx(u.v))}${ico(IC.down, 13)}</button>` : `<span class="sv-u">${u.v && kd !== "date" ? esc(uTx(u.v)) : pick ? ico(IC.down, 15) : ""}</span>`;
+  return `<div class="sv-box${on ? " on" : ""}${C.bad && on ? " need" : ""}"><button type="button" class="sv-b" data-${kd === "pick" ? "c" : "b"}="${k}"${kd === "pick" ? ' aria-haspopup="dialog"' : ` aria-pressed="${on}"`} aria-label="${esc(l)}${v ? ", " + esc(v) + (u.v ? " " + esc(u.v) : "") : opt ? ", you may skip it" : ", empty"}"><small>${esc(l)}</small><b${v === "" ? ' class="no"' : ""}>${v !== "" ? esc(v) : ""}${on && !pick ? '<i class="sv-cur"></i>' : v === "" ? pick ? "Choose" : opt ? "skip" : "–" : ""}</b></button>${u2}</div>`;
+}
 function eqHTML() {
-  const { id, i } = C, l = lines(id, i), m = moreOf(id, i); if (!l.length && !F[id].drug) return "";
+  const { id, i } = C, l = lines(id, i), m = boxesOf(id, i).filter(k => keysIn(id, moreOf(id, i)).includes(k)), bx = boxesOf(id, i).filter(k => !m.includes(k)); if (!l.length) return "";
   const h = val(F[id].hint, i);
-  return `<section class="sv-eq" aria-label="Formula">${l.map(x => `<div class="sv-ln">${lineHTML(x)}</div>`).join("")}${m.length ? `<div class="sv-more"><small>If you have it</small>${m.map(x => `<div class="sv-ln">${lineHTML(x)}</div>`).join("")}</div>` : ""}${h ? `<p class="sv-hint">${esc(h)}</p>` : ""}</section>`;
+  const uw = Math.max(...boxesOf(id, i).map(k => { const u = unitOf(id, k, i); return uTx(u.v || "").length + (u.k ? 2.4 : 0); })); /* the units are one column, as wide as the longest */
+  return `<section class="sv-eq sv-nb" style="--uw:${uw}"><div class="sv-fm" role="img" aria-label="Formula">${(l.length > 1 ? l.filter(x => x.length > 1 || Array.isArray(x[0])) : l).map(x => `<div class="sv-ln">${lineHTML(x)}</div>`).join("")}</div>${bx.map(boxHTML).join("")}${m.length ? `<p class="sv-if">If you have it</p>${m.map(boxHTML).join("")}` : ""}${h ? `<p class="sv-hint">${esc(h)}</p>` : ""}</section>`;
 }
 /* scores: one row for each sign */
 function rowsHTML() {
   const { id, i } = C, l = rowKeys(id, i); if (!l.length) return "";
-  return `<section class="agroup sv-rowsb">${l.map(k => { const o = rowsOf(id, k, i).find(x => x[0] === i[k]); return `<button type="button" class="arow-btn${C.f === k && !o ? " on" : ""}" data-r="${k}" aria-haspopup="menu" aria-expanded="false"><span class="am"><b>${esc(lblOf(id, k))}</b><small>${o ? esc(o[2]) : "Choose"}</small></span><span class="rval">${o ? `<b>${o[1]}</b>` : ""}${ico(IC.down, 16)}</span></button>`; }).join("")}</section>`;
+  return `<section class="agroup sv-rowsb">${l.map(k => { const o = rowsOf(id, k, i).find(x => x[0] === i[k]); return `<button type="button" class="arow-btn${C.f === k && !o ? " on" : ""}" data-r="${k}" aria-haspopup="dialog"><span class="am"><b>${esc(lblOf(id, k))}</b><small>${o ? esc(o[2]) : "Choose"}</small></span><span class="rval">${o ? `<b>${o[1]}</b>` : ""}${ico(IC.down, 16)}</span></button>`; }).join("")}</section>`;
 }
-/* the choices under the formula, and the name of the medicine */
+/* a choice that changes the boxes comes first, the others come after them with the name of the medicine */
+const isMode = k => { const { id, i } = C, sig = j => JSON.stringify([boxesOf(id, j), rowKeys(id, j), lines(id, j)]), now = sig(i); return optsOf(id, k, i).some(v => { const j = Object.assign({}, i); setIn(id, j, k, v); return sig(j) !== now; }); };
+const chRow = k => `<div class="sv-box"><button type="button" class="sv-b" data-c="${k}" aria-haspopup="dialog"><small>${esc(lblOf(C.id, k))}</small><b>${esc(wordOf(C.id, k, C.i[k]))}</b></button><span class="sv-u">${ico(IC.down, 15)}</span></div>`;
+const modeHTML = () => { const l = chOf(C.id, C.i).filter(isMode); return l.length ? `<section class="sv-eq sv-md">${l.map(chRow).join("")}</section>` : ""; };
 function chHTML() {
-  const { id, i } = C, l = chOf(id, i); if (!l.length && !F[id].drug) return "";
-  return `<div class="sv-ch">${l.map(k => `<button type="button" class="sv-c" data-c="${k}" aria-haspopup="menu" aria-expanded="false"><span><small>${esc(lblOf(id, k))}</small><b>${esc(wordOf(id, k, i[k]))}</b></span>${ico(IC.down, 15)}</button>`).join("")}${F[id].drug ? `<label class="sv-c sv-dr"><span><small>Medicine name</small><input type="text" id="cp-drug" value="${esc(i.drugName)}" placeholder="Not needed" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false"></span></label>` : ""}</div>`;
+  const { id, i } = C, l = chOf(id, i).filter(k => !isMode(k)); if (!l.length && !F[id].drug) return "";
+  return `<section class="sv-eq sv-ch2">${l.map(chRow).join("")}${F[id].drug ? `<label class="sv-box sv-dr"><small>Medicine name</small><input type="text" id="cp-drug" value="${esc(i.drugName)}" placeholder="Not needed" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false"></label>` : ""}</section>`;
 }
 
-/* ---------- the keypad: always in the same place */
-const KEYS = [["7"], ["8"], ["9"], ["del", IC.del, "Delete", "fn"], ["4"], ["5"], ["6"], ["C", "C", "Clear this box", "fn"], ["1"], ["2"], ["3"], ["next", "Next", "Next box", "fn"], ["."], ["0"], ["00"], ["=", "=", "Solve", "eq"]];
-const padHTML = () => { const t = C && C.f && tab !== "run" && tab !== "conv" && kindOf(C.id, C.f, C.i) === "time"; return `<div class="sv-pad" role="group" aria-label="Keypad">${KEYS.map(([k, l, a, c]) => { const x = k === "." && t ? ":" : l || k; return `<button type="button" class="sv-key${c ? " " + c : ""}" data-k="${k}"${a ? ` aria-label="${a}"` : ""}>${k === "del" ? ico(l, 21) : x}</button>`; }).join("")}</div>`; };
+/* ---------- the keypad: it slides up when a number is asked, and down when the answer is there. The tall key says Next while a box is empty, then = */
+const KEYS = [["7"], ["8"], ["9"], ["del", IC.del, "Delete", "fn"], ["4"], ["5"], ["6"], ["C", "C", "Clear this box", "fn"], ["1"], ["2"], ["3"], ["=", "=", "Solve", "eq"], ["."], ["0"], ["00"]];
+const padKeys = (l, t) => `<div class="sv-pad" role="group" aria-label="Keypad">${l.map(([k, w, a, c]) => `<button type="button" class="sv-key${c ? " " + c : ""}" data-k="${k}"${a ? ` aria-label="${a}"` : ""}>${k === "del" ? ico(w, 21) : k === "." && t ? ":" : w || k}</button>`).join("")}</div>`;
+const padHTML = () => padKeys(KEYS, C && C.f && kindOf(C.id, C.f, C.i) === "time");
+const padUp = () => tab === "calc" ? !!C && !!C.f && hasPad() && /num|time/.test(kindOf(C.id, C.f, C.i)) : tab === "run" ? runPad() : tab === "conv" || tab === "math";
+let padT = null;
 function drawPad() {
-  const p = $("#pad"), h = layNow !== "one" ? "" : tab === "calc" ? hasPad() ? padHTML() : "" : tab === "run" ? runPad() ? runPadHTML() : "" : tab === "conv" ? convPad() : tab === "math" ? mathPad() : "", on = !!h; p.hidden = !on; HTML.classList.toggle("has-pad", on);
-  if (on) { p.innerHTML = h; HTML.style.setProperty("--padh", p.offsetHeight + "px"); } padLit();
+  const p = $("#pad"), on = layNow === "one" && padUp(), h = on ? tab === "calc" ? padHTML() : tab === "run" ? runPadHTML() : tab === "conv" ? convPad() : mathPad() : "", was = HTML.classList.contains("has-pad"), up = on && !!h;
+  if (up) { if (p._h !== h || !was) { p.innerHTML = p._h = h; } p.hidden = false; HTML.style.setProperty("--padh", p.offsetHeight + "px"); }
+  if (up !== was) { HTML.classList.toggle("has-pad", up); if (padT) { padT.onfinish = null; padT.cancel(); padT = null; } if (animOn() && (up || p.innerHTML)) { padT = p.animate([{ translate: up ? "0 105%" : "0 0" }, { translate: up ? "0 0" : "0 105%" }], { duration: up ? 340 : 240, easing: up ? "cubic-bezier(.22,1,.36,1)" : "cubic-bezier(.4,0,1,1)", fill: up ? "none" : "forwards" }); padT.onfinish = () => { if (!HTML.classList.contains("has-pad")) { p.hidden = true; p._h = p.innerHTML = ""; } padT.cancel(); padT = null; }; } else if (!up) { p.hidden = true; p._h = p.innerHTML = ""; } }
+  padLit();
 }
-function padLit() { const e = document.querySelector('.sv-key[data-k="="]'); if (e && C && tab !== "run") e.classList.toggle("lit", !C.r && !missing(C.id, C.i)); }
+/* Next while another box is empty, = when all are filled */
+function padLit() { const e = document.querySelector(".sv-pad .sv-key.eq"); if (!e || !C || tab === "run" || tab === "math") return; const m = missing(C.id, C.i), nx = [...rowKeys(C.id, C.i), ...boxesOf(C.id, C.i)].some(k => k !== C.f && C.i[k] === "" && !canSkip(C.id, k, C.i)); e.dataset.k = nx ? "next" : "="; e.textContent = nx ? "Next" : "="; e.setAttribute("aria-label", nx ? "Next box" : "Solve"); e.classList.toggle("lit", !C.r && !m); }
 const setF = k => { C.f = k; C.bad = ""; const p = $(".sv-pad"), t = p && p.querySelector('[data-k="."]'); if (t) t.textContent = k && kindOf(C.id, k, C.i) === "time" ? ":" : "."; };
 function edited() { C.r = null; C.bad = ""; }
 function pressKey(k) {
@@ -157,27 +170,28 @@ function solve(quiet) {
   cpDraw(); scrollTo({ top: 0, behavior: animOn() ? "smooth" : "auto" }); const a = $(".sv-ans"); if (a && animOn()) a.animate([{ opacity: .2, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 320 / rate, easing: "cubic-bezier(.22,1,.36,1)" });
 }
 
-/* ---------- menus: units, choices, rows, dates */
-const pickMenu = (b, k, l, cur, fn) => openGooeyMenu(b, l.map(([v, t, m]) => ({ grp: k, label: t, meta: m == null ? "" : m, on: v === cur, fn: () => { closeGooeyMenu(); fn(v); } })), { preferDown: true });
-function openBox(k, b) {
-  const { id, i } = C, kd = kindOf(id, k, i); b = b || document.querySelector(`.sv-cp [data-c="${k}"],.sv-cp [data-b="${k}"],.sv-cp [data-r="${k}"]`); if (!b) return;
+/* ---------- choices: units, rows, dates. All of them slide up */
+function openBox(k) {
+  const { id, i } = C, kd = kindOf(id, k, i);
   if (kd === "date") { openDate(k); return; }
-  if (kd === "pick") pickMenu(b, k, optsOf(id, k, i).map(v => [v, k === "dropFactor" ? v + " gtt/mL" : wordOf(id, k, v)]), i[k], v => { choose(k, v); });
+  if (kd === "pick") chSheet(k);
 }
+/* a pick is never half done, so the answer comes by itself when nothing is missing. A typed number waits for = */
+const picked = () => { if (C && !missing(C.id, C.i)) solve(true); };
 function choose(k, v) {
-  const { id, i } = C, had = !!C.r; if (i[k] === v) return; setIn(id, i, k, v); edited(); buzz(10); const l = [...rowKeys(id, i), ...boxesOf(id, i)]; if (!l.includes(C.f) || C.f === k) C.f = missing(id, i) || l[0] || "";
-  if (!missing(id, i) && (rowKeys(id, i).length || !boxesOf(id, i).length || had)) { cpDraw(true); solve(true); } else { cpDraw(true); } /* a new choice under an answer solves it again, because nothing typed changed */
+  const { id, i } = C; if (i[k] === v) return; setIn(id, i, k, v); edited(); buzz(10); const l = [...rowKeys(id, i), ...boxesOf(id, i)]; if (!l.includes(C.f) || C.f === k) C.f = missing(id, i) || l[0] || "";
+  cpDraw(true); picked();
 }
-const chMenu = (b, k) => { const { id, i } = C; pickMenu(b, k, optsOf(id, k, i).map(v => [v, k === "dropFactor" ? v + " gtt/mL" : uTx(wordOf(id, k, v))]), i[k], v => choose(k, v)); };
-const rowMenu = (b, k) => { const { id, i } = C; pickMenu(b, k, rowsOf(id, k, i).map(x => [x[0], x[2], String(x[1])]), i[k], v => choose(k, v)); };
-function nameMenu(b) { const g = GRP_OF[C.id]; openGooeyMenu(b, [{ hdr: g[1] }, ...g[2].map(id => ({ grp: "n", label: F[id].t, on: id === C.id, fn: () => { closeGooeyMenu(); if (id !== C.id) swapCalc(id); } }))], { preferDown: true }); }
+const chSheet = k => { const { id, i } = C; pickSheet(lblOf(id, k), optsOf(id, k, i).map(v => [v, k === "dropFactor" ? v + " gtt/mL" : uTx(wordOf(id, k, v))]), i[k], v => choose(k, v)); };
+const rowSheet = k => { const { id, i } = C; pickSheet(lblOf(id, k), rowsOf(id, k, i).map(x => [x[0], x[2], String(x[1])]), i[k], v => choose(k, v)); };
+const nameSheet = () => { const g = GRP_OF[C.id]; pickSheet(g[1], g[2].map(id => [id, F[id].t]), C.id, id => { if (id !== C.id) swapCalc(id); }); };
 /* another one of the same group: the page stays, only what is in it changes */
 function swapCalc(id) { freshC(id); appSt.recentCalcs = [id, ...appSt.recentCalcs.filter(x => x !== id)].slice(0, 8); saveSt(); if (tab === "calc") { showScreen(); scrollTo(0, 0); waveRun(); } else paneIn(); }
 function startAgain() { const o = C, any = JSON.stringify(o.i) !== JSON.stringify(newInputs(o.id)); if (!any && !o.r) { toast("It is already empty"); return; } freshC(o.id); buzz(14); cpDraw(true); scrollTo(0, 0); waveEl($(".sv-m")); islandPush("Cleared", { onUndo: () => { if (C && C.id === o.id) { C = o; cpDraw(true); } } }); }
 /* examples come from the math part, without its numbers for the testers */
 const exName = s => s.replace(/\s*\(([^()]*?)[,\s]*\bV\d+[^()]*\)/g, (_, a) => a.trim() ? ` (${a.trim()})` : "").replace(/\bTrap\b/g, "").replace(/\b(BLOCK|Hold Gate|Fwd|Rev|TB)\b/g, "").replace(/ -> /g, " to ").replace(/>=/g, "≥").replace(/\s{2,}/g, " ").replace(/\s+\)/g, ")").trim();
-function fillEx(p) { const { id } = C, i = newInputs(id); Object.keys(p.inputs).forEach(k => { if (defOf(id, k)) i[k] = String(p.inputs[k]); }); C.i = i; C.f = ""; C.r = null; C.bad = ""; cpDraw(true); if (rowKeys(id, i).length || !boxesOf(id, i).length) solve(true); }
-function example(b) { const l = PatoMath.getCalculator(C.id).presets; if (l.length < 2) { fillEx(l[0]); return; } openGooeyMenu(b, [{ hdr: "Examples" }, ...l.map(p => ({ label: exName(p.label), fn: () => { closeGooeyMenu(); fillEx(p); } }))], { preferDown: true }); }
+function fillEx(p) { const { id } = C, i = newInputs(id); Object.keys(p.inputs).forEach(k => { if (defOf(id, k)) i[k] = String(p.inputs[k]); }); C.i = i; C.f = boxesOf(id, i).filter(k => /num|time/.test(kindOf(id, k, i)) && i[k] !== "").pop() || ""; C.r = null; C.bad = ""; cpDraw(true); if (!C.f || rowKeys(id, i).length) picked(); }
+function example() { const l = PatoMath.getCalculator(C.id).presets; if (l.length < 2) fillEx(l[0]); else pickSheet("Examples", l.map((p, n) => [n, exName(p.label)]), -1, n => fillEx(l[n])); }
 
 /* the app's own calendar */
 let mo = 0;
@@ -185,7 +199,7 @@ const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0"
 const monHTML = cur => { const y = Math.floor(mo / 12), m = mo % 12, f = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate(), t = isoD(new Date()); return `<div class="sv-mh"><button type="button" class="iconbtn" data-mo="-1" aria-label="Month before">${ico(IC.back, 18)}</button><b>${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m]} ${y}</b><button type="button" class="iconbtn" data-mo="1" aria-label="Next month">${ico(IC.chev, 18)}</button></div><div class="sv-cal" role="grid">${["M", "T", "W", "T", "F", "S", "S"].map(d => `<small>${d}</small>`).join("")}${"<i></i>".repeat(f)}${Array.from({ length: n }, (_, k) => { const iso = isoD(new Date(y, m, k + 1)); return `<button type="button" data-day="${iso}" class="${iso === cur ? "on" : ""}${iso === t ? " now" : ""}"${iso === cur ? ' aria-current="date"' : ""}>${k + 1}</button>`; }).join("")}</div>`; };
 let dateK = "";
 function openDate(k) { dateK = k; const v = C.i[k], d = v ? new Date(v + "T00:00") : new Date(); mo = d.getFullYear() * 12 + d.getMonth(); setF(k); cpDraw(); openSheet(lblOf(C.id, k), `<div id="sv-mon">${monHTML(v)}</div>${canSkip(C.id, k, C.i) && v ? `<button type="button" class="btn ghost wide nx-gap" data-day="">No date</button>` : ""}`); }
-function pickDay(v) { C.i[dateK] = v; edited(); closeSheet(); C.f = missing(C.id, C.i) || ""; cpDraw(); }
+function pickDay(v) { C.i[dateK] = v; edited(); closeSheet(); C.f = missing(C.id, C.i) || ""; cpDraw(); picked(); }
 
 /* ---------- Steps */
 const srcOf = l => [...new Set((l || []).filter(x => SRC[x]).map(x => `${SRC[x][0]} (${SRC[x][2]})`))];

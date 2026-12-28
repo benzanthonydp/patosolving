@@ -1,6 +1,6 @@
 [p] Anyone can copy an answer. A good nurse knows where it came from. So this time we don't care about the number at all. We only look at the road that leads to it.
 [0] Let's go to Dose again.
-[1] The first question is fine.
+[1] The first one is fine.
 [2] We don't need to write anything today. We'll borrow an example.
 [3] This one is an antibiotic for an infection. A very normal order.
 [4] Look, all the boxes are filled in. Let's get the answer.

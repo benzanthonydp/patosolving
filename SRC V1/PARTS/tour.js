@@ -23,7 +23,7 @@ function tOpen(n, k) {
   if (n != null) lesSet({ at: { n, k: k || 0 } }); if (k) tRun(k); else tourPage(false);
 }
 /* every screen forgets what it showed: the practice starts the same each time, and the real app comes back the same way */
-function tReset() { C = R = null; hQ = ""; grpF.dose = grpF.iv = ""; pinN = 0; trail = []; mx = mAns = mErr = ""; K = { c: "mass", v: "1", u: "g", lab: "creatinine" }; tps = []; tpB = 0; tpGo = ""; loadAll(); applyLook(); go("home", "l"); }
+function tReset() { C = R = null; hQ = ""; grpF.dose = grpF.iv = grpF.check = ""; pinN = 0; trail = []; mx = mAns = mErr = ""; K = { c: "mass", v: "1", u: "g", lab: "creatinine" }; tps = []; tpB = 0; tpGo = ""; loadAll(); applyLook(); go("home", "l"); }
 /* the same questions each time, so the words of the tutorial fit */
 const tSame = f => { const m = Math.random; let s = 15838; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; try { return f(); } finally { Math.random = m; } };
 /* the X of before, now in the three dots; the phone's Back does the same. A tutorial that is not finished keeps its place */
@@ -43,10 +43,13 @@ function tFrame() {
   r.innerHTML = `<div class="tr-bl"></div><div id="tour-hole" class="hz"></div><div id="pr-say" class="tf" role="status"></div><span id="pr-pato" aria-hidden="true"><span data-buddy="tour"></span></span><button type="button" class="avatar-btn" id="tour-x" aria-label="Options" aria-haspopup="menu" aria-expanded="false">${ico(IC.more, 20)}</button>`; paintBuddy(r);
 }
 /* the voice is not recorded yet (scripts: DOCS/LESSON SCRIPTS), so the words always show */
+/* the three dots: a sheet of its own, because a step may have the sheet of the app open under it */
 function tMenu() {
-  const f = t => () => { closeGooeyMenu(); islandPush(t, { tour: 1 }); };
-  openGooeyMenu($("#tour-x"), [{ label: "Voice", meta: "Soon", fn: f("Pato gets his voice later") }, { label: "Words", meta: "On", fn: f("The words stay on until the voice is here") }, { sep: true }, { label: T.n == null ? "Close tour" : "Close tutorial", fn: () => tourEnd() }]);
+  const m = document.createElement("div"); m.id = "tour-menu"; const an = animOn();
+  m.innerHTML = `<div class="sheet-bg${an ? "" : " noan"}"></div><div class="sheet${an ? "" : " noan"}" role="dialog" aria-modal="true" aria-label="Options"><div class="sh-stage"><div class="sheet-top"><span class="sheet-grab" aria-hidden="true"></span><h2>${T.n == null ? "Tour" : "Tutorial"}</h2></div><div class="sheet-body"><div class="tpl pvl sv-pick">${[["Voice", "Soon"], ["Words", "On"], [T.n == null ? "Close tour" : "Close tutorial"]].map(([a, b], n) => `<button type="button" class="pvo" data-tm="${n}"><span>${a}</span>${b ? `<small>${b}</small>` : ""}</button>`).join("")}</div></div></div></div>`;
+  $("#tour-root").append(m); void m.offsetHeight; [...m.children].forEach(e => e.classList.add("sh-on"));
 }
+function tMenuOff() { const m = $("#tour-menu"); if (!m) return; m.id = ""; [...m.children].forEach(e => e.classList.remove("sh-on")); setTimeout(() => m.remove(), animOn() ? 260 : 0); }
 const tTwo = t => { const w = t.split(" "); return w.map((_, i) => [w.slice(0, i).join(" "), w.slice(i).join(" ")]).slice(1).sort((a, b) => Math.max(a[0].length, a[1].length) - Math.max(b[0].length, b[1].length))[0] || [t]; }; /* two lines of about the same length */
 /* the first and the last page (end) */
 function tourPage(end) {
@@ -60,7 +63,7 @@ function tourPage(end) {
 }
 /* a sheet, a full screen or a menu that the next step does not need closes by itself */
 function tGuard(e) {
-  if (!e) return; const sr = $("#sheet-root"); if (sr.firstChild && !sheetClosing && !sr.contains(e)) closeSheet(); if (_gMenu && _gMenuTrig !== $("#tour-x") && !_gMenu.card.contains(e)) closeGooeyMenu();
+  if (!e) return; const sr = $("#sheet-root"); if (sr.firstChild && !sheetClosing && !sr.contains(e)) closeSheet(); if (_gMenu && !_gMenu.card.contains(e)) closeGooeyMenu();
 }
 function tNext() {
   do T.i++; while (T.steps[T.i] && T.steps[T.i].no && T.steps[T.i].no()); if (!T.steps[T.i]) { tourPage(true); return; } if (T.n != null) lesSet({ at: { n: T.n, k: T.i } });
@@ -102,8 +105,8 @@ let tW = innerWidth; addEventListener("resize", () => { if (innerWidth === tW) r
 /* only the right tap reaches the app. Any other one makes the light nod */
 document.addEventListener("click", e => {
   if (!T) return; const t = e.target, stop = () => { e.preventDefault(); e.stopImmediatePropagation(); }; if (T.run) { if (e.isTrusted && !t.closest("#tour-x")) stop(); if (!e.isTrusted) return; }
-  if (t.closest("#tour-x")) { e.stopImmediatePropagation(); if (_gMenu && _gMenuTrig === $("#tour-x")) closeGooeyMenu(); else tMenu(); return; }
-  if (_gMenu && _gMenuTrig === $("#tour-x")) { if (!t.closest(".gmenu-single")) { stop(); closeGooeyMenu(); } return; }
+  if ($("#tour-menu")) { stop(); const b = t.closest("[data-tm]"); if (!b && t.closest(".sheet") && !t.closest(".sheet-top")) return; tMenuOff(); if (b) { const n = +b.dataset.tm; if (n === 2) tourEnd(); else islandPush(n ? "The words stay on until the voice is here" : "Pato gets his voice later", { tour: 1 }); } return; }
+  if (t.closest("#tour-x")) { e.stopImmediatePropagation(); buzz(8); tMenu(); return; }
   if (T.page || T.run) return; const s = T.steps[T.i], g = tEl(); if (T.lost && performance.now() - T.lost > 2500) return;
   if (T.busy || T.hit && !(g && g.contains(t))) { stop(); return; } if (s.ack) { stop(); buzz(8); tNext(); return; }
   if (g && g.contains(t)) { if (s.hit) { stop(); buzz(14); tNext(); } else T.hit = T.hit || performance.now(); return; }

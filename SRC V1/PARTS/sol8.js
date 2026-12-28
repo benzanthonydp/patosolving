@@ -100,21 +100,21 @@ function showWelcome(n) {
 /* ---------- moving between pages */
 let prevMain = "home";
 const NTABS = [["home", IC.home, "Home"], ["dose", IC.syringe, "Dose"], ["iv", IC.bag, "IV"], ["drills", IC.target, "Drills"]], ROOTS = NTABS.map(x => x[0]);
-const PAGES = { home: renderHome, dose: renderList, iv: renderList, drills: renderDrills, calc: renderCalc, run: renderRun, pins: renderPins, math: renderMath, conv: renderConv, taps: renderTaps, ref: renderRef, profile: renderProfile, more: renderMore, themestudio: renderThemeStudio, buddy: renderBuddyStudio, edit: renderEdit, howto: renderHow, lesson: renderLesson, patch: renderPatch, refs: renderRefs, faq: renderFaq, log: renderLog };
-const PARENT = { more: "profile", edit: "profile", themestudio: "profile", buddy: "profile", howto: "profile", lesson: "howto", patch: "profile", refs: "profile", faq: "profile", log: "profile", pins: "home", math: "home", conv: "home", taps: "home", ref: "home", run: "drills" };
+const PAGES = { home: renderHome, dose: renderList, iv: renderList, check: renderList, drills: renderDrills, calc: renderCalc, run: renderRun, pins: renderPins, math: renderMath, conv: renderConv, taps: renderTaps, ref: renderRef, profile: renderProfile, more: renderMore, themestudio: renderThemeStudio, buddy: renderBuddyStudio, edit: renderEdit, howto: renderHow, lesson: renderLesson, patch: renderPatch, refs: renderRefs, faq: renderFaq, log: renderLog };
+const PARENT = { more: "profile", edit: "profile", themestudio: "profile", buddy: "profile", howto: "profile", lesson: "howto", patch: "profile", refs: "profile", faq: "profile", log: "profile", check: "home", pins: "home", math: "home", conv: "home", taps: "home", ref: "home", run: "drills" };
 function showScreen(an) {
   /* turned from a tablet's two columns to one: the open calculator gets its own page, with what was typed */
-  if ((tab === "dose" || tab === "iv") && !isSplit() && C && TAB_OF[C.id] === tab) { trail = [[tab, 0]]; tab = "calc"; }
+  if (isList(tab) && !isSplit() && C && TAB_OF[C.id] === tab) { trail = [[tab, 0]]; tab = "calc"; }
   PAGES[tab](); drawTabs(); drawPad(); wireSlides(V()); if (an) waveRun();
 }
-function go(t, d, y) { soonF = null; if (tab === "edit") edDrop(); if (tab === "run" && t !== "run") runLeave(); if (t !== tab && d !== "l") { if (ROOTS.includes(t)) trail = []; else trail.push([tab, scrollY]); } if (ROOTS.includes(tab)) prevMain = tab; if (ROOTS.includes(t) && !isSplit()) C = null; closeGooeyMenu(true); if ($("#sheet-root").firstChild) closeSheet(true); tab = t; scrollTo(0, 0); showScreen(); if (y) scrollTo(0, y); waveRun(); PB.pace(APP_VERSION); }
+function go(t, d, y) { soonF = null; if (tab === "edit") edDrop(); if (tab === "run" && t !== "run") runLeave(); if (t !== tab && d !== "l") { if (ROOTS.includes(t)) trail = []; else trail.push([tab, scrollY]); } if (ROOTS.includes(tab)) prevMain = tab; if ((ROOTS.includes(t) || isList(t)) && !isSplit()) C = null; closeGooeyMenu(true); if ($("#sheet-root").firstChild) closeSheet(true); tab = t; scrollTo(0, 0); showScreen(); if (y) scrollTo(0, y); waveRun(); PB.pace(APP_VERSION); }
 function back() {
   if ($("#wel-root").firstChild) { const b = $("#wel87-go"); if (b) b.click(); return true; } if (_gMenu) { closeGooeyMenu(); return true; } if ($("#sheet-root").firstChild) { closeSheet(); return true; }
   if (tab === "edit") { if (!edAsk()) edOut(); return true; } if (tab === "pins") savePins();
   if (ROOTS.includes(tab)) { if (tab !== "home") { go("home", "l"); return true; } return false; }
   let p = trail.pop(); while (p && (p[0] === tab || p[0] === "run" && (!R || R.done))) p = trail.pop(); const t = p ? p[0] : tab === "calc" ? TAB_OF[C.id] : PARENT[tab] || prevMain || "home"; go(t, "l", p && p[1]); return true;
 }
-const keyBack = () => { if (T) { tourEnd(); return true; } return back(); }; /* the phone's own Back and Escape also close the tour */
+const keyBack = () => { if ($("#tour-menu")) { tMenuOff(); return true; } if (T) { tourEnd(); return true; } return back(); }; /* the phone's own Back and Escape also close the tour */
 window.__patoBack = window.patoBack;
 /* the browser's own Back (web app, Safari's swipe). While something is open there is one extra step in the browser's history: Back uses it up, the app goes back one page, and the step is put back.
    On Home with nothing open, Back leaves, as on any page */
@@ -132,6 +132,7 @@ function drawTabs() {
 /* ---------- every tap */
 const DO = {
   close: () => closeSheet(), pins: () => go("pins"), pinnew: () => { pins.push(["New group", []]); savePins(); renderPins(); const l = V().querySelectorAll("[data-pinn]"), e = l[l.length - 1]; e.scrollIntoView({ block: "center" }); e.focus(); e.select(); },
+  check: () => go("check"), pinnewin: () => { const id = C.id; closeSheet(true); pins.push(["New group", [id]]); savePins(); go("pins"); },
   example, steps: stepsNow, copy: copyAns, savelog: saveLog, log: () => go("log"), logclr: () => { const o = logs; logs = []; wr("psolv_log_v1", logs); renderLog(); islandPush("Log cleared", { onUndo: () => { logs = o; wr("psolv_log_v1", logs); if (tab === "log") showScreen(); } }); },
   daily: () => daily(), trap: () => startRun("trap"), exam: () => openSheet("Exam", `<div class="acard-gap"><p class="note nx-0">20 questions from all topics in 20 minutes. You see the answers at the end.</p>${btn2("Not now", "Start", "", "examgo")}</div>`), examgo: () => { closeSheet(true); startRun("exam"); }, runback: resumeRun, runnext: runNext, runsteps: () => openSteps(Object.assign({}, cur().proof, { exactDisplay: cur().expectedExact, roundingRule: cur().roundingRule }), {}), runover: () => startRun(R.mode === "again" ? "again" : R.mode, R.b, R.mode === "again" ? R.items : null), runwrong: () => startRun("again", R.b, wrongs()),
   "tool-math": () => go("math"), "tool-conv": () => go("conv"), "tool-taps": () => go("taps"), "tool-ref": () => go("ref"), tapreset: () => { tps = []; tpB = 0; renderTaps(); },
@@ -153,7 +154,7 @@ const hearTap = e => { if (e.nodeType === 1 && !e.onclick) e.onclick = () => {};
 /* a tap that opens a page: the button answers in the next frame, the page is drawn right after */
 let soonF = null;
 function soon(f) { const g = soonF = () => { if (soonF === g) { soonF = null; f(); } }; requestAnimationFrame(() => { setTimeout(g, 0); requestAnimationFrame(() => requestAnimationFrame(g)); }); setTimeout(g, 120); }
-const TABS_ = "#tabbar [data-tab],#pill-btn,#brand-btn", SOON = TABS_ + ",#ab-back,[data-calc],[data-topic],[data-les]," + "pins daily trap runback log howto faq refs patch buddy theme more editme tool-math tool-conv tool-taps tool-ref".split(" ").map(x => `[data-do="${x}"]`).join();
+const TABS_ = "#tabbar [data-tab],#pill-btn,#brand-btn", SOON = TABS_ + ",#ab-back,[data-calc],[data-topic],[data-les]," + "pins check daily trap runback log howto faq refs patch buddy theme more editme tool-math tool-conv tool-taps tool-ref".split(" ").map(x => `[data-do="${x}"]`).join();
 document.addEventListener("click", e => {
   const t = e.target; if (!(t instanceof Element)) return; const nav = t.closest(TABS_); if (soonF && !nav) { soonF(); if (!t.isConnected) return; }
   if (!t.closest(SOON)) { onTap(e); return; } if (nav && nav.matches("#tabbar *")) litTab(nav.dataset.tab); soon(() => onTap(e));
@@ -164,15 +165,16 @@ function onTap(e) {
   if ((b = g("k"))) { key(b.dataset.k); return; }
   if (t.closest("#theme-btn")) { buzz(16); WAVE.setTheme(isDark() ? "light" : "dark", e); return; } if (t.closest("#pill-btn")) { go("profile"); return; } if (t.closest("#brand-btn")) { if (tab !== "home") go("home", "l"); return; } if (t.closest("#ab-back")) { back(); return; } if (t.closest("#fab-add")) { buzz(18); openTools(); return; } if (t.classList.contains("sheet-bg")) { closeSheet(); return; }
   if ((b = g("tab"))) { if (b.dataset.tab === tab) scrollTo({ top: 0, behavior: animOn() ? "smooth" : "auto" }); else { buzz(14); go(b.dataset.tab, ROOTS.indexOf(b.dataset.tab) < ROOTS.indexOf(tab) ? "l" : ""); } return; }
-  if ((b = t.closest("#cp-name"))) { nameMenu(b); return; } if ((b = t.closest("#cp-pin"))) { pinMenu(b, C.id); return; } if (t.closest("#cp-again")) { startAgain(); return; } if (t.closest("#tap-go")) { tapDrop(); return; }
+  if ((b = t.closest("#cp-name"))) { nameSheet(); return; } if ((b = t.closest("#cp-pin"))) { pinSheet(C.id); return; } if (t.closest("#cp-again")) { startAgain(); return; } if (t.closest("#tap-go")) { tapDrop(); return; }
+  if ((b = g("pick"))) { const f = pkF, n = +b.dataset.pick; buzz(10); closeSheet(); if (f) f(n); return; } if ((b = g("filt"))) { filtMenu(b); return; } if ((b = g("pinto"))) { pinTo(b); return; }
   if ((b = g("do")) && DO[b.dataset.do]) { DO[b.dataset.do](b, e); return; }
   if ((b = g("calc"))) { hQ = ""; openCalc(b.dataset.calc); return; } if ((b = g("topic"))) { startRun("topic", b.dataset.topic); return; } if ((b = g("trap"))) { pickTrap(+b.dataset.trap); return; } if ((b = g("rev"))) { revSheet(+b.dataset.rev); return; }
-  if ((b = g("u"))) { const k = b.dataset.u; pickMenu(b, k, optsOf(C.id, k, C.i).map(v => [v, uTx(v)]), C.i[k], v => { setIn(C.id, C.i, k, v); edited(); cpDraw(); }); return; }
-  if ((b = g("b"))) { const k = b.dataset.b; setF(k); cpDraw(); buzz(6); if (kindOf(C.id, k, C.i) === "date") openDate(k); return; } if ((b = g("c"))) { chMenu(b, b.dataset.c); return; } if ((b = g("r"))) { rowMenu(b, b.dataset.r); return; }
+  if ((b = g("u"))) { const k = b.dataset.u; pickSheet("Unit", optsOf(C.id, k, C.i).map(v => [v, uTx(v)]), C.i[k], v => { if (C.i[k] === v) return; setIn(C.id, C.i, k, v); edited(); cpDraw(); picked(); }); return; }
+  if ((b = g("b"))) { const k = b.dataset.b; setF(k); cpDraw(); buzz(6); if (kindOf(C.id, k, C.i) === "date") openDate(k); return; } if ((b = g("c"))) { chSheet(b.dataset.c); return; } if ((b = g("r"))) { rowSheet(b.dataset.r); return; }
   if ((b = g("day")) && b.closest("#sheet-root")) { pickDay(b.dataset.day); return; } if ((b = g("mo"))) { mo += +b.dataset.mo; $("#sv-mon").innerHTML = monHTML(C.i[dateK]); waveEl($(".sv-cal")); return; }
   if ((b = g("chip"))) { const [k, v] = b.dataset.chip.split(":"); b.parentElement.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b))); b.scrollIntoView({ block: "nearest", inline: "nearest", behavior: animOn() ? "smooth" : "auto" }); buzz(8);
-    if (k === "pin") { pinN = +v; $("#pin-rows").innerHTML = pinRows(pins[pinN]); waveEl($("#pin-rows")); } else if (k === "grp") { const l = tab === "calc" ? TAB_OF[C.id] : tab; grpF[l] = v; $("#grp-rows").innerHTML = grpRows(l, C && C.id); waveEl($("#grp-rows")); } else if (k === "kc") { K = { c: v, v: v === "temp" ? "37" : "1", u: KC.find(x => x[0] === v)[3] }; kPut(); waveEl($("#k-rows")); } return; }
-  if ((b = t.closest("[data-ku]"))) { pickMenu(b, "ku", KC.find(x => x[0] === K.c)[2].map(u => [u, uTx(u)]), K.u, v => { K.u = v; kPut(); }); return; } if ((b = g("mq"))) { mathKey(b.dataset.mq); return; }
+    if (k === "kc") { K = { c: v, v: v === "temp" ? "37" : "1", u: KC.find(x => x[0] === v)[3] }; kPut(); waveEl($("#k-rows")); } return; }
+  if ((b = t.closest("[data-ku]"))) { pickSheet("Unit", KC.find(x => x[0] === K.c)[2].map(u => [u, uTx(u)]), K.u, v => { K.u = v; kPut(); }); return; } if ((b = g("mq"))) { mathKey(b.dataset.mq); return; }
   if ((b = g("pint"))) { const g1 = pins[pinE][1], id = b.dataset.pint, on = !g1.includes(id); if (on) g1.push(id); else g1.splice(g1.indexOf(id), 1); b.setAttribute("aria-pressed", String(on)); savePins(); buzz(10); return; } if ((b = g("pined"))) { pinPick(+b.dataset.pined); return; }
   if ((b = g("pinup"))) { const i = +b.dataset.pinup; [pins[i - 1], pins[i]] = [pins[i], pins[i - 1]]; savePins(); renderPins(); return; } if ((b = g("pinrm"))) { const i = +b.dataset.pinrm, o = pins[i]; pins.splice(i, 1); savePins(); renderPins(); islandPush(`${o[0]} deleted`, { onUndo: () => { pins.splice(i, 0, o); savePins(); if (tab === "pins" || tab === "home") showScreen(); } }); return; }
   if ((b = g("les"))) { lesN = +b.dataset.les; go("lesson"); return; } if ((b = g("faq"))) { const i = +b.dataset.faq; faqO = faqO === i ? -1 : i; renderFaq(); return; } if ((b = g("pnv"))) { pnV = b.dataset.pnv === pnV ? "" : b.dataset.pnv; $("#pn-rows").innerHTML = pnRows(); return; }
@@ -188,6 +190,7 @@ document.addEventListener("input", e => {
   else if (t.id === "cp-drug") { C.i.drugName = t.value; if (C.r) { edited(); $(".sv-ans").outerHTML = ansHTML(); padLit(); } } else if (t.id === "tp-o") { t.value = tpGo = t.value.replace(/\D/g, ""); $("#tap-go") && ($("#tp-t").textContent = tpTx()); } else if (t.dataset.pinn != null) { pins[+t.dataset.pinn][0] = t.value.trim() || "Group"; savePins(); }
 });
 document.addEventListener("change", async e => {
+  if (e.target.id === "cp-drug") { if (C && !C.r && !C.f) picked(); return; }
   const t = e.target, on = t.checked;
   if (t.id === "ed-file") { const f = t.files[0]; t.value = ""; if (!f) return; try { const d = await photoFrom(f); if (d && tab === "edit") { settings.photo = d; edPhotoUI(); } } catch (_) { toast("This picture could not be opened", "warn"); } return; }
   if (t.id === "s-wake") { settings.wake = on; wakeSync(); } else if (t.id === "s-vib") settings.vibrate = on; else if (t.id === "s-swipe") settings.swipe = on; else if (t.id === "s-sec") { settings.secure = on; try { SHELL.setSecure(on); } catch (_) {} } else return; saveSet();

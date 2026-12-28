@@ -1,8 +1,8 @@
 [p] Hi, I'm Pato. Numbers can feel scary when there's a real patient at the end of them. I know. So let's take one short walk, and I'll show you where everything is before you ever need it.
 [0] This is Home. You don't have to know the name of a formula here. Just write what you need, the way you'd say it. Drops. Syrup. How many tablets.
-[1] These are your groups. When you go on duty in the ward for children, or in the delivery room, the right calculators are already waiting together.
+[1] These are your groups. When you go on duty in the ward for children, or in the delivery room, the right calculators are already waiting together. The filter shows another group.
 [2] Now let's look at Dose.
-[3] Every line here is a question, the same one you'd ask yourself at the medicine cart. Choose the question, and its calculator opens.
+[3] Every line here says what it solves, in the words you'd use at the medicine cart. Choose one, and its calculator opens.
 [4] And next to it is IV.
 [5] Everything that runs through a line lives here. Drops, pumps, the strong drips of the ICU, and fluids.
 [6] Then there's Drills, where you get better at this.

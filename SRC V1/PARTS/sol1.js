@@ -103,7 +103,7 @@ const cleanBuddy = b => {
   ["skin", "outfit", "hat", "glasses", "mask", "move", "skel", "arrow", "skmove"].forEach(k => { if (!PB.dK[k].some(x => x[0] === o[k])) o[k] = PB.dT[k]; });
   o.halo = !(b && b.halo === false);
   if (PB.de(o) === "punch") o.skin = "duck";
-  o.own = !(b && b.own === false); o.v = [0, 1, 2].includes(o.v) ? o.v : 0; /* own: the nurse duck of this app (duck.js), v: which drawing */
+  o.own = !(b && b.own === false); o.v = [0, 1].includes(o.v) ? o.v : 0; /* own: the nurse duck of this app (duck.js), v: which drawing */
   return o;
 };
 
@@ -267,8 +267,8 @@ function wireSlides(root) {
   });
 }
 
-/* the buddy: this app's own nurse duck, or the dressed-up one of PatoCOPAR */
-const petSVG = (cls, still, o) => { const b = Object.assign({}, settings.buddy, o || {}); return b.own ? duckSVG(b.v, cls) : PB.dV(cls, !!still, b, null, true); };
+/* the buddy: the doctor duck with the calculator (duck.js), or one the student dresses up */
+const petSVG = (cls, still, o) => { const b = Object.assign({}, settings.buddy, o || {}); return b.own ? duckSVG(b.v, cls, still) : PB.dV(cls, !!still, b, null, true); };
 
 /* Buddy Brand Header + Exact PatoCOPAR 2-Button Appbar */
 function paintBuddy(root) {

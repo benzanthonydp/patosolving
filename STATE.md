@@ -1,5 +1,13 @@
 # PatoSolving state
 
+## New look, waiting for Benz (12-29-2026)
+Benz did not approve publishing 2.0.0 and asked for a new look. It is on the local branch `v200-look2` (made from `v200`, not merged, not pushed).
+- Draft: `SRC V1/DOCS/DRAFTS/DRAFT 2.0.0 LOOK 2 PATOSOLVING.html` (made by `GEN_DRAFT_200_LOOK2.py`, before pictures = branch `v200`).
+- In it: sheets instead of gooey menus (gooey only for Filter), the old duck as a doctor with a calculator, 35 new titles, Dose 10 and IV 15, the 10 others on Patient checks, a new calculator page, a real Home, the third color in a few places, HOLD always red.
+- Tests are changed for the new look and pass. The math files are unchanged.
+- After Benz's OK: app icons (`TOOLS/DUCKS.py`, `TOOLS/MAKE_WEB_ICONS.py`, `SHELL/MAKE_ICONS.py` still read the old duck), `CLAUDE.md` and `GEMINI.md`, every size in both engines, the emulator update, merge to `v200`, then ask again before signing.
+- Small, not fixed: at 280 and 320 px wide, "Never over the limit" in More settings and long theme names are cut with dots.
+
 Updated: 12-29-2026
 **Live:** 1.0.0 (web and Android, version code 1). **Ready, not published:** 2.0.0 (version code 2) on local branch `v200`. Nothing was signed with the real key or pushed.
 

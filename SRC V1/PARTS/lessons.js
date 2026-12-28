@@ -10,8 +10,8 @@ const tDrill = (v, p) => v.split("").map((c, n) => tp(tKey(c), p, () => R && R.v
 /* typing one number: a tap for each digit, the words stay the same */
 const tNum = (k, v, p) => v.split("").map((c, n) => tp(tKey(c), p, () => C && C.i[k] === v.slice(0, n + 1)));
 const tSolve = p => tp(tKey("="), p || "Tap {{=}}.", () => !!C && !!C.r);
-/* a choice: its button opens the menu, then the word in it */
-const tMenuIt = t => () => [...document.querySelectorAll(".gmenu-single [role=menuitem]")].find(e => e.getClientRects().length && e.textContent.includes(t)) || null;
+/* a choice: its row opens a sheet, then the word in it */
+const tMenuIt = t => () => [...document.querySelectorAll("#sheet-root [data-pick],#sheet-root [data-pinto]")].find(e => e.getClientRects().length && e.textContent.includes(t)) || null;
 const tPick = (k, t, v, p, p2) => [tp(`.sv-cp [data-c="${k}"],.sv-cp [data-r="${k}"]`, p, () => !!tMenuIt("")()), tp(tMenuIt(t), p2, () => !!C && C.i[k] === v)];
 const tSwap = (t, id) => [tp("#cp-name", "Tap the {{name}}. Its neighbors are in there.", () => !!tMenuIt("")()), tp(tMenuIt(t), `Tap {{${t}}}.`, () => !!C && C.id === id)];
 const tBack = p => tp("#ab-back", p || "Tap the {{back arrow}}.", () => tab !== "calc" && tab !== "conv" && tab !== "taps", () => !see("#ab-back")); /* a wide screen has the list beside it */
@@ -20,9 +20,9 @@ const tpNext = (k, p) => tp(tKey("next"), p, () => C && C.f === k);
 
 const TOUR = [
   ak(".sv-find", "This is {{Home}}. Type what you need, like drops or syrup."),
-  ak("#pin-rows", "Your groups are ready: Pedia, OB, ER and ICU."),
+  ak("#pin-rows", "Your own groups. {{Filter}} shows another one."),
   tp(tTab("dose"), "Tap {{Dose}}.", () => tab === "dose"),
-  ak("#grp-rows", "Every row is one question. Tap one and its calculator opens."),
+  ak("#grp-rows", "Each row says what it solves. Tap one and it opens."),
   tp(tTab("iv"), "Tap {{IV}}.", () => tab === "iv"),
   ak("#grp-rows", "Drops, pumps, drips and fluids are here."),
   tp(tTab("drills"), "Tap {{Drills}}.", () => tab === "drills"),
@@ -36,8 +36,8 @@ const TOUR = [
 const LESSONS = [
   { id: "tablet", t: "Solve a tablet dose", steps: [
     tp(tTab("dose"), "Tap {{Dose}}.", () => tab === "dose"),
-    tp(tCalc("oral_dose"), "The order is 750 mg. The tablets are 250 mg. Tap this question.", () => !!C && C.id === "oral_dose"),
-    ak(".sv-eq", "This is the formula. Each box is one number from the order or the label."),
+    tp(tCalc("oral_dose"), "The order is 750 mg. The tablets are 250 mg. Tap it.", () => !!C && C.id === "oral_dose"),
+    ak(".sv-nb", "This is the formula. Each box is one number from the order or the label."),
     ...tNum("desired", "750", "The lit box is what the doctor ordered. Type {{750}}."),
     tpNext("have", "Tap {{Next}}."),
     ...tNum("have", "250", "Now what one tablet has. Type {{250}}."),
@@ -48,7 +48,7 @@ const LESSONS = [
   ] },
   { id: "steps", t: "Read the Steps", steps: [
     tp(tTab("dose"), "Tap {{Dose}}.", () => tab === "dose"),
-    tp(tCalc("oral_dose"), "Tap the first question.", () => !!C && C.id === "oral_dose"),
+    tp(tCalc("oral_dose"), "Tap the first one.", () => !!C && C.id === "oral_dose"),
     tp("#cp-try", "Tap {{Try an example}}.", () => !!tMenuIt("")()),
     tp(tMenuIt("Amoxicillin"), "Tap {{Amoxicillin}}.", () => !!C && C.i.desired === "750"),
     tSolve("The boxes are filled in. Tap {{=}}."),
@@ -61,7 +61,7 @@ const LESSONS = [
   ] },
   { id: "hold", t: "When it says HOLD", steps: [
     tp(tTab("iv"), "Tap {{IV}}.", () => tab === "iv"),
-    tp(tCalc("dka_insulin"), "The order is an insulin drip for DKA. Tap this question.", () => !!C && C.id === "dka_insulin"),
+    tp(tCalc("dka_insulin"), "The order is an insulin drip for DKA. Tap it.", () => !!C && C.id === "dka_insulin"),
     ...tNum("serumK", "3.4", "It asks for the potassium first. Type {{3.4}}."),
     tpNext("weight", "Tap {{Next}}."),
     ...tNum("weight", "68", "The patient weighs 68 kg. Type {{68}}."),
@@ -78,7 +78,7 @@ const LESSONS = [
   ] },
   { id: "liquid", t: "Liquids, injections and powders", steps: [
     tp(tTab("dose"), "Tap {{Dose}}.", () => tab === "dose"),
-    tp(tCalc("oral_liquid"), "Syrup first. The label says 125 mg in 5 mL. Tap this question.", () => !!C && C.id === "oral_liquid"),
+    tp(tCalc("oral_liquid"), "Syrup first. The label says 125 mg in 5 mL. Tap it.", () => !!C && C.id === "oral_liquid"),
     ...tNum("desired", "250", "The order is 250 mg. Type {{250}}."),
     tpNext("have", "Tap {{Next}}."),
     ...tNum("have", "125", "The label again: type {{125}}."),
@@ -93,7 +93,6 @@ const LESSONS = [
     tpNext("qty", "Tap {{Next}}."),
     ...tNum("qty", "2", "In 2 mL. Type {{2}}."),
     ...tPick("route", "in a muscle", "IM", "Tap {{Route}}.", "Tap {{IM}}. A muscle has a limit, so it asks where."),
-    tSolve(),
     ak(".sv-ans", "1 mL, and the notes tell you what to check."),
     ...tSwap("Powder vial", "reconstitution"),
     ...tNum("ordered", "500", "Ordered 500 mg. Type {{500}}."),
@@ -104,20 +103,19 @@ const LESSONS = [
   ] },
   { id: "drops", t: "Drops per minute", steps: [
     tp(tTab("iv"), "Tap {{IV}}.", () => tab === "iv"),
-    tp(tCalc("iv_gravity"), "1,000 mL in 8 hours, with no pump. Tap this question.", () => !!C && C.id === "iv_gravity"),
+    tp(tCalc("iv_gravity"), "1,000 mL in 8 hours, with no pump. Tap it.", () => !!C && C.id === "iv_gravity"),
     ...tNum("volumeMl", "1000", "Type {{1000}}."),
     tpNext("time", "Tap {{Next}}."),
     ...tNum("time", "8", "8 hours. Type {{8}}."),
     tpNext("dropFactor", "Tap {{Next}}."),
     tp(tMenuIt("15 gtt"), "The drop factor is on the tubing pack. Tap {{15}}.", () => !!C && C.i.dropFactor === "15"),
-    tSolve(),
     ak(".sv-ans", "31 drops in a minute. Always a whole drop."),
     ...tPick("dropFactor", "60 gtt", "60", "Now a microdrip. Tap {{Drop factor}}.", "Tap {{60}}."),
     ak(".sv-ans", "125. With 60, drops per minute and mL per hour are the same number.")
   ] },
   { id: "pump", t: "Pumps and ICU drips", steps: [
     tp(tTab("iv"), "Tap {{IV}}.", () => tab === "iv"),
-    tp(tCalc("iv_pump_ivpb"), "100 mL of an antibiotic in 30 minutes. Tap this question.", () => !!C && C.id === "iv_pump_ivpb"),
+    tp(tCalc("iv_pump_ivpb"), "100 mL of an antibiotic in 30 minutes. Tap it.", () => !!C && C.id === "iv_pump_ivpb"),
     ...tNum("volumeMl", "100", "Type {{100}}."),
     tpNext("time", "Tap {{Next}}."),
     ...tNum("time", "30", "Type {{30}}."),
@@ -125,7 +123,7 @@ const LESSONS = [
     tSolve(),
     ak(".sv-ans", "A pump always counts in mL per hour: 200."),
     tBack(),
-    tp(tCalc("crit_drip"), "Now a drip for the ICU. Tap this question.", () => !!C && C.id === "crit_drip"),
+    tp(tCalc("crit_drip"), "Now a drip for the ICU. Tap it.", () => !!C && C.id === "crit_drip"),
     ...tNum("doseRate", "5", "Ordered 5 mcg/kg/min. Type {{5}}."),
     tpNext("weight", "Tap {{Next}}."),
     ...tNum("weight", "64", "Type the weight, {{64}} kg."),
@@ -136,11 +134,11 @@ const LESSONS = [
     tSolve(),
     ak(".sv-ans", "12 mL per hour. Drips like this need a second nurse to check."),
     ...tPick("mode", "The dose running now", "reverse", "The pump is running already? Tap {{Find}}.", "Tap {{The dose running now}}."),
-    ak(".sv-eq", "Now it starts from the pump and tells you the dose.")
+    ak(".sv-nb", "Now it starts from the pump and tells you the dose.")
   ] },
   { id: "child", t: "Children's doses", steps: [
     tp(tTab("dose"), "Tap {{Dose}}.", () => tab === "dose"),
-    tp(tCalc("pedia_sdr"), "A child of 10 kg. Is the ordered dose safe? Tap this question.", () => !!C && C.id === "pedia_sdr"),
+    tp(tCalc("pedia_sdr"), "A child of 10 kg. Is the ordered dose safe? Tap it.", () => !!C && C.id === "pedia_sdr"),
     ...tNum("weight", "10", "Type the weight, {{10}} kg."),
     tpNext("sdrMin", "Tap {{Next}}."),
     ...tNum("sdrMin", "20", "The drug guide says 20 to 40 mg for each kg. Type {{20}}."),
@@ -159,8 +157,8 @@ const LESSONS = [
     ak(".sv-ans", "HOLD. That is over the safe maximum, so you ask first.")
   ] },
   { id: "scores", t: "Scores and OB", steps: [
-    tp(tTab("dose"), "Tap {{Dose}}.", () => tab === "dose"),
-    tp(tCalc("apgar"), "A baby was just born. Tap this question.", () => !!C && C.id === "apgar"),
+    tp('#view [data-do="check"]', "What is not a medicine is in {{Checks}}. Tap it.", () => tab === "check"),
+    tp(tCalc("apgar"), "A baby was just born. Tap it.", () => !!C && C.id === "apgar"),
     ...tPick("appearance", "Pink body", "1", "Tap {{Color}}.", "Pink, but the hands are blue. Tap it."),
     ...tPick("pulse", "100 or more", "2", "Tap {{Pulse}}.", "It is 140. Tap {{100 or more}}."),
     ...tPick("grimace", "Cries", "2", "Tap {{Response}}.", "The baby cries. Tap it."),
@@ -168,12 +166,11 @@ const LESSONS = [
     ...tPick("respiration", "Good cry", "2", "Tap {{Breathing}}.", "Tap {{Good cry}}."),
     ak(".sv-ans", "9 of 10. With the last sign, the score comes by itself."),
     tBack(),
-    tp(tCalc("naegele_edd"), "Now the mother's side. Tap this question.", () => !!C && C.id === "naegele_edd"),
+    tp(tCalc("naegele_edd"), "Now the mother's side. Tap it.", () => !!C && C.id === "naegele_edd"),
     tp('.sv-cp [data-b="lmp"]', "Tap {{First day of last period}}.", () => !!see("#sv-mon")),
     tp('#sv-mon [data-mo="-1"]', "Tap the {{arrow}} for the month before.", () => { const n = new Date(), a = see("#sv-mon b"); return !!a && !a.textContent.includes(n.toLocaleString("en-US", { month: "long" })); }),
     tp('#sv-mon [data-day$="-10"]', "Tap the {{10}}.", () => !!C && !!C.i.lmp),
-    tSolve("The usual 28 days are filled in. Tap {{=}}."),
-    ak(".sv-ans", "That is the due date.")
+    ak(".sv-ans", "That is the due date. The usual 28 days were filled in already.")
   ] },
   { id: "drills", t: "Practice and fix mistakes", steps: [
     tp(tTab("drills"), "Tap {{Drills}}.", () => tab === "drills"),
@@ -203,13 +200,13 @@ const LESSONS = [
     ak("#tap-go", "It counts the drops per minute for you."),
     tBack(),
     tp(tTab("dose"), "Tap {{Dose}}.", () => tab === "dose"),
-    tp(tCalc("oral_liquid"), "Let's keep the syrup close. Tap this question.", () => !!C && C.id === "oral_liquid"),
+    tp(tCalc("oral_liquid"), "Let's keep the syrup close. Tap it.", () => !!C && C.id === "oral_liquid"),
     tp("#cp-pin", "Tap the {{pin}}.", () => !!tMenuIt("Pedia")()),
     tp(tMenuIt("Pedia"), "Tap {{Pedia}}.", () => pins[0][1].includes("oral_liquid")),
     tBack(),
     tp(tTab("home"), "Tap {{Home}}.", () => tab === "home"),
     ak("#pin-rows", "There it is, in your own group."),
-    tp('#view [data-do="pins"]', "Tap {{Edit}}.", () => tab === "pins"),
+    tp('#view [data-do="pins"]', "Tap {{Groups}}.", () => tab === "pins"),
     ak("#view .sv-pg", "Change the name, the order and what is in it.")
   ] }
 ];

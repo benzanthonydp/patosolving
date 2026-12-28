@@ -32,36 +32,49 @@ const empty = (t, s, act) => `<section class="card nx-empty"><span class="nx-pet
 const toast = (msg, tone, o) => islandPush(msg, Object.assign({ tone: tone === "ok" ? "" : tone }, o && o.act ? { act: o.act, onTap: o.fn, dur: 7000 } : {}, o && o.sub ? { sub: o.sub } : {}));
 const head = (t, act, lbl) => `<div class="hs-head-row sv-hh"><h3 class="section-title">${esc(t)}</h3>${act ? `<button type="button" class="nx-link" data-do="${act}">${esc(lbl)}</button>` : ""}</div>`;
 
-/* ---------- a calculator in a list: the question, and its name in small letters */
-const crow = (id, sel) => `<button type="button" class="arow-btn sv-cr${sel ? " sel" : ""}" data-calc="${id}"${sel ? ' aria-current="true"' : ""}><span class="pst">${ico(IC[F[id].ic], 18)}</span><span class="am"><b>${esc(F[id].q)}</b><small>${esc(F[id].t)}</small></span><span class="rval">${ico(IC.chev, 16)}</span></button>`;
+/* ---------- a calculator in a list: what it is, and what it is for in small letters */
+const crow = (id, sel) => `<button type="button" class="arow-btn sv-cr${sel ? " sel" : ""}" data-calc="${id}"${sel ? ' aria-current="true"' : ""}><span class="pst">${ico(IC[F[id].ic], 18)}</span><span class="am"><b>${esc(F[id].t)}</b><small>${esc(F[id].n)}</small></span><span class="rval">${ico(IC.chev, 16)}</span></button>`;
 const crows = (l, sel) => `<section class="agroup">${l.map(id => crow(id, id === sel)).join("")}</section>`;
 
+/* ---------- a sheet to pick one thing from. l: [value, words, small words] */
+let pkF = null;
+function pickSheet(t, l, cur, fn) { pkF = n => fn(l[n][0]); openSheet(t, `<div class="tpl pvl sv-pick">${l.map(([v, w, m], n) => `<button type="button" class="pvo" data-pick="${n}" aria-pressed="${v === cur}"><span>${esc(w)}</span>${m ? `<small>${esc(m)}</small>` : ""}${v === cur ? ico(IC.check, 18) : ""}</button>`).join("")}</div>`); }
+/* the one place for the gooey menu: a filter */
+const filtBtn = (k, t) => `<button type="button" class="btn ghost sv-fl" data-filt="${k}" aria-haspopup="menu" aria-expanded="false" aria-label="Filter, ${esc(t)}">${ico(IC.filter, 17)}<span>Filter</span></button>`;
+function filtMenu(b) {
+  const k = b.dataset.filt, home = k === "home", l = home ? [...(appSt.recentCalcs.length ? [[-1, "Last used"]] : []), ...pins.map((g, i) => [i, g[0]])] : [["", "All"], ...GROUPS[k].map(g => [g[0], g[1]])], cur = home ? pinAt() : grpF[k];
+  openGooeyMenu(b, l.map(([v, t]) => ({ grp: "f", label: t, on: v === cur, fn: () => { closeGooeyMenu(); if (home) { pinN = v; $("#home-l").innerHTML = homeMain(); waveEl($("#pin-rows")); } else { grpF[k] = v; $("#grp-l").innerHTML = grpRows(k, C && C.id); waveEl($("#grp-rows")); } } })), { preferDown: true });
+}
+
 /* ---------- Home */
-let hQ = "", pinN = 0;
+let hQ = "", pinN = -1;
+const pinAt = () => pinN < 0 ? appSt.recentCalcs.length ? -1 : 0 : Math.min(pinN, pins.length - 1);
 const homeList = () => { const l = findCalcs(hQ); return l.length ? `${crows(l.slice(0, 12))}` : empty("Nothing found", "Try another word, like drops, syrup or kg."); };
 function homeMain() {
-  if (!pins.length) return `${head("Your groups", "pins", "Add")}<p class="nx-none">No groups yet</p>`;
-  pinN = Math.min(pinN, pins.length - 1); const g = pins[pinN];
-  return `${head("Your groups", "pins", "Edit")}${pins.length > 1 ? chips("pin", pins.map((x, i) => [String(i), x[0]]), v => +v === pinN) : ""}<div id="pin-rows" class="nx-body">${pinRows(g)}</div>`;
+  const n = pinAt(), g = n < 0 ? ["Last used", appSt.recentCalcs.slice(0, 4)] : pins[n], f = pins.length + (appSt.recentCalcs.length ? 1 : 0) > 1;
+  return `<div class="hs-head-row sv-hh"><h3 class="section-title">${esc(g ? g[0] : "Your groups")}</h3><span class="sv-hr"><button type="button" class="nx-link" data-do="pins">Groups</button>${f ? filtBtn("home", g[0]) : ""}</span></div><div id="pin-rows" class="nx-body">${g ? pinRows(g) : `<p class="nx-none">No groups yet</p>`}</div>`;
 }
 const pinRows = g => g[1].length ? crows(g[1]) : `<p class="nx-none">This group is empty. The pin on a calculator adds it here.</p>`;
-const lastUsed = () => { const l = appSt.recentCalcs.slice(0, 4); return l.length ? `${head("Last used")}<div class="sv-rec">${l.map(id => `<button type="button" class="tile sv-rt" data-calc="${id}"><span class="pst">${ico(IC[F[id].ic], 17)}</span><b>${esc(F[id].t)}</b></button>`).join("")}</div>` : ""; };
-const dayRow = () => { const d = appSt.day && appSt.day.d === today() ? appSt.day : null, r = rd(RUN_K, {}), go = r.mode === "daily" && r.d === today() && r.at > 0; return `<section class="agroup">${row("daily", IC.target, "Daily 5", d ? `Done today, ${d.ok} of 5` : go ? `Continue at ${r.at + 1} of 5` : "Five short questions for today", d ? `<span class="crow-done" aria-hidden="true">${ico(IC.check, 13)}</span>` : "")}</section>`; };
+/* the five questions of today: green is right, the third color is still to do */
+function dayCard() {
+  const d = appSt.day && appSt.day.d === today() ? appSt.day : null, r = rd(RUN_K, {}), at = !d && r.mode === "daily" && r.d === today() ? r.at : 0, n = d ? 5 : at, st = PatoDrills.getStats();
+  return `<section class="hero-duty sv-day"><div class="hd-top"><span class="hd-loc">${esc(new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" }))}</span></div><div class="hd-mid"><div class="hd-big"><b>${n} / 5</b><span>questions today</span></div><span class="hd-sub">${d ? `${d.ok} right` : st.streak > 1 ? `${st.streak} right in a row` : ""}</span></div><div class="seg-bar" aria-hidden="true">${n ? `<i class="ok" style="flex:${n}"></i>` : ""}${n < 5 ? `<i class="bal" style="flex:${5 - n}"></i>` : ""}</div><div class="hd-acts one"><button type="button" class="btn ghost" data-do="daily">${d ? "" : '<i class="rdot bad pulse" aria-hidden="true"></i>'}<span>${d ? "Five more" : at ? `Continue at ${at + 1}` : "Start today's five"}</span></button></div></section>`;
+}
+const count = t => GROUPS[t].reduce((n, g) => n + g[2].length, 0);
+const places = () => `<div class="sv-go">${[["dose", IC.syringe, "Dose", "Medicines"], ["iv", IC.bag, "IV", "Drips and fluids"], ["check", IC.heart, "Checks", "Scores, OB, labs"]].map(([t, i, a, b]) => `<button type="button" data-${t === "check" ? "do" : "tab"}="${t}" aria-label="${a}, ${b}, ${count(t)} calculators"><span class="pst">${ico(i, 20)}</span><b>${a}</b><small>${b}</small></button>`).join("")}</div>`;
 const searchBox = () => `<label class="hsearch nx-alone sv-find">${ico(IC.search, 18)}<input type="search" id="home-q" value="${esc(hQ)}" placeholder="What do you need to solve?" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="What do you need to solve?"></label>`;
 function renderHome() {
-  mainBar(); const all = () => homeMain() + lastUsed();
-  V().innerHTML = isSplit() ? `<div class="nx-split"><div class="nx-l">${searchBox()}<div id="home-in" class="nx-body">${hQ ? homeList() : dayRow() + lastUsed()}</div></div><div class="nx-r">${homeMain()}</div></div>`
-    : `${searchBox()}<div id="home-in" class="nx-body">${hQ ? homeList() : all() + dayRow()}</div>`;
-  paintBuddy(V());
+  mainBar(); const top = `<div id="home-top" class="nx-body"${hQ ? " hidden" : ""}>${dayCard()}</div>`, l = `<div id="home-l" class="nx-body">${homeMain()}</div>`, res = `<div id="home-in" class="nx-body">${hQ ? homeList() : places() + (isSplit() ? "" : l)}</div>`;
+  V().innerHTML = isSplit() ? `<div class="nx-split"><div class="nx-l">${top}${searchBox()}${res}</div><div class="nx-r">${l}</div></div>` : `<div class="nx-body">${top}${searchBox()}${res}</div>`; paintBuddy(V());
 }
-function homePut() { const e = $("#home-in"); if (!e) return; e.innerHTML = hQ ? homeList() : isSplit() ? dayRow() + lastUsed() : homeMain() + lastUsed() + dayRow(); paintBuddy(e); wireSlides(e); }
+function homePut() { const e = $("#home-in"); if (!e) return; $("#home-top").hidden = !!hQ; e.innerHTML = hQ ? homeList() : places() + (isSplit() ? "" : `<div id="home-l" class="nx-body">${homeMain()}</div>`); paintBuddy(e); if (hQ) scrollTo(0, 0); }
 
-/* ---------- Dose and IV: every calculator in plain questions */
-const grpF = { dose: "", iv: "" }, TNAME = { dose: "Dose", iv: "IV" };
-const listHTML = (t, sel) => `${chips("grp", [["", "All"], ...GROUPS[t].map(g => [g[0], g[1]])], v => v === grpF[t])}<div id="grp-rows" class="nx-body">${grpRows(t, sel)}</div>`;
-const grpRows = (t, sel) => GROUPS[t].filter(g => !grpF[t] || g[0] === grpF[t]).map(g => `${grpF[t] ? "" : `<h3 class="section-title">${g[1]}</h3>`}${crows(g[2], sel)}`).join("");
+/* ---------- Dose, IV and the patient checks */
+const grpF = { dose: "", iv: "", check: "" }, TNAME = { dose: "Dose", iv: "IV", check: "Patient checks" }, isList = t => t in grpF;
+const listHTML = (t, sel) => `<div id="grp-l" class="nx-body">${grpRows(t, sel)}</div>`;
+const grpRows = (t, sel) => { const l = GROUPS[t].filter(g => !grpF[t] || g[0] === grpF[t]); return `<div id="grp-rows" class="nx-body">${l.map((g, n) => `${n ? `<h3 class="section-title">${g[1]}</h3>` : `<div class="hs-head-row sv-hh"><h3 class="section-title">${g[1]}</h3>${filtBtn(t, grpF[t] ? g[1] : "All")}</div>`}${crows(g[2], sel)}`).join("")}</div>`; };
 function renderList() {
-  const t = tab; mainBar(TNAME[t]); if (!isSplit()) { V().innerHTML = `<div class="nx-body">${listHTML(t)}</div>`; return; }
+  const t = tab; if (t === "check") childBar(TNAME[t]); else mainBar(TNAME[t]); if (!isSplit()) { V().innerHTML = listHTML(t); return; }
   if (C && TAB_OF[C.id] !== t) C = null;
   V().innerHTML = `<div class="nx-split"><div class="nx-l">${listHTML(t, C && C.id)}</div><div class="nx-r" id="cp-pane">${C ? cpHTML() : empty("Pick a calculator", "It opens here.")}</div></div>`; paintBuddy(V());
 }
@@ -72,8 +85,10 @@ function renderPins() {
   childBar("Your groups");
   V().innerHTML = `<div class="nx-body sv-pins">${pins.map((g, i) => `<section class="form sv-pg"><div class="sv-pt"><input type="text" data-pinn="${i}" value="${esc(g[0])}" maxlength="18" aria-label="Name of the group" autocomplete="off"><button type="button" class="iconbtn" data-pinup="${i}" aria-label="Move up"${i ? "" : " disabled"}>${ico(IC.down, 18).replace('<svg ', '<svg style="rotate:180deg" ')}</button><button type="button" class="iconbtn" data-pinrm="${i}" aria-label="Delete">${ico(IC.bin, 18)}</button></div><button type="button" class="arow-btn sv-pl" data-pined="${i}"><span class="am"><b>${n2(g[1].length, "calculator")}</b><small>${esc(g[1].map(x => F[x].t).join(", ") || "Nothing yet")}</small></span><span class="rval">${ico(IC.chev, 16)}</span></button></section>`).join("")}<button type="button" class="btn ghost wide" data-do="pinnew">${ico(IC.plus, 17)}<span>New group</span></button></div>`;
 }
-const pinPick = i => { pinE = i; const g = pins[i]; openSheet(g[0], `<div class="acard-gap sv-pk">${["dose", "iv"].flatMap(t => GROUPS[t]).map(q => `<h3 class="section-title">${q[1]}</h3><section class="agroup">${q[2].map(id => `<button type="button" class="arow-btn" data-pint="${id}" aria-pressed="${g[1].includes(id)}"><span class="pst">${ico(IC[F[id].ic], 17)}</span><span class="am"><b>${esc(F[id].t)}</b></span><span class="sv-ck">${ico(IC.check, 15)}</span></button>`).join("")}</section>`).join("")}</div>`); sheetBack = () => { if (tab === "pins" || tab === "home") showScreen(); }; };
+const pinPick = i => { pinE = i; const g = pins[i]; openSheet(g[0], `<div class="acard-gap sv-pk">${Object.keys(GROUPS).flatMap(t => GROUPS[t]).map(q => `<h3 class="section-title">${q[1]}</h3><section class="agroup">${q[2].map(id => `<button type="button" class="arow-btn" data-pint="${id}" aria-pressed="${g[1].includes(id)}"><span class="pst">${ico(IC[F[id].ic], 17)}</span><span class="am"><b>${esc(F[id].t)}</b></span><span class="sv-ck">${ico(IC.check, 15)}</span></button>`).join("")}</section>`).join("")}</div>`); sheetBack = () => { if (tab === "pins" || tab === "home") showScreen(); }; };
 /* the pin on a calculator page */
-function pinMenu(b, id) {
-  openGooeyMenu(b, [{ hdr: "Pin to" }, ...pins.map((g, i) => { const is = () => g[1].includes(id); return { grp: "", many: 1, label: g[0], on: is(), is, meta: " ", fn: () => { if (is()) g[1] = g[1].filter(x => x !== id); else g[1].push(id); savePins(); buzz(10); b.classList.toggle("on", pins.some(x => x[1].includes(id))); } }; }), { sep: true }, { label: "New group", fn: () => { closeGooeyMenu(); pins.push(["New group", [id]]); savePins(); go("pins"); } }], { preferDown: true, stayOpen: true });
+const pinIn = id => pins.some(g => g[1].includes(id));
+function pinSheet(id) {
+  openSheet("Pin to a group", `<div class="acard-gap sv-pk">${pins.length ? `<section class="agroup">${pins.map((g, i) => `<button type="button" class="arow-btn" data-pinto="${i}" aria-pressed="${g[1].includes(id)}"><span class="am"><b>${esc(g[0])}</b><small>${n2(g[1].length, "calculator")}</small></span><span class="sv-ck">${ico(IC.check, 15)}</span></button>`).join("")}</section>` : ""}<button type="button" class="btn ghost wide" data-do="pinnewin">${ico(IC.plus, 17)}<span>New group</span></button></div>`);
 }
+function pinTo(b) { const g = pins[+b.dataset.pinto], id = C.id, on = !g[1].includes(id); if (on) g[1].push(id); else g[1] = g[1].filter(x => x !== id); savePins(); buzz(10); b.setAttribute("aria-pressed", String(on)); b.querySelector("small").textContent = n2(g[1].length, "calculator"); $("#cp-pin").classList.toggle("on", pinIn(id)); }
