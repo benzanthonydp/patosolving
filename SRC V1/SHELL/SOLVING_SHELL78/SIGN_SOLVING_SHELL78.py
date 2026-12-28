@@ -3,8 +3,9 @@
 Android SDK (aapt2 + javac + d8 + zipalign + apksigner), and signs with PatoSolving's
 own isolated release keystore (PATOSOLVING/ANDROID/PATOSOLVING_KEY.p12).
 
-Never prints passwords or private key material.
-Usage: python -B SIGN_SOLVING_SHELL78.py [version_name] [version_code]
+Never prints passwords or private key material, and never makes a new release key: phones would refuse the update.
+Usage: python -B SIGN_SOLVING_SHELL78.py VERSION_NAME VERSION_CODE
+       python -B SIGN_SOLVING_SHELL78.py VERSION_NAME VERSION_CODE --test FOLDER   (a throwaway key in that folder. The real key is not touched)
 """
 import glob
 import gzip
@@ -37,6 +38,11 @@ D8 = os.path.join(BUILD_TOOLS, "d8.bat")
 ZIPALIGN = os.path.join(BUILD_TOOLS, "zipalign.exe")
 APKSIGNER = os.path.join(BUILD_TOOLS, "apksigner.bat")
 ALIAS = "patosolving"
+TEST = "--test" in sys.argv
+if TEST:
+    LATEST_DIR = os.path.abspath(sys.argv[sys.argv.index("--test") + 1])
+    ANDROID_DIR, ASSETS_DIR = os.path.join(LATEST_DIR, "KEY"), os.path.join(LATEST_DIR, "ASSETS")
+    KEYSTORE, PASS_FILE, ASSETS_BIN = os.path.join(ANDROID_DIR, "TEST.p12"), os.path.join(ANDROID_DIR, "TEST.txt"), os.path.join(ASSETS_DIR, "pato.bin")
 
 # Must match MainActivity.secret() byte-for-byte
 SEC_A = bytes([
@@ -89,6 +95,8 @@ def ensure_keystore(jdk_home):
     os.makedirs(ANDROID_DIR, exist_ok=True)
     if os.path.isfile(KEYSTORE) and os.path.isfile(PASS_FILE):
         return
+    if not TEST:
+        raise SystemExit("The release key is not in PATOSOLVING/ANDROID. Put it back from the backup. A new key would be refused by every phone.")
     pw = secrets.token_urlsafe(24)
     open(PASS_FILE, "w", encoding="ascii", newline="\n").write(pw + "\n")
     keytool = os.path.join(jdk_home, "bin", "keytool.exe")
@@ -104,7 +112,7 @@ def ensure_keystore(jdk_home):
     r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     if r.returncode != 0:
         raise SystemExit("keytool failed: " + r.stdout)
-    print("Created new isolated PatoSolving PKCS12 keystore in PATOSOLVING/ANDROID/")
+    print("throwaway test key made")
 
 
 def export_cert_der(jdk_home):
@@ -176,7 +184,7 @@ def compile_apk(jdk_home, ver_name, ver_code, blob, cert_der):
             "-0", ".bin",
             "--min-sdk-version", "24",
             "--target-sdk-version", "35",
-            "--version-code", str(ver_code),
+            "--replace-version", "--version-code", str(ver_code),
             "--version-name", ver_name,
             "--java", gen_dir,
             "-o", base_apk,
@@ -270,8 +278,7 @@ def compile_apk(jdk_home, ver_name, ver_code, blob, cert_der):
 
 
 if __name__ == "__main__":
-    ver = sys.argv[1] if len(sys.argv) > 1 else "1.0.0"
-    code = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    ver, code = sys.argv[1], int(sys.argv[2])
     jdk = find_jdk()
     ensure_keystore(jdk)
     cert = export_cert_der(jdk)

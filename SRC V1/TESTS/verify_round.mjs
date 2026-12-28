@@ -1,292 +1,34 @@
-// Hostile Roundness, Purity, Parity, Removal & Copyright Gate for PatoSolving 1.0.0.
-// Run: node "C:\Users\Eiko\Desktop\DEVELOPMENT\PATOSOLVING\SRC V1\TESTS\verify_round.mjs"
-import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { createServer } from 'node:http';
-import path from 'node:path';
-import { open, ROOT } from './cdp.mjs';
-
-const PARTS = path.join(ROOT, 'SRC V1', 'PARTS');
-const COPAR_PARTS = 'C:/Users/Eiko/Desktop/DEVELOPMENT/PATOWORKSPACE/PATOCOPAR APK/SRC V7/PARTS';
-const BUILT_HTML = path.join(ROOT, 'PATOSOLVING APP V1.html');
-
-let passCount = 0;
-let failCount = 0;
-
-function chk(name, ok, detail = '') {
-  if (ok) {
-    passCount++;
-    console.log(`PASS | ${name}`);
-  } else {
-    failCount++;
-    console.log(`FAIL | ${name}${detail ? ' | ' + (typeof detail === 'string' ? detail : JSON.stringify(detail).slice(0, 500)) : ''}`);
-  }
-}
-
-const sha256 = p => createHash('sha256').update(readFileSync(p)).digest('hex');
-
-// 1. Static source integrity checks
-const SHARED_5 = ['v87.css', 'pb.js', 'pet.css', 'ps-assets.json', 'web/lock-loader.js'];
-const shaDiffs = [];
-for (const rel of SHARED_5) {
-  const a = path.join(PARTS, rel);
-  const b = path.join(COPAR_PARTS, rel);
-  if (!existsSync(a) || !existsSync(b) || sha256(a) !== sha256(b)) shaDiffs.push(rel);
-}
-chk('5/5 shared files SHA-256 byte-identical to PatoCOPAR 9.5.6', shaDiffs.length === 0, shaDiffs);
-chk('Drugs files deleted (drugs_core.js & slv3.js absent)', !existsSync(path.join(PARTS, 'drugs_core.js')) && !existsSync(path.join(PARTS, 'slv3.js')));
-
-function collectFiles(dir, prefix = '') {
-  const out = [];
-  for (const ent of readdirSync(dir, { withFileTypes: true })) {
-    const rel = prefix ? `${prefix}/${ent.name}` : ent.name;
-    const full = path.join(dir, ent.name);
-    if (ent.isDirectory()) out.push(...collectFiles(full, rel));
-    else if (/\.(js|css|py|webmanifest|json|html)$/i.test(ent.name)) out.push({ rel, full });
-  }
-  return out;
-}
-
-const OWNED_PARTS = collectFiles(PARTS).filter(f => !SHARED_5.includes(f.rel) && !['style.css', 'prof.css'].includes(f.rel));
-const emDashFiles = [];
-const emojiFiles = [];
-const davisHits = [];
-const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
-const DAVIS_PATTERNS = [
-  /F\.\s*A\.\s*Davis/i,
-  /Davis's\s+Drug\s+Guide/i,
-  /Uncorrected\s+page\s+proofs/i,
-  /methazolDEDAMIDE/i,
-  /<<005>/,
-  /Vallerand/i,
-  /Sanoski/i,
-];
-
-for (const f of OWNED_PARTS) {
-  const txt = readFileSync(f.full, 'utf8');
-  if (txt.includes('\u2014')) emDashFiles.push(f.rel);
-  if (EMOJI_RE.test(txt)) emojiFiles.push(f.rel);
-}
-for (const f of collectFiles(PARTS)) {
-  const txt = readFileSync(f.full, 'utf8');
-  for (const re of DAVIS_PATTERNS) {
-    if (re.test(txt)) davisHits.push(`${f.rel} matched ${re}`);
-  }
-}
-
-chk('ZERO em dashes in authored PARTS/*', emDashFiles.length === 0, emDashFiles);
-chk('ZERO emojis in authored PARTS/*', emojiFiles.length === 0, emojiFiles);
-chk('ZERO copyrighted Davis strings in PARTS/*', davisHits.length === 0, davisHits);
-chk('Compiled PATOSOLVING APP V1.html exists', existsSync(BUILT_HTML), BUILT_HTML);
-
-if (!existsSync(BUILT_HTML)) {
-  console.log(`\n${passCount} pass, ${failCount} fail`);
-  process.exit(1);
-}
-
-const html = readFileSync(BUILT_HTML, 'utf8');
-chk('Compiled HTML has NO #file-restore backup input', !html.includes('id="file-restore"'));
-
-const srv = createServer((req, res) => {
-  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-  res.end(html);
-});
-await new Promise(r => srv.listen(0, '127.0.0.1', r));
-const url = `http://127.0.0.1:${srv.address().port}/`;
-
-const p = await open({ port: 9781, width: 393, height: 852, dpr: 1 });
-
-const SCAN_FN = `(() => {
-  const boxy = {};
-  const nativePickers = [];
-  const illegalClose = [];
-
-  document.querySelectorAll('select, input[type="date"], input[type="time"], input[type="month"], input[type="week"], input[type="color"], input[type="datetime-local"]').forEach(e => {
-    if (e.checkVisibility && e.checkVisibility()) nativePickers.push((e.tagName + '#' + (e.id || '') + '[type=' + (e.type || '') + ']'));
-  });
-
-  const closeContainers = ['#sheet-root', '.gmenu-single', '.st88-wrap', '.th-grid'];
-  const isCloseText = t => /^(\\u00d7|\\u2715|x|exit|close)$/i.test(t.trim());
-  for (const sel of closeContainers) {
-    document.querySelectorAll(sel + ' button').forEach(btn => {
-      if (!btn.checkVisibility || !btn.checkVisibility()) return;
-      const txt = (btn.innerText || '').trim();
-      const aria = (btn.getAttribute('aria-label') || '').trim();
-      if (isCloseText(txt) || /^(close|exit)$/i.test(aria) || /\\u00d7|\\u2715/.test(txt)) {
-        illegalClose.push(sel + ' -> ' + (txt || aria || btn.className));
-      }
-    });
-  }
-  const ab = document.querySelector('#appbar');
-  if (ab && (document.querySelector('#cl-stage') || document.querySelector('[data-ts]'))) {
-    ab.querySelectorAll('button').forEach(btn => {
-      if (!btn.checkVisibility || !btn.checkVisibility()) return;
-      const txt = (btn.innerText || '').trim();
-      const aria = (btn.getAttribute('aria-label') || '').trim();
-      if (isCloseText(txt) || /^(close|exit)$/i.test(aria)) {
-        illegalClose.push('#appbar(studio) -> ' + (txt || aria));
-      }
-    });
-  }
-
-  const alpha = s => {
-    const m = /\\(([^)]+)\\)/.exec(s || '');
-    if (!m) return 1;
-    const v = m[1].replace('srgb', '').trim().split(/[ ,/]+/);
-    return v.length > 3 ? parseFloat(v[3]) : 1;
-  };
-
+// The look and the rules, on every screen of the new app: nothing boxy, no phone pickers, no X buttons, no long dashes or emojis, nothing removed comes back, the shared files are PatoCOPAR's own. node verify_round.mjs
+import { createHash } from 'node:crypto'; import { existsSync, readFileSync, readdirSync } from 'node:fs'; import path from 'node:path'; import { serve, launch, phone, report, sl } from './pw.mjs';
+const PARTS = path.join(import.meta.dirname, '../PARTS'), COPAR = path.join(import.meta.dirname, '../../../PATOWORKSPACE/PATOCOPAR APK/SRC V7/PARTS'), { ok, end } = report(), sha = p => createHash('sha256').update(readFileSync(p)).digest('hex'), rd = f => readFileSync(path.join(PARTS, f), 'utf8');
+const SHARED = ['v87.css', 'pb.js', 'pet.css', 'ps-assets.json', 'web/lock-loader.js', 'style.css', 'prof.css', 'int.css', 'tally.css'];
+for (const f of SHARED) ok(`${f} is PatoCOPAR's own file`, existsSync(path.join(COPAR, f)) && sha(path.join(PARTS, f)) === sha(path.join(COPAR, f)), 'quiet');
+ok('no drugs files', !existsSync(path.join(PARTS, 'drugs_core.js')) && !existsSync(path.join(PARTS, 'slv3.js')));
+const all = readdirSync(PARTS, { recursive: true }).map(x => x.replace(/\\/g, '/')).filter(f => /\.(js|css|py|webmanifest|json|html)$/i.test(f) && !f.includes('__pycache__')), own = all.filter(f => !SHARED.includes(f)), hit = (l, re) => l.filter(f => re.test(rd(f)));
+const DASH = /\u2014/, EMO = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u; ok('no long dashes in the source', !hit(own, DASH).length, hit(own, DASH).join()); ok('no emojis in the source', !hit(own, EMO).length, hit(own, EMO).join());
+for (const re of [/F\.\s*A\.\s*Davis/i, /Davis's\s+Drug\s+Guide/i, /Uncorrected\s+page\s+proofs/i, /methazolDEDAMIDE/i, /<<005>/, /Vallerand/i, /Sanoski/i]) ok('nothing from the Davis book ' + re, !hit(all, re).length, hit(all, re).join() || 'quiet');
+const url = await serve(), b = await launch('chromium'), g = await phone(b, url, 393, 852, { seed: { psolv_settings_v1: JSON.stringify({ asked: 1, toured: 1, name: 'Ana' }) } }), jump = async s => { await g.evaluate(x => window.__draftApi.jump(x), s); await sl(330); }, has = q => g.evaluate(x => !!document.querySelector(x), q), txt = () => g.evaluate(() => document.body.innerText), n = q => g.locator(q).count();
+await jump('dose'); ok('the bar: Home, Dose, IV, Drills and the round button', (await g.locator('#tabbar button').allInnerTexts()).map(x => x.trim()).join() === 'Home,Dose,IV,Drills' && await g.locator('#fab-add').isVisible()); ok('18 calculators in Dose', await n('#view [data-calc]') === 18, await n('#view [data-calc]')); await jump('iv'); ok('17 calculators in IV', await n('#view [data-calc]') === 17, await n('#view [data-calc]'));
+await jump('empty'); ok('a calculator has its boxes and 16 keys', await n('.sv-pad .sv-key') === 16 && await n('.sv-cp [data-b]') >= 2); ok('the phone\'s Back is one function', await g.evaluate(() => typeof window.patoBack === 'function' && window.patoBack === window.__patoBack));
+await jump('profile'); ok('Profile: picture, nickname, Edit', await has('.idc.idc76 .idc76-av') && await has('.idc76-nm') && await has('.idc76-edit')); ok('Profile: no backup, no medals', !await has('#file-restore,#bk-sec,.bk-grid,.slv-shelf,.slv-medal') && !/Save backup|Load file|Backup/i.test(await txt()));
+await g.evaluate(() => { window.__fetch = window.fetch; window.fetch = async () => new Response('{"version":"9.9.9","shellMin":2}'); }); await g.ev('checkUpdate(true)'); await sl(900); ok('a new version: the island says it, with Update', /9\.9\.9/.test(await g.evaluate(() => document.querySelector('#island-host').innerText))); await jump('home'); ok('and a dot stays on Profile', await has('#pill-btn .up-dot')); await jump('profile'); ok('and Profile says it', /9\.9\.9 is ready/.test(await txt())); await g.evaluate(() => { window.fetch = window.__fetch; }); await g.ev('(upHas=null,islandClose&&0)').catch(() => {});
+await jump('buddy'); ok('the new nurse duck and 3 animals', (await g.evaluate(() => [...document.querySelectorAll('[data-ban]')].map(x => x.dataset.ban).join())) === 'own,duck,goat,cat'); await g.evaluate(() => document.querySelector('[data-ban=duck]').click()); await sl(300); for (let i = 0; i < 8; i++) await g.evaluate(() => document.querySelector('#cl-rand').click()); ok('no Punch in Buddy Studio', !/punch/i.test(await txt())); await g.evaluate(() => document.querySelector('[data-ban=own]').click()); await jump('theme'); ok('16 themes', await n('[data-ts]') === 16, await n('[data-ts]')); ok('no Punch in the themes', !/punch|Warm Espresso|Tribute/i.test(await txt())); await jump('more'); ok('no Punch or prank in settings', !/punch|prank/i.test(await txt()) && /pump/i.test(await txt()));
+const SCAN = () => {
+  const boxy = [], pick = [], close = [], alpha = s => { const m = /\(([^)]+)\)/.exec(s || ''); if (!m) return 1; const v = m[1].replace('srgb', '').trim().split(/[ ,/]+/); return v.length > 3 ? parseFloat(v[3]) : 1; }, vis = e => e.checkVisibility && e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  document.querySelectorAll('select,input[type=date],input[type=time],input[type=month],input[type=week],input[type=color],input[type=datetime-local]').forEach(e => { if (vis(e)) pick.push(e.tagName + '#' + e.id); });
+  document.querySelectorAll('#sheet-root button,.gmenu-single button,.st88-wrap button,.th-grid button,#appbar button').forEach(e => { if (vis(e) && (/^(\u00d7|\u2715|x|exit|close)$/i.test(e.innerText.trim()) || /^(close|exit)$/i.test(e.getAttribute('aria-label') || ''))) close.push(e.className || e.id); });
   document.querySelectorAll('body *').forEach(e => {
-    if (e.closest('svg,canvas,table,#wel-root') || e.matches('#appbar,.fhead') || /^(script|style)$/i.test(e.tagName)) return;
-    const q = e.getBoundingClientRect();
-    if (q.width < 60 || q.height < 40 || q.right <= 0 || q.left >= innerWidth) return;
-    if (!e.checkVisibility || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return;
-    if (q.width >= innerWidth - 2 && (q.height > 300 || q.top <= 1 || q.bottom >= innerHeight - 1)) return;
-    const c = getComputedStyle(e);
-    const S = ['Top', 'Right', 'Bottom', 'Left'];
-    const four = S.every(s => parseFloat(c['border' + s + 'Width']) > 0 && alpha(c['border' + s + 'Color']) > 0.04);
-    const fill = alpha(c.backgroundColor) > 0.04;
-    if (!four && !fill) return;
-    const radii = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(s => parseFloat(c['border' + s + 'Radius']) || 0);
-    const r = Math.min(...radii);
-    if (e.classList.contains('sheet') && radii[0] >= 20 && radii[1] >= 20) return;
-    if (e.matches('.st88-tile,.st88-th-tile,.st88-mini,.st88-surprise,.th-tri,.slv-pst,.pst,.slv-tool-ic,.brand-logo,.eq-slot') && r >= 10) return;
-    if (r >= 16 || r >= q.height / 2 - 1) return;
-    if (!four) {
-      for (let x = e.parentElement, k = 0; x && k < 6 && x !== document.body; x = x.parentElement, k++) {
-        if (parseFloat(getComputedStyle(x).borderTopLeftRadius) >= 16) return;
-      }
-    }
-    const key = (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/).slice(0, 3).join('.') : e.tagName.toLowerCase()) + ' r=' + r.toFixed(1);
-    if (!boxy[key]) boxy[key] = Math.round(q.width) + 'x' + Math.round(q.height) + (four ? ' border' : '') + (fill ? ' fill' : '');
+    if (e.closest('svg,canvas,table,#wel-root') || e.matches('#appbar,.fhead,#sk0,script,style')) return; const q = e.getBoundingClientRect(); if (q.width < 60 || q.height < 40 || q.right <= 0 || q.left >= innerWidth || !vis(e)) return; if (q.width >= innerWidth - 2 && (q.height > 300 || q.top <= 1 || q.bottom >= innerHeight - 1)) return;
+    const c = getComputedStyle(e), four = ['Top', 'Right', 'Bottom', 'Left'].every(s => parseFloat(c['border' + s + 'Width']) > 0 && alpha(c['border' + s + 'Color']) > .04), fill = alpha(c.backgroundColor) > .04; if (!four && !fill) return; const rr = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(s => parseFloat(c['border' + s + 'Radius']) || 0), r = Math.min(...rr);
+    if (e.classList.contains('sheet') && rr[0] >= 20 && rr[1] >= 20) return; if (e.matches('.st88-tile,.st88-th-tile,.st88-mini,.st88-surprise,.th-tri,.pst,.brand-logo') && r >= 10) return; if (r >= 16 || r >= q.height / 2 - 1) return;
+    if (!four) for (let x = e.parentElement, k = 0; x && k < 6 && x !== document.body; x = x.parentElement, k++) if (parseFloat(getComputedStyle(x).borderTopLeftRadius) >= 16) return; boxy.push((e.id ? '#' + e.id : '') + '.' + String(e.className).trim().split(/\s+/).slice(0, 3).join('.') + ' r=' + r.toFixed(1) + ' ' + Math.round(q.width) + 'x' + Math.round(q.height));
   });
-
-  const bodyTxt = document.body.innerText || '';
-  const hasEmDash = bodyTxt.includes('\\u2014');
-  const hasEmoji = /[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}]/u.test(bodyTxt);
-
-  return { boxy, nativePickers, illegalClose, hasEmDash, hasEmoji };
-})()`;
-
-const boxySeen = {};
-const pickerSeen = [];
-const closeSeen = [];
-const emDashScreens = [];
-const emojiScreens = [];
-let screensAudited = 0;
-
-async function auditScreen(label, setupJs) {
-  await p.js(`${setupJs}; await new Promise(r => setTimeout(r, 260));`);
-  const res = await p.js(`return ${SCAN_FN};`);
-  screensAudited++;
-  for (const [k, v] of Object.entries(res.boxy || {})) {
-    (boxySeen[k] ||= { v, at: [] }).at.push(label);
-  }
-  for (const pk of res.nativePickers || []) pickerSeen.push(`${label}: ${pk}`);
-  for (const cl of res.illegalClose || []) closeSeen.push(`${label}: ${cl}`);
-  if (res.hasEmDash) emDashScreens.push(label);
-  if (res.hasEmoji) emojiScreens.push(label);
-}
-
-try {
-  await p.send('Page.addScriptToEvaluateOnNewDocument', { source: 'window.__skipWelcome = true;' });
-  await p.goto(url, 1500);
-  await p.js(`window.__draftApi.setHardware('di', 54, 24, 0, 0);`);
-
-  // Structural Parity & Purity assertions
-  const parity = await p.js(`
-    window.__draftApi.jump('dose');
-    await new Promise(r => setTimeout(r, 140));
-    const tabs = [...document.querySelectorAll('#tabbar button')].map(b => b.innerText.trim());
-    const hasFab = !!document.querySelector('#fab-add') && !document.querySelector('#fab-add').hidden;
-    const hasKeypad = document.querySelectorAll('.slv-pad .slv-key').length >= 16;
-    const hasEqSlots = document.querySelectorAll('.eq-slot').length >= 2;
-    const hasScopeGate = !!document.querySelector('#slv-scope-gate');
-    const hasDrugsTab = tabs.some(t => /drug/i.test(t));
-    const backParity = typeof window.patoBack === 'function' && window.patoBack === window.__patoBack;
-
-    window.__draftApi.jump('profile');
-    await new Promise(r => setTimeout(r, 140));
-    const idc = document.querySelector('.idc.idc76');
-    const hasIdc76 = !!idc && !!idc.querySelector('.idc76-av') && !!idc.querySelector('.idc76-nm') && !!idc.querySelector('.idc76-edit');
-    const hasForbiddenIdcParts = !!document.querySelector('.idc76-dot,.idc76-pills,.idc76-rows,.slv-shelf,.slv-medal');
-    const hasUpCard = !!document.querySelector('#up-card');
-    const profBodyTxt = document.querySelector('#view')?.innerText || '';
-    const hasBackup = !!document.querySelector('#file-restore,#bk-sec,.bk-grid') || /Save backup|Load file|Backup & Data/i.test(profBodyTxt);
-
-    window.__draftApi.jump('update_banner');
-    await new Promise(r => setTimeout(r, 140));
-    const hasUpBan = !!document.querySelector('#up-ban') && !!document.querySelector('#pill-btn .cm-dot[data-up="1"]');
-
-    window.__draftApi.jump('skeleton');
-    await new Promise(r => setTimeout(r, 140));
-    const hasSkel = document.querySelectorAll('.sk').length >= 3;
-
-    window.__draftApi.jump('buddy');
-    await new Promise(r => setTimeout(r, 140));
-    const animals = [...document.querySelectorAll('[data-ban]')].map(b => b.dataset.ban);
-    const buddyPunch = /punch/i.test(document.body.innerText);
-
-    window.__draftApi.jump('theme');
-    await new Promise(r => setTimeout(r, 140));
-    const themeCount = document.querySelectorAll('[data-ts]').length;
-    const themePunch = /punch|Warm Espresso|Tribute/i.test(document.body.innerText);
-
-    window.__draftApi.jump('more');
-    await new Promise(r => setTimeout(r, 140));
-    const morePunch = /punch|prank/i.test(document.body.innerText);
-
-    return {
-      tabs, hasFab, hasKeypad, hasEqSlots, hasScopeGate, hasDrugsTab, backParity,
-      hasIdc76, hasForbiddenIdcParts, hasUpCard, hasBackup, hasUpBan, hasSkel,
-      animals, buddyPunch, themeCount, themePunch, morePunch
-    };
-  `);
-
-  chk('3 tabs (Dose, IV, Drills) + FAB + Live Formula .eq-slot + keypad + 0 Drugs + 0 Scope Gate',
-    parity.tabs.join(',') === 'Dose,IV,Drills' && parity.hasFab && parity.hasKeypad && parity.hasEqSlots && !parity.hasDrugsTab && !parity.hasScopeGate, parity);
-  chk('1:1 PatoCOPAR Profile (.idc76 Avatar+Nickname+Edit, #up-card, 0 Backup & Data, 0 Medals)',
-    parity.hasIdc76 && !parity.hasForbiddenIdcParts && parity.hasUpCard && !parity.hasBackup, parity);
-  chk('Update Notification (#up-ban + red dot), Skeleton (.sk) & window.patoBack === window.__patoBack',
-    parity.hasUpBan && parity.hasSkel && parity.backParity, parity);
-  chk('0 Punch & 0 Dark Mode Prank (3 animals duck,goat,cat; 16 themes; clean More)',
-    parity.animals.join(',') === 'duck,goat,cat' && !parity.buddyPunch && parity.themeCount === 16 && !parity.themePunch && !parity.morePunch, parity);
-
-  const STATES = [
-    'welcome', 'dose', 'iv', 'basic', 'steps', 'hold', 'v04_hold', 'v51_ca',
-    'tools_sheet', 'formula_picker', 'convert', 'tapper', 'reference',
-    'drills', 'drill_active', 'trap', 'exam',
-    'profile', 'buddy', 'theme', 'more', 'patch', 'tour', 'update_banner', 'skeleton',
-  ];
-
-  for (const st of STATES) {
-    await auditScreen(`state:${st}`, `window.__draftApi.jump(${JSON.stringify(st)});`);
-  }
-
-  await auditScreen('sheet:edit_profile', `window.__draftApi.jump('profile'); await new Promise(r=>setTimeout(r,120)); document.querySelector('[data-do="editprofile"]')?.click();`);
-  await auditScreen('sheet:reset_data', `window.__draftApi.jump('profile'); await new Promise(r=>setTimeout(r,120)); document.querySelector('[data-do="askreset"]')?.click();`);
-
-  await p.js(`window.__draftApi.setDark(true);`);
-  await auditScreen('dark:dose', `window.__draftApi.jump('dose');`);
-  await auditScreen('dark:iv', `window.__draftApi.jump('iv');`);
-  await auditScreen('dark:steps', `window.__draftApi.jump('steps');`);
-  await p.js(`window.__draftApi.setDark(false);`);
-  await p.size(1024, 768, 1);
-  await p.js(`window.__draftApi.setHardware('flat', 20, 16, 0, 0);`);
-  await auditScreen('ipad:dose', `window.__draftApi.jump('dose');`);
-  await auditScreen('ipad:iv', `window.__draftApi.jump('iv');`);
-  await auditScreen('ipad:profile', `window.__draftApi.jump('profile');`);
-
-  chk(`ZERO boxy cards (<16px) across ${screensAudited} screens`, Object.keys(boxySeen).length === 0, boxySeen);
-  chk(`ZERO native <select>/<input type=date> pickers across ${screensAudited} screens`, pickerSeen.length === 0, pickerSeen);
-  chk(`ZERO X/Exit buttons on sheets, studios, filters across ${screensAudited} screens`, closeSeen.length === 0, closeSeen);
-  chk(`ZERO rendered em dashes across ${screensAudited} screens`, emDashScreens.length === 0, emDashScreens);
-  chk(`ZERO rendered emojis across ${screensAudited} screens`, emojiScreens.length === 0, emojiScreens);
-  chk('ZERO console/page errors during roundness sweep', p.logs.length === 0, p.logs);
-} finally {
-  await p.close();
-  srv.close();
-}
-
-console.log(`\nverify_round.mjs: ${passCount}/${passCount + failCount} PASS`);
-process.exit(failCount ? 1 : 0);
+  const t = document.body.innerText; return { boxy, pick, close, dash: t.includes('\u2014'), emo: /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(t) };
+};
+const sum = { boxy: {}, pick: {}, close: {}, dash: {}, emo: {} }; let seen = 0, look = async label => { seen++; const r = await g.evaluate(SCAN); for (const k of ['boxy', 'pick', 'close']) r[k].forEach(x => { (sum[k][x] ||= []).push(label); }); if (r.dash) sum.dash[label] = 1; if (r.emo) sum.emo[label] = 1; };
+const states = await g.evaluate(() => window.__draftApi.states()); for (const s of states) { await jump(s); await look(s); }
+await jump('profile'); await g.evaluate(() => document.querySelector('[data-do="askreset"],[data-do="resetall"]')?.click()); await sl(400); await look('sheet: clear all');
+await g.evaluate(() => window.__draftApi.setDark(true)); for (const s of ['home', 'dose', 'tablets', 'dka', 'steps', 'question', 'profile']) { await jump(s); await look('dark ' + s); } await g.evaluate(() => window.__draftApi.setDark(false));
+await g.setViewportSize({ width: 1024, height: 768 }); await sl(400); for (const s of ['home', 'dose', 'tablets', 'dka', 'result', 'profile']) { await jump(s); await look('tablet ' + s); }
+for (const [k, t] of [['boxy', 'no square boxes'], ['pick', 'no pickers of the phone'], ['close', 'no X or Exit buttons'], ['dash', 'no long dashes on the screen'], ['emo', 'no emojis on the screen']]) ok(`${t}, ${seen} screens`, !Object.keys(sum[k]).length, JSON.stringify(sum[k]).slice(0, 700).replace('{}', ''));
+ok('no errors', !g.errs.length, g.errs[0] || ''); end();

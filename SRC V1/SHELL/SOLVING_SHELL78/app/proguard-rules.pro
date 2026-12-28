@@ -3,4 +3,5 @@
 }
 -keep class com.benz.patosolving.MainActivity { *; }
 -keep class com.benz.patosolving.Files { *; }
+-keep class com.benz.patosolving.UpdateJob { *; }
 -keepattributes *Annotation*,JavascriptInterface

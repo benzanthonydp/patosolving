@@ -1,0 +1,22 @@
+[p] Some things you can't measure with a syringe. How is this baby doing? When will that one be born? For these, somebody long ago made a small list, and we still use it every day.
+[0] They're in Dose too.
+[1] A baby was just born. One minute has passed. Everybody's looking at you. Let's go through it together.
+[2] First, the color.
+[3] The body is pink, but the hands and feet are still blue. That's very common in the first minutes. It gives one point.
+[4] Now the pulse.
+[5] One hundred forty beats. That's a strong little heart.
+[6] How does the baby respond when you touch it?
+[7] It cries! Good. That's what we want to hear.
+[8] And the muscles.
+[9] The arms and legs are moving well.
+[10] And the last one, breathing.
+[11] A good, loud cry.
+[12] Nine out of ten. You didn't have to add anything. And one thing to remember, if a baby needs help to breathe, you help first. The score can wait.
+[13] Let's go back.
+[14] Now let's go back nine months, to the very first question every mother asks.
+[15] You need one date from her. The first day of her last period.
+[16] It was in the month before this one.
+[17] She says it was the tenth.
+[18] Her cycle is the usual twenty eight days, so that's already there. Let's see.
+[19] And there's the day. Tell her it's a guess, a good one, but babies don't read calendars.
+[z] Look at the patient first, and at the list second. The points only help you to say it in a way that every nurse and every doctor understands.

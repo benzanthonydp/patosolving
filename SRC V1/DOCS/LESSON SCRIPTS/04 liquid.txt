@@ -1,0 +1,29 @@
+[p] Not everything comes as a tablet. There's syrup for the little ones, there are vials to inject, and there's powder that you have to mix yourself. Three labels, and one way of thinking.
+[0] All of them are in Dose.
+[1] We start with the syrup. The bottle says one hundred twenty five milligrams in five milliliters. Remember that five.
+[2] The order is two hundred fifty milligrams.
+[3] Next box.
+[4] The bottle has one hundred twenty five.
+[5] And one more.
+[6] But not in one milliliter. In five. This is the box people forget, and then the dose is five times wrong.
+[7] Let's see.
+[8] Ten milliliters. And please, use an oral syringe. The spoons at home are all different sizes.
+[9] Now an injection. We don't have to go back. The name at the top hides its neighbors.
+[10] There it is.
+[11] The order is thirty milligrams.
+[12] Next.
+[13] The vial has sixty.
+[14] And next.
+[15] In two milliliters.
+[16] Now, how do you give it? Into the vein, into a muscle, or under the skin?
+[17] Into a muscle. And look, now it wants to know which one, and how old the patient is. A small arm can't take as much as a big hip.
+[18] Let's get the answer.
+[19] One milliliter. Read the little notes too. They tell you which syringe to use, and what to check at that spot.
+[20] One more. Back to the neighbors.
+[21] This time it's a powder.
+[22] The order is five hundred milligrams.
+[23] Next.
+[24] You mixed it the way the label tells you. And now the label says, two hundred fifty milligrams in every milliliter. That's the number you want.
+[25] And the answer.
+[26] Two milliliters. When water goes into powder, it becomes more than the water you put in. That's why you always trust the strength on the label, and never only what you added.
+[z] Syrup, vial, powder. It was the same sentence every time. How much was ordered, how much is in there, and in how many milliliters. Read the label twice, and you'll be fine.

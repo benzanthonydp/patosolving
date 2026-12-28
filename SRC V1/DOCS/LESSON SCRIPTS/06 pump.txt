@@ -1,0 +1,24 @@
+[p] A pump does exactly what you tell it. That's wonderful, and it's also a little scary. It will never ask you, are you sure? So we ask.
+[0] Let's open IV.
+[1] An antibiotic, one hundred milliliters, and it should run in thirty minutes.
+[2] One hundred.
+[3] Next.
+[4] And thirty.
+[5] Before you go on, look at the small word next to it. It says minutes. If your order is in hours, change it here. This one little word causes so many mistakes.
+[6] Now the rate.
+[7] Two hundred. It sounds like too much, because you only have one hundred. But the pump thinks in hours. In half an hour, it will give you exactly your bag.
+[8] Good. Let's go back to the list.
+[9] And now something bigger. A drip in the ICU, one that keeps a blood pressure up.
+[10] The order looks long. Five micrograms, for every kilo, every minute. We only take the number, five.
+[11] Next.
+[12] Our patient weighs sixty four kilos. A real weight, from a scale, not a guess.
+[13] Next.
+[14] Now the bag. There are four hundred milligrams in it.
+[15] And next.
+[16] In two hundred fifty milliliters.
+[17] Let's see what the pump needs.
+[18] Twelve milliliters per hour. With medicines like this one, you never do it alone. Another nurse does the same math without seeing yours, and then you compare.
+[19] There's one more thing you'll need on your shift. You come in, and the drip is running already. What is the patient really getting?
+[20] It works the other way around too.
+[21] Now you give it the rate from the pump, and it tells you the dose. It's the best thing you can do in the first five minutes of a shift.
+[z] Volume, time, weight, bag. Say them out loud while you set the pump. And when the numbers are strong, call a second pair of eyes. That's not being unsure. That's being good.

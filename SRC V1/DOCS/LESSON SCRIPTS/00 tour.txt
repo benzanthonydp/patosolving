@@ -1,0 +1,14 @@
+[p] Hi, I'm Pato. Numbers can feel scary when there's a real patient at the end of them. I know. So let's take one short walk, and I'll show you where everything is before you ever need it.
+[0] This is Home. You don't have to know the name of a formula here. Just write what you need, the way you'd say it. Drops. Syrup. How many tablets.
+[1] These are your groups. When you go on duty in the ward for children, or in the delivery room, the right calculators are already waiting together.
+[2] Now let's look at Dose.
+[3] Every line here is a question, the same one you'd ask yourself at the medicine cart. Choose the question, and its calculator opens.
+[4] And next to it is IV.
+[5] Everything that runs through a line lives here. Drops, pumps, the strong drips of the ICU, and fluids.
+[6] Then there's Drills, where you get better at this.
+[7] Five questions a day. That's all. Five minutes while you wait for your ride, and in a month you'll be surprised at yourself.
+[8] See the round button? Your tools are in there.
+[9] A plain calculator, a converter, a counter for drops, and a small page with the rules you always forget. I forget them too.
+[10] One last stop. This is your own page.
+[11] The tutorials live here. The first one takes about a minute, and you can't break anything.
+[z] And that's the whole walk! I'll show you every step of every answer, so you never have to just believe me. But remember, I only help you check. You are the nurse. Now, go on and solve something. Quack!

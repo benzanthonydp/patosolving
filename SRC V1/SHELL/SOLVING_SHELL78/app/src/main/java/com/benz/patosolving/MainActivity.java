@@ -1,5 +1,6 @@
 package com.benz.patosolving;
 
+import android.Manifest;
 import android.annotation.TargetApi;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
@@ -13,6 +14,8 @@ import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
+import android.provider.Settings;
 import android.view.Display;
 import android.view.DisplayCutout;
 import android.view.View;
@@ -21,6 +24,7 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -50,6 +54,7 @@ import java.util.zip.GZIPInputStream;
 import javax.crypto.Cipher;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
+import org.json.JSONObject;
 
 /**
  * PatoSolving Native Android Shell 78 (com.benz.patosolving).
@@ -64,10 +69,14 @@ public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
     static final String HOME = "https://appassets.androidplatform.net/index.html";
     static final String OTA_BASE = "https://benzanthonydp.github.io/patosolving/";
-    static final int PICK = 1;
+    static final int PICK = 1, NOTIF = 3;
+    static final long OTA_MAX = 15L << 20, APK_MAX = 60L << 20;
 
     WebView web;
-    SharedPreferences prefs;
+    SharedPreferences prefs, store; // store: a second copy of everything the page saves
+    boolean pendingApk;
+    static volatile boolean visible;
+    static long goneAt;
     final ExecutorService io = Executors.newSingleThreadExecutor();
     final ExecutorService updIo = Executors.newSingleThreadExecutor();
     volatile boolean updBusy;
@@ -83,6 +92,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         WebView.setWebContentsDebuggingEnabled(false);
         prefs = getSharedPreferences("patosolving", MODE_PRIVATE);
+        store = getSharedPreferences("patostore", MODE_PRIVATE);
         if (prefs.getBoolean("secure", false)) {
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         }
@@ -99,6 +109,7 @@ public class MainActivity extends Activity {
             try { web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false); } catch (Throwable ignore) {}
         }
         web.setBackgroundColor(Color.TRANSPARENT);
+        root.setForeground(new ColorDrawable(prefs.getBoolean("barLight", true) ? 0xfff7f5ef : 0xff111512)); // the plain color until the page has drawn
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
 
@@ -164,11 +175,24 @@ public class MainActivity extends Activity {
         web.setWebChromeClient(new Chrome());
         web.addJavascriptInterface(new Bridge(), "PatoAndroid");
 
+        UpdateJob.schedule(this);
+        UpdateJob.clear(this);
         if (state != null) web.restoreState(state);
         if (web.getUrl() == null) web.loadUrl(HOME);
         if (Build.VERSION.SDK_INT >= 33) {
             try { unregisterBack = Back33.register(this, this::handleBack); } catch (Throwable ignore) {}
         }
+    }
+
+    /** The plain color lies on top of the page until the page has really drawn. */
+    static void drawn(final WebView v) {
+        v.postVisualStateCallback(0, new WebView.VisualStateCallback() {
+            @Override public void onComplete(long id) { uncover(v); }
+        });
+    }
+
+    static void uncover(WebView v) {
+        if (v.getParent() != null) ((View) v.getParent()).setForeground(null);
     }
 
     /** Unique PatoSolving 32-byte XOR secret (must match SIGN_SOLVING_SHELL78.py byte-for-byte). */
@@ -284,8 +308,23 @@ public class MainActivity extends Activity {
     static final String BROKEN = "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f5ef;color:#1c211d;font:16px/1.5 sans-serif;text-align:center;padding:24px}</style></head><body><div><b>This copy of PatoSolving cannot start.</b><p>Please install the official app.</p></div></body></html>";
 
     class Client extends WebViewClient {
+        /* the page's own process stopped (little memory): open it again, but not in a circle */
+        @TargetApi(26)
+        @Override public boolean onRenderProcessGone(final WebView v, RenderProcessGoneDetail d) {
+            long now = SystemClock.elapsedRealtime();
+            if (goneAt != 0 && now - goneAt < 20000) return false;
+            goneAt = now;
+            if (web == v) web = null;
+            try { ViewGroup p = (ViewGroup) v.getParent(); if (p != null) p.removeView(v); } catch (Throwable ignore) {}
+            try { v.destroy(); } catch (Throwable ignore) {}
+            if (visible && !isFinishing()) recreate();
+            return true;
+        }
+
         @Override public void onPageFinished(WebView v, String url) {
             loaded = true;
+            drawn(v);
+            v.postDelayed(() -> uncover(v), 3000);
             js("window.__patoSetInsets&&window.__patoSetInsets(" + insetsJson + ")");
         }
 
@@ -349,7 +388,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    byte[] downloadWithProgress(String urlStr, String kind) throws Exception {
+    byte[] downloadWithProgress(String urlStr, String kind, long max) throws Exception {
         reportProg(kind, 2, "connecting");
         HttpURLConnection c = (HttpURLConnection) new URL(urlStr).openConnection();
         c.setConnectTimeout(15000);
@@ -358,6 +397,7 @@ public class MainActivity extends Activity {
         if (c.getResponseCode() < 200 || c.getResponseCode() >= 300) throw new IOException("http");
         if (!allowedUpdateUrl(String.valueOf(c.getURL()))) throw new IOException("origin");
         long total = c.getContentLengthLong();
+        if (total > max) throw new IOException("too big");
         ByteArrayOutputStream o = new ByteArrayOutputStream();
         byte[] buf = new byte[32768];
         long got = 0;
@@ -367,6 +407,7 @@ public class MainActivity extends Activity {
             while ((n = in.read(buf)) > 0) {
                 o.write(buf, 0, n);
                 got += n;
+                if (got > max) throw new IOException("too big");
                 if (total > 0) {
                     int pct = Math.min(96, Math.max(5, (int) ((got * 96L) / total)));
                     if (pct >= lastPct + 4) { lastPct = pct; reportProg(kind, pct, "downloading"); }
@@ -413,6 +454,29 @@ public class MainActivity extends Activity {
             });
         }
 
+        @JavascriptInterface public void drawn() { runOnUiThread(() -> { if (web != null) MainActivity.drawn(web); }); }
+
+        /* one time only: Android 13 and newer shows no notice at all before the student says yes */
+        @JavascriptInterface public void askNotifyOnce() {
+            runOnUiThread(() -> {
+                if (Build.VERSION.SDK_INT < 33 || prefs.getBoolean("askedNotify", false) || UpdateJob.canNotify(MainActivity.this)) return;
+                prefs.edit().putBoolean("askedNotify", true).apply();
+                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIF);
+            });
+        }
+
+        @JavascriptInterface public void keep(String k, String v) { io.execute(() -> store.edit().putString(k, v).commit()); }
+
+        @JavascriptInterface public void drop(String k) { io.execute(() -> store.edit().remove(k).commit()); }
+
+        @JavascriptInterface public void dropAll() { io.execute(() -> store.edit().clear().commit()); }
+
+        @JavascriptInterface public String dump() {
+            JSONObject o = new JSONObject();
+            try { for (Map.Entry<String, ?> e : store.getAll().entrySet()) o.put(e.getKey(), String.valueOf(e.getValue())); } catch (Exception ignore) {}
+            return o.toString();
+        }
+
         @JavascriptInterface public int shellCode() { return installedCode(); }
 
         @JavascriptInterface public void bootOk() {
@@ -420,13 +484,13 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface public boolean otaUpdate(String urlStr, String expectedSha, String ver) {
-            if (updBusy || !allowedUpdateUrl(urlStr)) return false;
+            if (updBusy || !allowedUpdateUrl(urlStr) || expectedSha == null || !expectedSha.matches("[0-9a-fA-F]{64}")) return false;
             updBusy = true;
             updIo.execute(() -> {
                 try {
-                    byte[] raw = downloadWithProgress(urlStr, "ota");
+                    byte[] raw = downloadWithProgress(urlStr, "ota", OTA_MAX);
                     reportProg("ota", 98, "verifying");
-                    if (expectedSha != null && !expectedSha.isEmpty() && !expectedSha.equalsIgnoreCase(sha256Hex(raw))) {
+                    if (!expectedSha.equalsIgnoreCase(sha256Hex(raw))) {
                         throw new IOException("sha");
                     }
                     if (decryptBlob(raw) == null) throw new IOException("decrypt");
@@ -445,31 +509,45 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface public boolean installApk(String urlStr, String expectedSha) {
-            if (updBusy || !allowedUpdateUrl(urlStr)) return false;
+            if (updBusy || !allowedUpdateUrl(urlStr) || expectedSha == null || !expectedSha.matches("[0-9a-fA-F]{64}")) return false;
             updBusy = true;
             updIo.execute(() -> {
                 try {
-                    byte[] raw = downloadWithProgress(urlStr, "apk");
+                    byte[] raw = downloadWithProgress(urlStr, "apk", APK_MAX);
                     reportProg("apk", 98, "verifying");
-                    if (expectedSha != null && !expectedSha.isEmpty() && !expectedSha.equalsIgnoreCase(sha256Hex(raw))) {
+                    if (!expectedSha.equalsIgnoreCase(sha256Hex(raw))) {
                         throw new IOException("sha");
                     }
                     File d = Files.dir(MainActivity.this);
                     d.mkdirs();
                     File apk = new File(d, "patosolving-update.apk");
                     try (FileOutputStream os = new FileOutputStream(apk)) { os.write(raw); }
-                    Uri u = new Uri.Builder().scheme("content").authority(getPackageName() + ".files").appendPath(apk.getName()).build();
-                    Intent it = new Intent(Intent.ACTION_VIEW);
-                    it.setDataAndType(u, "application/vnd.android.package-archive");
-                    it.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    reportProg("apk", 100, "installer");
-                    runOnUiThread(() -> startActivity(it));
+                    runOnUiThread(() -> {
+                        if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+                            pendingApk = true;
+                            reportProg("apk", 98, "permission");
+                            try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); }
+                            catch (Throwable e) { pendingApk = false; reportProg("apk", 0, "error"); }
+                        } else openInstaller();
+                    });
                 } catch (Throwable ignore) {
                     reportProg("apk", 0, "error");
                 } finally { updBusy = false; }
             });
             return true;
         }
+    }
+
+    /** Android's own install window. The student always says yes there. */
+    void openInstaller() {
+        try {
+            Uri u = new Uri.Builder().scheme("content").authority(getPackageName() + ".files").appendPath("patosolving-update.apk").build();
+            Intent it = new Intent(Intent.ACTION_VIEW);
+            it.setDataAndType(u, "application/vnd.android.package-archive");
+            it.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(it);
+            reportProg("apk", 100, "installer");
+        } catch (Throwable e) { reportProg("apk", 0, "error"); }
     }
 
     void js(String code) {
@@ -497,7 +575,11 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onPause() { super.onPause(); if (web != null) web.onPause(); }
-    @Override protected void onResume() { super.onResume(); requestHighRefreshRate(); if (web != null) web.onResume(); }
+    @Override protected void onResume() { super.onResume(); requestHighRefreshRate(); if (web != null) web.onResume();
+        if (pendingApk && Build.VERSION.SDK_INT >= 26 && getPackageManager().canRequestPackageInstalls()) { pendingApk = false; openInstaller(); }
+    }
+    @Override protected void onStart() { super.onStart(); visible = true; }
+    @Override protected void onStop() { visible = false; super.onStop(); }
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); if (web != null) web.saveState(out); }
 
     @Override @SuppressWarnings("deprecation")

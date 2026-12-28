@@ -6,12 +6,15 @@ Usage:
   python -B build.py --web <DIR>          -> writes locked GitHub Pages PWA + version.json into <DIR>
   python -B build.py --web <DIR> --plain  -> writes unlocked local test PWA into <DIR>
   python -B build.py --web <DIR> --lock-origin <ORIGIN> -> locks PWA to custom origin for local tests
+  python -B build.py --test <FILE>        -> writes the app with draft_api.js (jump to a screen) for tests and drafts. It is never in a release
 """
 import base64
 import hashlib
 import json
 import os
+import re
 import shutil
+import subprocess
 import sys
 import zipfile
 
@@ -22,51 +25,49 @@ ROOT = os.path.dirname(S)
 rd = lambda p: open(p, encoding="utf-8", newline="").read()
 wr = lambda p, s: open(p, "w", encoding="utf-8", newline="").write(s)
 
-APP_VERSION = "1.0.0"
-SHELL_MIN = 1
+APP_VERSION = "2.0.0"
+SHELL_MIN = 2  # 2.0.0 needs the new Android part: one full install
 APK_LINK = "https://benzanthonydp.github.io/patosolving/patosolving.apk"
 OTA_LINK = "https://benzanthonydp.github.io/patosolving/pato.bin"
 
-CSS_FILES = ("style.css", "pet.css", "prof.css", "upd30.css", "v87.css", "solve.css")
-JS_FILES = (
-    "math_core.js",
-    "math_safety.js",
-    "math_formulas.js",
-    "drills.js",
-    "slv1.js",
-    "slv2.js",
-    "slv4.js",
-    "slv5.js",
-)
+CSS_FILES = ("style.css", "pet.css", "int.css", "tally.css", "prof.css", "upd30.css", "v87.css", "base.css", "solve.css")
+MATH_FILES = ("math_core.js", "math_safety.js", "math_formulas.js", "drills.js")
+JS_FILES = ("sol0.js", "sol1.js", "duck.js", "copar.js", "sol2.js", "sol3.js", "sol4.js", "sol5.js", "sol6.js", "lessons.js", "tour.js", "sol8.js")
+SOURCES = os.path.join(ROOT, "CONTENTS", "02-SOURCE-AUDIT-LOG-170-SOURCES.md")
 
-for f in ("solve.css", "upd30.css", "web/sw.js", "web/web.js") + JS_FILES:
+for f in ("solve.css", "base.css", "web/sw.js", "web/web.js", "draft_api.js") + JS_FILES + MATH_FILES:
     assert "\u2014" not in rd(os.path.join(N, f)), f"Em dash found in {f}"
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, N)
 import welcome
 
-pb = welcome.patch(rd(os.path.join(N, "pb.js")))
-assert "</script" not in pb.lower(), "Closing script tag found in pb.js"
 
-logo_path = os.path.join(N, "web", "icon-192.png")
-assert os.path.isfile(logo_path), "Missing web/icon-192.png"
-logo_uri = "data:image/png;base64," + base64.b64encode(open(logo_path, "rb").read()).decode("ascii")
+def b64(*path):
+    return base64.b64encode(open(os.path.join(N, *path), "rb").read()).decode("ascii")
 
-assets = json.load(open(os.path.join(N, "ps-assets.json"), encoding="utf-8"))
-duck_svg = assets.get("logo", "").replace(' class="pxd wel-duck"', "")
 
-js = pb + "\n" + "\n".join(rd(os.path.join(N, f)) for f in JS_FILES)
-if "@@APPVER@@" in js:
-    js = js.replace("@@APPVER@@", APP_VERSION)
-if "@@LOGO_URI@@" in js:
-    js = js.replace("@@LOGO_URI@@", logo_uri)
-if "@@DUCK@@" in js:
-    js = js.replace("@@DUCK@@", duck_svg)
+def sources():
+    """The 170 sources of the audit log: id to [title, who, edition]."""
+    t = lambda x: re.sub(r"\s+", " ", re.sub(r"[*`]", "", x).replace("\u2014", ", ").replace(" ,", ",")).strip()
+    out = {m[1]: [t(m[2]), t(m[3]), t(m[4])] for m in re.finditer(r"^\| \*\*(M-\d{3})\*\* \| [^|]* \| ([^|]*) \| ([^|]*) \| ([^|]*) \|", rd(SOURCES).replace("\r\n", "\n"), re.M)}
+    assert len(out) == 170, len(out)
+    return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+
+
+js = "\n".join(rd(os.path.join(N, f)) for f in MATH_FILES) + "\n" + welcome.patch(rd(os.path.join(N, "pb.js"))) + "\n" + "\n".join(rd(os.path.join(N, f)) for f in JS_FILES)
+for key, value in (("@@APPVER@@", APP_VERSION), ("@@LOGO_URI@@", "data:image/png;base64," + b64("web", "icon-192.png")), ("@@SRC@@", sources())):
+    assert js.count(key) == 1, (key, js.count(key))
+    js = js.replace(key, value)
+if "--test" in sys.argv:
+    js += "\n" + rd(os.path.join(N, "draft_api.js"))
 assert "</script" not in js.lower(), "Closing script tag found in assembled JS"
 assert "@@" not in js, "Unreplaced @@ placeholder found in assembled JS"
+chk = subprocess.run(["node", "--check", "-"], input='(function(){\n"use strict";\n' + js + "\n})();", encoding="utf-8", capture_output=True)
+assert not chk.returncode, chk.stderr[:600]
 
-css = "\n".join(rd(os.path.join(N, f)) for f in CSS_FILES)
+css = "@font-face{font-family:'IBM Plex Sans';font-weight:400 700;font-display:block;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % b64("fonts", "IBMPLEXSANS-LATIN.woff2")
+css += re.sub(r"(?m)^\.waving tr\..*\n", "", "\n".join(rd(os.path.join(N, f)) for f in CSS_FILES).replace("\r\n", "\n"))
 assert "</style" not in css.lower(), "Closing style tag found in assembled CSS"
 
 OLDWV = r"""<script>
@@ -91,24 +92,48 @@ o.onclick=function(){try{sessionStorage.setItem(K,"1")}catch(e){}window.name=K;l
 </script>"""
 assert "</script" not in OLDWV[:-9].lower()
 
+def older_engine(t):
+    """Android's engine before about Chrome 118 loses the color of `border: 1px solid color-mix(.. var() ..)` and of such a shadow: it turns black.
+    The same line, with the color in a name of its own, is right everywhere. The shared files stay as they are."""
+    out, names, i = [], {}, 0
+    for m in re.finditer(r"(?<![\w-])(border(?:-top|-right|-bottom|-left)?|outline|box-shadow|text-shadow)(\s*:\s*)([^;{}]*color-mix\([^;{}]*)", t):
+        v, made, k = m[3], "", 0
+        if "var(" not in v:
+            continue
+        while (a := v.find("color-mix(", k)) >= 0:
+            d, b = 0, a + 9
+            while True:
+                d += {"(": 1, ")": -1}.get(v[b], 0)
+                b += 1
+                if not d:
+                    break
+            mix = v[a:b]
+            n = names.setdefault(mix, "--m%d" % len(names))
+            made += "%s:%s;" % (n, mix) if n + ":" not in made else ""
+            v = v[:a] + "var(%s)" % n + v[b:]
+            k = a + len(n) + 5
+        out += [t[i:m.start()], made, m[1], m[2], v]
+        i = m.end()
+    print("older engine:", len(names), "colors")
+    return "".join(out) + t[i:]
+
+
+css = older_engine(css)
 head = (
     '<!doctype html><html lang="en" data-theme="light" data-accent="sorrel"><head><meta charset="utf-8">'
     '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">'
     + OLDWV
     + '<meta name="theme-color" content="#f7f5ef">'
     '<title>PatoSolving</title>'
-    f'<style>\n{css}\n</style></head><body>\n'
+    '<script>try{var s=JSON.parse(localStorage.getItem("psolv_settings_v1"))||{},d=document.documentElement;d.dataset.theme=s.theme==="dark"?"dark":"light";if(/^[a-z0-9-]+$/.test(s.accent||""))d.dataset.accent=s.accent}catch(e){}</script>'
+    f'<style>#sk0{{position:fixed;inset:0;z-index:999;background:var(--cream,#f7f5ef)}}\n{css}\n</style></head><body><div id="sk0"></div>\n'
 )
-body = f'''<aside id="side" hidden aria-label="Parts"></aside>
-<div class="wrap"><header id="appbar" class="appbar"></header><main id="view"></main></div>
-<div id="qbar" hidden></div>
-<nav id="tabbar" aria-label="App"></nav>
+body = f'''<div class="wrap"><header id="appbar" class="appbar"></header><main id="view"></main></div>
+<div id="pad" hidden></div><nav id="tabbar" aria-label="App"></nav>
 <button type="button" id="fab-add" hidden aria-label="Tools"></button>
 <div id="island-host" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="edge-back" hidden></div>
-<div id="sheet-root"></div><div id="wel-root"></div><div id="tour-root"></div>
-<input type="file" id="file-avatar" accept="image/*" hidden aria-label="Upload profile photo">
+<div id="sheet-root"></div><div id="gate-root"></div><div id="wel-root"></div>
 <script>
 (function(){{
 "use strict";
@@ -193,6 +218,9 @@ if __name__ == "__main__":
             lock=("--plain" not in sys.argv),
             origin=(flag_value("--lock-origin").rstrip("/") if "--lock-origin" in sys.argv else None),
         )
+    elif "--test" in sys.argv:
+        wr(os.path.abspath(flag_value("--test")), app)
+        print("test page", len(app))
     elif "--install" in sys.argv:
         wr(os.path.join(ROOT, "PATOSOLVING APP V1.html"), app)
         print("installed PATOSOLVING APP V1.html", len(app))

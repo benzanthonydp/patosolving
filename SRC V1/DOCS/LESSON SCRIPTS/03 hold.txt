@@ -1,0 +1,17 @@
+[p] Sometimes the right answer is not a number. Sometimes the right answer is, stop. I want you to see what that looks like here, before you meet it on a real shift.
+[0] This one is a drip, so we go to IV.
+[1] Your patient has very high blood sugar, and the order is insulin through the vein. It sounds simple. Let's see.
+[2] Before anything else, it asks for the potassium. That's on purpose. The lab says three point four.
+[3] Now the next box.
+[4] The patient weighs sixty eight kilos.
+[5] And we ask for the rate.
+[6] No rate. Only a hold. Insulin pushes potassium into the cells, and this patient has too little already. If you start now, the heart could be in danger.
+[7] It never leaves you alone with it. This part tells you what to do next, and who to call.
+[8] You might be curious about the number. Let's look.
+[9] It's here, because you should be able to learn from it. But it has a warning on top, and I mean it. This number is not for the patient.
+[10] Some hours later, the potassium was treated and the lab calls again. It's four point two now. Let's go back to that box.
+[11] We clear the old one first.
+[12] Four point two.
+[13] And we ask again.
+[14] Now there's a rate. The same patient, the same insulin, but the right moment. The doctor still gives the go, and you still watch the potassium.
+[z] When it says hold, it isn't scolding you. It's the friend who puts a hand on your arm and says, wait. Stop, look, and call. Nobody ever got in trouble for asking first.

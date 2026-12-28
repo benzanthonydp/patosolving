@@ -1,14 +1,12 @@
 /* ===== PATOSOLVING WEB BUILD ONLY (iPhone, iPad & Desktop PWA) ===== */
 (function(){
-  window.__patoWeb = true;
-  window.__patoApplyUpdate = () => location.reload();
+  window.__patoWeb = window.__psWeb = true; /* sol0.js and sol8.js: the update comes from the service worker, and the app itself shows the notice */
   const sw = "serviceWorker" in navigator;
   const host = location.hostname;
   const secure = location.protocol === "https:" || (location.protocol === "http:" && (host === "localhost" || host === "127.0.0.1" || host === "[::1]"));
   const standalone = () => navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
   const inject = css => { const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s); };
   inject(".wb{position:fixed;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:70;user-select:none;-webkit-user-select:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:10px;box-shadow:var(--shadow);color:var(--ink)}"
-    + ".wb-up{bottom:calc(96px + env(safe-area-inset-bottom,0px));grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px}body:has(.sheet) .wb-up,body:has(.wb-note) .wb-up{display:none}"
     + ".wb-note{bottom:calc(96px + env(safe-area-inset-bottom,0px))}"
     + ".wb .ic{color:var(--accent)}.wb b{display:block}.wb small{display:block;color:var(--muted);font-size:.86rem;line-height:1.35}"
     + ".wb-h{display:flex;gap:10px;align-items:flex-start}.wb-r{display:flex;gap:8px;justify-content:flex-end}"
@@ -38,7 +36,7 @@
   if (safari && !standalone() && (!st0 || !st0.iosNoteSeen)) {
     let tries = 0;
     const tm = setInterval(() => {
-      if (document.querySelector(".wb-up") || ++tries > 40) { if (tries > 40) clearInterval(tm); return; }
+      if (++tries > 40) { clearInterval(tm); return; }
       const wr = document.getElementById("wel-root");
       const gr = document.getElementById("gate-root");
       if (document.querySelector(".wb-note") || (wr && wr.firstChild) || (gr && gr.firstChild) || document.querySelector(".sheet")) return;
@@ -56,47 +54,10 @@
     }, 1500);
   }
 
-  if (sw && secure) {
-    let ubar = null, reloading = false;
-    const showBar = worker => {
-      if (ubar || !worker) return;
-      ubar = document.createElement("div"); ubar.className = "wb wb-up"; ubar.setAttribute("role", "status");
-      ubar.innerHTML = svgIcon("dn") + '<b>New version ready</b><button type="button" class="wb-b" id="wb-later">Later</button><button type="button" class="wb-b wb-s" id="wb-update">Update</button>';
-      document.body.appendChild(ubar);
-      ubar.querySelector("#wb-later").addEventListener("click", () => ubar.remove());
-      ubar.querySelector("#wb-update").addEventListener("click", () => {
-        reloading = true; worker.postMessage({ type: "SKIP_WAITING" });
-        setTimeout(() => { if (reloading) location.reload(); }, 2500);
-      });
-    };
-    navigator.serviceWorker.addEventListener("controllerchange", () => { if (reloading) { reloading = false; location.reload(); } });
-    window.__patoApplyUpdate = () => {
-      const reg = window.__patoSw;
-      if (!reg) { location.reload(); return; }
-      let done = false, timer = 0;
-      const go = w => {
-        if (done) return; done = true; clearTimeout(timer);
-        if (!w) { location.reload(); return; }
-        reloading = true; w.postMessage({ type: "SKIP_WAITING" });
-        setTimeout(() => { if (reloading) location.reload(); }, 2500);
-      };
-      const watch = w => {
-        const chk = () => { if (w.state === "installed") go(reg.waiting || w); else if (w.state === "redundant") go(null); };
-        w.addEventListener("statechange", chk); chk();
-      };
-      if (reg.waiting) { go(reg.waiting); return; }
-      timer = setTimeout(() => go(reg.waiting || null), 10000);
-      reg.addEventListener("updatefound", () => { if (reg.installing) watch(reg.installing); });
-      reg.update().then(() => { if (reg.waiting) go(reg.waiting); else if (reg.installing) watch(reg.installing); else go(null); }, () => go(null));
-    };
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js", { scope: "./" }).then(reg => {
-        const watch = w => { w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) showBar(reg.waiting || w); }); };
-        if (reg.waiting && navigator.serviceWorker.controller) showBar(reg.waiting);
-        reg.addEventListener("updatefound", () => { if (reg.installing) watch(reg.installing); });
-        document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
-        window.__patoSw = reg;
-      }).catch(() => {});
-    });
-  }
+  /* the app opens offline. A resumed home screen app looks for a new version quietly */
+  if (sw && secure) window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).then(reg => {
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+    }).catch(() => {});
+  });
 })();

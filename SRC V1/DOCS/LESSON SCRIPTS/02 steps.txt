@@ -1,0 +1,13 @@
+[p] Anyone can copy an answer. A good nurse knows where it came from. So this time we don't care about the number at all. We only look at the road that leads to it.
+[0] Let's go to Dose again.
+[1] The first question is fine.
+[2] We don't need to write anything today. We'll borrow an example.
+[3] This one is an antibiotic for an infection. A very normal order.
+[4] Look, all the boxes are filled in. Let's get the answer.
+[5] And now the part we came for.
+[6] Read it from the top. One line, one step. First what we know, then what we do with it, then how it's rounded. If you get lost in an exam, this is the order to go back to.
+[7] There's a second way too. Some teachers like this one better.
+[8] Here you write the units next to the numbers, and you cross out the ones that are the same above and below. If the only unit left is the one you want, you set it up right. If not, something is upside down.
+[9] And at the bottom, you can see where the rule comes from.
+[10] Real books and real guidelines. If something here is different from what your hospital says, follow your hospital, and ask.
+[z] Two roads, one answer. When both of them agree, you can breathe. Use the one that feels natural to you, and use the other one to check. Next comes the most important word in this whole app.

@@ -1,0 +1,20 @@
+[p] A child is not a small adult. A dose that does nothing to you could be far too much for a baby. So with children we don't ask only, how much. We first ask, is this safe?
+[0] Let's go to Dose.
+[1] This child weighs ten kilos, and there's an order. We'll check it before we give it.
+[2] Ten kilos. If somebody tells you pounds, change it first. That mistake is a big one.
+[3] Next.
+[4] Now open your drug guide. For this medicine it says, twenty to forty milligrams for every kilo, in one day. So the safe range starts at twenty.
+[5] Next.
+[6] And it goes up to forty.
+[7] Next.
+[8] Every eight hours, so that's three times a day.
+[9] And now what the doctor really ordered.
+[10] One hundred milligrams, each time.
+[11] Let's check it.
+[12] It's inside the range. Now you can give it, and you know why you can.
+[13] But what if the order was two hundred? It can happen. Somebody is tired, somebody writes it too fast. Let's try it.
+[14] Clear the box.
+[15] Two hundred.
+[16] And we ask again.
+[17] Hold. It's more than the safe maximum for this little one. So you don't give less on your own, and you don't give it anyway. You call, and you ask.
+[z] A child can't tell you that the dose feels wrong. You are the one who checks. It takes one minute, and it might be the most important minute of your day.

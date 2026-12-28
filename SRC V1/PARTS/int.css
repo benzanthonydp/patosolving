@@ -1,0 +1,332 @@
+/* PatoCOPAR 1.5 interview area (int): header buttons, part line, client sheet, Yes / No buttons, Summary. Loads after style.css. */
+
+/* ---------- 1. header buttons: 44 px tap targets ---------- */
+.appbar .iconbtn,.appbar .avatar-btn{width:44px;height:44px;position:relative;margin:0 3px}
+.appbar .iconbtn .ic,.appbar .avatar-btn .ic{width:18px;height:18px}
+.appbar .apptop-r,body.in-client .appbar .apptop-r{gap:0}
+.appbar .ab-left{gap:5px}
+.appbar .lchip{margin:0 3px}
+
+/* ---------- 2. part line ---------- */
+.pl{display:flex;align-items:center;justify-content:center;gap:2px;height:20px;min-width:0;margin:0 auto;border-radius:10px;font:400 .75rem var(--font-body);white-space:nowrap;color:var(--muted)}
+.pl b{font-weight:inherit}.pl small{font-size:inherit}
+.pl em{display:none;min-width:0;margin-left:4px;font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.pl .ic{width:11px;height:11px}
+.ptn:active{background:var(--hover)}
+
+/* ---------- 3. client sheet ---------- */
+.cs-band{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:10px 12px;border:1px solid var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line));background:var(--bad-bg);color:var(--bad-tx);border-radius:12px;font-weight:600}
+.cs-band .ic{flex:none}
+.cs-bt{flex:1;min-width:0}
+.cs-list{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+.cs-row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 10px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;font:inherit}
+.cs-row:first-child{border-top:0}
+.cs-row:active{background:var(--hover)}
+.cs-lt{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--accent);font:600 .75rem var(--font-body)}
+.cs-lt.bad{background:var(--bad-bg);color:var(--bad-tx)}
+.cs-pn{flex:1;min-width:0;font-weight:600;overflow-wrap:break-word;word-break:normal}
+.cs-bd{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px 2px 6px;border:1px solid var(--bad);border-color:color-mix(in srgb,var(--bad) 38%,transparent);background:var(--bad-bg);color:var(--bad-t,var(--bad));font:600 .75rem var(--font-body)}
+.cs-ok{display:inline-flex;align-items:center;gap:4px;color:var(--ok);font-weight:600;font-size:.75rem}
+.cs-row>.ic:last-child{color:var(--muted);flex:none}
+
+/* ---------- 4. Yes / No: two separate buttons (option A) + 5.4 .is-on & color-mix fallbacks ---------- */
+.ynp{display:flex;gap:8px;height:auto;border:0;border-radius:0;background:none;overflow:visible;flex:none}
+.ynp label{min-width:58px;min-height:44px;height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:.875rem;font-weight:500;box-shadow:0 1px 2px rgba(20,14,8,.04)}
+.ynp label .ic{display:none;flex:none}
+.ynp label:has(input:checked) .ic,.ynp label.is-on .ic{display:inline-block}
+.ynp label:has(input[value="Oo"]:checked),.ynp label.is-on:first-child{background:var(--ok-bg);background:color-mix(in srgb,var(--ok) 22%,transparent);border-color:var(--accent);border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok-t,var(--ok));font-weight:600;box-shadow:none}
+.ynp label:has(input[value="Wala"]:checked),.ynp label.is-on:nth-child(2){background:var(--bad-bg);background:color-mix(in srgb,var(--bad) 20%,transparent);border-color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--bad-t,var(--bad));font-weight:600;box-shadow:none}
+.ynp label::before{top:0;bottom:0;left:0;right:0}
+
+/* ---------- 5. Summary ---------- */
+.sm-th{display:flex;align-items:center;gap:12px}
+.sm-th .rg{flex:none}
+.sm-tn{flex:1;min-width:0;display:grid;gap:2px}
+.sm-tn b{font-size:1rem;overflow-wrap:anywhere}
+.sm-tn small{color:var(--muted)}
+.sm-x{gap:2px}
+.sm-sh,.sm-c>h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;font:600 1rem var(--font-body);letter-spacing:0;text-transform:none;color:var(--ink)}
+.sm-cnt{color:var(--bad-tx);font:600 .875rem var(--font-data)}
+.sm-fl{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border-top:1px solid var(--line);padding:4px 0;text-align:left;font:inherit;color:var(--ink)}
+.sm-x .sm-fl:first-of-type{border-top:0}
+.sm-ft{flex:1;min-width:0;overflow-wrap:break-word;word-break:normal}
+.sm-gob,.sm-gl{display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:600;font-size:.875rem;flex:none}
+.sm-gl{border:0;background:none;min-height:44px;padding:0 0 0 8px}
+.sm-fl .lttr{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:none;background:var(--bad-bg);color:var(--bad-tx);font:600 .75rem var(--font-body)}
+.sm-hm{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.sm-sh+.sm-hm{border-top:0}
+.sm-av{width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;flex:none;font:600 .75rem var(--font-body)}
+.sm-hn{display:grid;min-width:0;flex:1 1 auto}
+.sm-hn small{color:var(--muted)}
+.sm-tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:58%}
+.sm-tag,.sm-tg{display:inline-flex;align-items:center;border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:600;background:var(--soft);color:var(--accent);white-space:nowrap}
+.sm-tag.bad,.sm-tg.bad{background:var(--bad-bg);color:var(--bad-tx)}
+.sm-w{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sm-sh+.sm-w{border-top:0}
+.sm-w .ic{color:var(--bad);flex:none;margin-top:2px}
+.sm-wt{flex:1;min-width:0;overflow-wrap:break-word;word-break:normal}
+.sm-w .sm-tg{flex:none;margin-top:2px}
+.sm-ag+.sm-ag{margin-top:10px}
+.sm-agh{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:.75rem;margin-bottom:4px}
+.sm-agh.bad{color:var(--bad-tx)}
+.sm-chs{display:flex;flex-wrap:wrap;gap:5px}
+.sm-am{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:3px 8px;font-size:.75rem;background:var(--paper)}
+.sm-am .sm-ok{display:inline-flex;color:var(--ok)}
+.sm-am.no{color:var(--muted)}
+.sm-am.miss{border-color:color-mix(in srgb,var(--bad) 40%,var(--line));color:var(--bad-tx)}
+.sm-c{gap:0}
+.sm-c .sm-ed{flex:none;width:44px;height:44px;min-height:44px;border-radius:50%;display:grid;place-items:center;color:var(--accent);position:relative;margin:-4px -6px -4px 0}
+.sm-c .sm-ed::after{content:"";position:absolute;inset:0}
+.sm-c .sm-r{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:4px 12px;padding:5px 0;align-items:center}
+.sm-c .sm-r.sub{padding-left:10px}
+.sm-c .sm-r .sm-v{max-width:none;color:var(--ink);font-weight:600;text-align:right}
+.sm-c .sm-r .sm-l{color:var(--muted)}
+.sm-c .sm-r .sm-go{justify-self:end}
+/* Home: pair separator (only when this phone holds clients of other pairs) */
+.hs-t{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.hs-t span{min-width:0;overflow-wrap:anywhere}
+.hs-t b{font:500 .875rem var(--font-data);color:var(--ink);letter-spacing:0;flex:none}
+.hs-area{display:grid;gap:14px;min-width:0}
+.hs-area>*{min-width:0}
+.hs-rule{border:0;border-top:1px solid var(--line);margin:2px 0 4px}
+.hp-list{display:grid;gap:8px;min-width:0}
+.hp-r{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-align:left}
+.hp-r>.ic{color:var(--accent);flex:none}
+.hp-m{flex:1;min-width:0;display:grid}
+.hp-m b{font-weight:600;overflow-wrap:anywhere}
+.hp-m small{color:var(--muted);font-size:.75rem}
+.hp-c{display:flex;flex:none;color:var(--muted)}
+.hp-r[aria-expanded="true"] .hp-c{transform:rotate(90deg)}
+.hp-b{display:grid;gap:8px;min-width:0;margin:8px 0 2px 6px;padding-left:8px;border-left:2px solid var(--accent)}
+.hp-at{margin:0;color:var(--muted);font-size:.75rem}
+.field[data-hf="mo"][hidden]{display:none}
+/* Draft 9: names in capitals (shown; the stored value is not changed), remove a pair, load summary card, side-by-side compare */
+:root{--chg:color-mix(in srgb,var(--accent) 12%,var(--paper))}
+:root[data-theme="dark"]{--chg:color-mix(in srgb,var(--accent) 18%,var(--paper))}
+#rm-w{text-transform:uppercase}
+.dupw{margin-top:8px}.dupw p{margin:0 0 8px}.dupw .btnrow{display:flex;gap:8px;flex-wrap:wrap}.dupw .btn{min-height:44px}
+.autonote{margin:0 0 8px;font-size:.875rem;color:var(--muted)}
+.btn.dangerf{background:var(--bad-bg);background:color-mix(in srgb,var(--bad) 20%,transparent);border-color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--bad-t,var(--bad));font-weight:600}
+.btn.dangerf:disabled{background:var(--paper);border-color:var(--line);color:var(--muted);color:color-mix(in srgb,var(--ink) 68%,transparent);opacity:1}
+.sheet #pr-rm{width:100%;margin-top:12px}
+#load-sum{padding:2px 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.cmpc{display:grid;gap:10px;min-width:0}
+.cmpc .cmp-n,.cmpc .cmp-sum{margin:0}
+.cmpw{min-width:0}
+table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.875rem}
+.cmpt th{font-size:.75rem;letter-spacing:.06em;text-align:left;color:var(--muted);padding:4px 6px;border-bottom:1px solid var(--line);font-weight:600}
+.cmpt td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.cmpt td:first-child{color:var(--muted);width:30%}
+.cmpt tr.d td:not(:first-child){background:var(--chg)}
+.cmpc .confirm{margin-top:2px}
+.hp-r>.rg2{flex:none}
+.hp-r{gap:12px;padding:8px 12px}
+.bk{display:grid;gap:8px;min-width:0}
+.bk+.bk{margin-top:6px}
+.bk-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;background:var(--streak-bg);color:var(--head-ink);border-radius:12px;padding:7px 12px;font:600 .875rem var(--font-body);letter-spacing:0;text-transform:none}
+.bk-h span{min-width:0;overflow-wrap:anywhere}.bk-h b{flex:none;font-weight:600}
+.pcg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:2px;text-align:left;color:var(--ink);align-content:start;min-width:0;min-height:44px}
+.pc-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.pc-t .rg2{flex:none}
+.pc b{font-weight:600;font-size:.875rem;line-height:1.25;overflow-wrap:anywhere}
+.pc small{color:var(--muted);font-size:.75rem}
+.pc-m{color:var(--bad-tx);font-weight:600;white-space:nowrap}
+.pc.sel{border-color:var(--accent);background:var(--soft)}
+.pc:active{opacity:.82}
+
+/* 4.8 Other illness: the typed illness name sits inside the person box (.pbx) */
+.oth-out{display:grid;gap:4px}.oth-out:empty{display:none}
+.oth-mv{margin:0;font-size:.75rem}
+
+/* 3.8 Summary: the ring stays in the top card, one-row answer lines, the part strip, the household lines */
+.sm-th .rg{position:static;flex:none;right:auto;top:auto}
+.sm-th>.btn{flex:none}
+.sm-c .sm-r,.sm-c button.sm-tap{display:flex;align-items:center;gap:8px;grid-template-columns:none}
+.sm-c .sm-r .sm-l{flex:0 0 42%;max-width:42%;min-width:0}
+.sm-c .sm-r .sm-v{flex:1 1 0;min-width:0;max-width:none;text-align:right;overflow-wrap:break-word;word-break:normal}
+.sm-c .sm-r .sm-go{margin-left:auto;flex:none}
+.sm-c button.sm-tap>svg:last-child,.sm-c button.sm-tap>.ic:last-child{flex:none;margin-left:0}
+.sm-ps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sm-ps .sm-pc{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 2px;min-width:0;font:600 1rem var(--font-body)}
+.sm-ps .sm-pc i{font-style:normal;display:inline-flex;align-items:center;font:600 .875rem var(--font-data)}
+.sm-ps .sm-pc i.ok{color:var(--ok)}.sm-ps .sm-pc i.bad{color:var(--bad-tx)}
+.sm-c[data-sec]{scroll-margin-top:76px}
+.sm-hb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.sm-hb b{min-width:0;overflow-wrap:anywhere}
+.sm-hn .sm-go{min-height:44px}
+.sm-c .sm-r.miss{border-top:0;display:flex;width:auto;max-width:none;min-height:0;flex:none;justify-content:flex-start;font-size:inherit;font-weight:inherit;padding:5px 0;gap:8px}
+/* 3.8 fix: a Summary answer row is a button, so it keeps a 44 px tap target */
+.sm-c button.sm-tap{min-height:44px}
+/* 3.9 answer before Next: lock on Next, red outline on the first blank, one red line, the Leave sheet */
+#qbar #btn-next{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#qbar #btn-next .ic{flex:none}
+.gapbox{border-left:3px solid var(--bad);padding-left:9px;margin-left:-12px;border-radius:2px}
+.fu.gapbox,.qcard.gapbox{padding-left:9px}
+input.gapbox,.other-in.gapbox{border:1px solid var(--bad);margin-left:0;padding-left:18px;border-radius:999px;box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 12%,transparent)}
+.mrow.gapbox,.kid.gapbox{border-left:0;margin-left:0;padding-left:11px;box-shadow:inset 0 0 0 1.5px var(--bad);border-radius:12px}
+.grid-m .gapbox{margin-left:0}
+.gapln{margin:6px 0 0;color:var(--bad-tx);font-size:.875rem;font-weight:500;line-height:1.35}
+.lv-t{margin:0 0 12px;line-height:1.45}
+#roster .gapln{padding:6px 11px 8px;margin:0;border-top:1px solid var(--line)}
+.kid .gapln{margin:0}
+/* 3.9 Others: earlier typed answers as chips under the box */
+.tchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tchips .note{flex:none;margin:0}
+.tchip{min-height:44px;padding:0 14px;border:1.5px dashed var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:.875rem}
+/* 3.9 Not applicable */
+.napbox{display:flex;gap:10px;align-items:center;padding:10px 14px;min-height:0;border:1px solid var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);border-radius:16px;background:var(--ok-bg);background:color-mix(in srgb,var(--accent) 12%,var(--paper));color:var(--ok-t,var(--accent))}
+.napbox>span{display:grid;gap:1px}.napbox b{color:var(--ink);font-weight:600}.napbox small{color:var(--muted);font-size:.875rem}
+/* 8.6.5 Not applicable: the reason sits right under the selected pill, with Change the answer beneath it */
+.napnote{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:0 8px;padding:0 8px;color:var(--muted);font-size:.875rem;line-height:1.4;margin-top:-2px}
+.napnote>.ic{color:var(--accent);margin-top:2px}
+.napnote .napchg{grid-column:2;justify-self:start;min-height:44px;padding:0;margin-top:-2px}
+.yn.dim label{opacity:.5}
+.yn label.nap{grid-column:1/-1}
+.yn label.nap:has(input:checked),.yn label.nap.is-on{background:var(--streak-bg);background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--btn-ink);font-weight:600;box-shadow:none}
+.napchg{justify-self:start;min-height:44px;display:inline-flex;align-items:center}
+.yn.dim label:has(input:checked),.yn.dim label.is-on{opacity:1}
+/* 3.9 which one (filariasis, eye problem) */
+.whrow{display:grid;gap:6px;padding-left:2px;min-width:0}.whrow .fq{margin:0}
+.whrow.gapbox{padding-left:9px}
+/* 4.8 one box per person under Who has it?: avatar, name, year; a sliding row for each question */
+.pbx{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+.pbx>*{min-width:0}
+.pbh{display:flex;align-items:center;gap:8px}.pbh>b{flex:1;min-width:0;font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbh>b.pbyr{flex:none;font-weight:600;color:var(--muted)} /* 9.0.5 the fixed year of Other illness */
+.pbx .pick{width:auto;flex:none;min-width:104px;min-height:44px;padding:5px 14px;gap:8px;border-radius:999px;background:var(--cream)}.pbx .pick b{font-weight:600;font-size:.875rem}
+.pbx .fq{margin:0}.pbx .chip{min-height:44px;white-space:nowrap;flex:none}
+.pbo{display:grid;gap:6px}
+.pbl{justify-self:start;min-height:44px;white-space:normal;text-align:left}
+.pbx.gapbox{margin-left:0;border-left:0;padding-left:12px;box-shadow:inset 0 0 0 1.5px var(--bad)}.pbx .whrow.gapbox{margin-left:-6px;padding-left:3px}
+.sm-old{font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+/* 3.9 health programs: Know and Use grid */
+.progs{display:grid;gap:12px}
+.pgrid{display:grid;border-top:1px solid var(--line);width:100%}
+.pgh,.pgr{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px;align-items:center;border-bottom:1px solid var(--line)}
+.pgh{border-bottom:0;font:700 .75rem var(--font-body);letter-spacing:.06em;color:var(--muted);text-align:center;padding-top:6px}
+.pgr{min-height:52px}
+.pgr .pn{padding:6px 8px 6px 0;overflow-wrap:break-word;word-break:normal}
+.pgc{position:relative;display:grid;place-items:center;min-height:48px;cursor:pointer}
+.pgc input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pgc i{display:grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);color:transparent}
+.pgc input:checked+i{background:var(--streak-bg);background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--btn-ink)}
+.pgc input:focus-visible+i{outline:2px solid var(--accent);outline-offset:2px}
+.pgc.dis{cursor:default;opacity:.4}.pgc.dis input{cursor:default}
+.pgw{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.pgw[hidden]{display:none}
+.pgw .fq{font-size:.75rem;letter-spacing:.03em;color:var(--muted)}
+/* 3.9 maternal care per woman: square tick rows, one card per ticked woman */
+.mwl{display:grid;gap:8px}
+.mwr{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:6px 13px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;font-weight:500;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(20,14,8,.04)}
+.mwr.on{background:var(--streak-bg);background:color-mix(in srgb,var(--accent) 16%,var(--paper));border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--btn-ink);font-weight:600;box-shadow:none}
+.mwb{flex:none;width:22px;height:22px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:7px;color:transparent}
+.mwr.on .mwb{background:var(--streak-bg);background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--btn-ink)}
+.mwr.no .mwb{border-radius:50%}
+.mwl .mwr:not(.on) .mwb{display:none!important} /* 9.0.3: an unticked woman has no empty box gap, so her name lines up with Nobody (v87.css hides the box only for Nobody) */
+.mwr.no.on .mwb::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--btn-ink)}
+.mw{gap:12px}.mw .field{gap:6px}.mw .note{margin:0}
+.mw-del{padding-top:10px;border-top:1px solid var(--line)}
+.mw-na{display:flex;gap:10px;align-items:center;padding:10px 12px;min-height:56px;border-radius:12px;background:var(--hover);color:var(--muted)}
+.mw-na>span{display:grid;gap:1px}.mw-na b{color:var(--ink);font-weight:600}.mw-na small{font-size:.875rem}
+.mw-old{padding:10px 12px;border:1.5px dashed var(--line);border-radius:12px;line-height:1.45}
+.mw.gapbox,.mw [data-mf].gapbox{margin-left:0}
+.mw.gapbox{border-left:0;padding-left:11px;box-shadow:inset 0 0 0 1.5px var(--bad);border-radius:12px}
+.mw .gapln{margin:0}
+/* 3.9 immunization by vaccine and dose: a row per vaccine, a dot per dose, a live status line */
+.vx{gap:8px}
+.vxr{display:grid;grid-template-columns:minmax(64px,auto) 1fr auto;align-items:center;gap:8px;min-height:48px;border-top:1px solid var(--line)}
+.vxr:first-of-type{border-top:0}
+.vxr>b{font-weight:600}.vxr>small{color:var(--muted);font-family:var(--font-data);font-size:.75rem;text-align:right}
+.vxr.later>b{color:var(--muted);font-weight:500}
+.kid .vxr[data-vxrow]{grid-template-columns:104px minmax(0,1fr) auto!important} /* 9.0.8 aligned vertical dose column (dx = 0px) */
+@media (max-width:520px){.kid .vxr[data-vxrow]{grid-template-columns:96px minmax(0,1fr) auto!important}}
+.vxd{display:flex;gap:0;flex-wrap:nowrap}
+.vxdot{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.vxdot i{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);background:none;display:block}
+.vxdot[aria-pressed="true"] i{background:var(--streak-bg);background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--btn-ink)}
+.vxdot:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:12px}
+.vxl{display:flex;gap:10px;align-items:center;padding:10px 12px;min-height:56px;border-radius:12px;background:var(--hover);color:var(--muted)}
+.vxl.ok{background:var(--ok-bg);color:var(--ok)}.vxl.bad{background:var(--bad-bg);color:var(--bad-tx)}
+.vxl>span{display:grid;gap:1px}.vxl b{color:var(--ink);font-weight:600}.vxl small{color:var(--muted);font-size:.875rem}
+.vxb{display:flex;flex-wrap:wrap;gap:8px}.vxb .chip{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center}
+/* 4.0 interview rules: age hint, Education picked by the app, child weight */
+.agehint{margin:0;font-size:.75rem;line-height:1.3}
+.educ-b{display:grid}
+.kwopt{font-weight:400;color:var(--muted)}
+.kwn,.kwt{margin:0}.kwn:empty,.kwt:empty{display:none}
+.kwbad{color:var(--bad-tx)}
+.wtag{margin-left:8px;border:1px solid currentColor;border-radius:999px;padding:1px 8px;font:600 .75rem var(--font-body);text-transform:none}
+
+/* 4.4 prenatal checkups by trimester: three wide equal buttons (the months small under each) and the On track or Behind box. Press feedback is 160 ms scale only; Animations Off removes it. */
+.tb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tt6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.tt6 button{min-height:46px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:600 1rem var(--font-data)}
+.tt6 button[aria-pressed="true"]{background:var(--streak-bg);background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--btn-ink)}
+.tt-n{margin:0}.tt-n.ok{color:var(--ok);font-weight:600}.tt-n.no{color:var(--bad-t,var(--bad));font-weight:600}
+.tb3 button{display:grid;gap:2px;justify-items:center;align-content:center;min-height:56px;padding:9px 4px;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);font:600 .875rem var(--font-body);box-shadow:0 1px 2px rgba(20,14,8,.04)}
+.tb3 button small{font:500 .75rem var(--font-body);opacity:.75;text-align:center}
+.tb3 button[aria-pressed="true"]{background:var(--streak-bg);background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--btn-ink);box-shadow:none}
+.mw-stat{border-radius:12px;padding:10px 12px;font-weight:600;font-size:.875rem;line-height:1.4}
+.mw-stat[hidden]{display:none}
+.mw-stat.ok{background:var(--ok-bg);color:var(--ok)}.mw-stat.no{background:var(--bad-bg);color:var(--bad-tx)}.mw-stat.wait{background:var(--hover);color:var(--muted)}
+
+/* 5.2 / 5.4 Interview: privacy badge + locked shared Name input (RA 10173) */
+.grid-m .field{min-width:0;max-width:100%}
+.nm-lock-wrap{position:relative;display:flex;align-items:center;min-width:0;max-width:100%}
+.nm-lock-wrap input[readonly]{width:100%;min-width:0;background:var(--hover);color:var(--muted);border-style:dashed;padding-right:40px;cursor:default}
+.nm-lock-wrap .nm-lk{position:absolute;right:12px;color:var(--muted);display:grid;place-items:center;pointer-events:none}
+.priv-tag{display:inline-flex;align-items:center;gap:5px;width:auto;max-width:100%;justify-self:start;margin-top:2px;padding:3px 10px;border-radius:999px;border:1px solid var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent);background:var(--ok-bg);color:var(--ok-t,var(--accent));font:600 .75rem/1.3 var(--font-body);white-space:normal;overflow-wrap:anywhere}
+.priv-tag .ic{width:13px;height:13px;flex:none}
+/* 9.0.2 Last name and First name side by side; they stack only when 2 boxes no longer fit */
+.nm2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.nmb{display:grid;gap:6px;min-width:0;align-content:start}.nmb .flabrow{min-height:20px}
+@media (max-width:339px){.nm2{grid-template-columns:minmax(0,1fr)}}
+
+/* ==========================================================================
+   9.0.8 INTERVIEW POLISH: PLAIN-TEXT iOS LONG-PRESS GUIDE, AUTO-SKIPPED NAP,
+   4+ CHILD SWITCHER, FULL-WIDTH SINGLE-COLUMN TABLET & LANDSCAPE
+   ========================================================================== */
+
+/* Plain-text exclusive iOS long-press option guide (checkmark .opt kept intact!) */
+.opt-wrap{display:grid;gap:0;min-width:0;width:100%}
+.opt-wrap>label.opt{width:100%;margin:0;transition:transform 140ms var(--ease-out),background-color 140ms ease,border-color 140ms ease}
+label.opt.holding{transform:scale(.978);background:var(--hover)}
+.ios-gd{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-6px) scale(.97);transform-origin:top center;transition:grid-template-rows 280ms var(--spring-snappy),opacity 200ms ease,transform 280ms var(--spring-snappy),margin-top 240ms var(--ease-out);margin-top:0;pointer-events:none}
+.opt-wrap.gd-open .ios-gd{grid-template-rows:1fr;opacity:1;transform:translateY(0) scale(1);margin-top:6px;pointer-events:auto}
+.ios-gd-in{overflow:hidden}
+.ios-gd-card{
+  background:color-mix(in srgb,var(--paper) 92%,var(--accent) 4%);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));
+  border-radius:16px;padding:10px 13px;font-size:.82rem;line-height:1.42;color:var(--ink)
+}
+
+/* Auto-skipped Not applicable card */
+.nap-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nap-l{display:flex;align-items:center;gap:11px;min-width:0}
+.nap-ic{width:36px;height:36px;border-radius:50%;background:var(--ok-bg);color:var(--ok-t,var(--accent));display:grid;place-items:center;flex:none}
+.nap-l b{display:block;font-size:.92rem;color:var(--ink)}
+.nap-l small{display:block;font-size:.8rem;color:var(--muted)}
+.nap-ov{border:0;background:none;color:var(--btn-ink,var(--accent));font-size:.8rem;font-weight:700;padding:8px 10px;border-radius:999px;white-space:nowrap;min-height:44px;flex:none}
+
+/* Children at home 4+ switcher (single-column stacked everywhere) */
+.kid-sw-wrap{margin-bottom:4px;min-width:0;max-width:100%}
+.kid-sw-b .kdot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none;margin-left:2px}
+.kid-sw-b .kdot.kbad{background:var(--bad)}
+.kid-sw-b>.ic{display:none!important}
+.kid-h-r{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.micro-pill{font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--hover);color:var(--muted);white-space:nowrap}
+.kid-body-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.kid-wt-col,.kid-vx-col{display:grid;gap:10px;align-content:start;min-width:0}
+.vx-list{display:grid}
+.dx-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+
+/* Full-width single-column utilization on Tablet Split & Phone Landscape (never split cards or options) */
+html[data-lay="split"] .opts,html[data-lay="side"] .opts{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px;align-items:start}
+html[data-lay="split"] .kid-body-grid,html[data-lay="side"] .kid-body-grid{grid-template-columns:minmax(0,1fr)!important}
+html[data-lay="split"] .dx-grid,html[data-lay="side"] .dx-grid{grid-template-columns:minmax(0,1fr)!important}
+html[data-lay="split"] #survey>.card.qcard,html[data-lay="side"] #survey>.card.qcard,
+html[data-lay="split"] #survey>.qcard,html[data-lay="side"] #survey>.qcard,
+html[data-lay="split"] #survey>.dx-grid,html[data-lay="side"] #survey>.dx-grid,
+html[data-lay="split"] #survey>.kid-sw-wrap,html[data-lay="side"] #survey>.kid-sw-wrap,
+html[data-lay="split"] #survey>#kid-stage,html[data-lay="side"] #survey>#kid-stage{grid-column:1/-1!important;min-width:0}
+html[data-lay="split"] #survey,html[data-lay="side"] #survey{max-width:none!important;width:100%!important;margin:0!important}
