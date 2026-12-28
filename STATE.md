@@ -1,10 +1,10 @@
 # PatoSolving State (`STATE.md`)
 
-Updated: 2026-12-28 (1.0.0 LIVE on GitHub Pages + Private Source Repo Created)
-Active version: `1.0.0` (`com.benz.patosolving`)
-Status: **LIVE ON GITHUB PAGES (`https://benzanthonydp.github.io/patosolving/`)**
-- Public Live PWA Repo: `https://github.com/benzanthonydp/patosolving` (locked `WEB RELEASE/` only, HTTPS enforced)
-- Private Source Repo: `https://github.com/benzanthonydp/PATOSOLVING-SRC` (clean source, zero PDFs/keys)
+Updated: 2026-12-28 (1.0.0 LIVE on GitHub Pages + Signed Android APK + Single Repo)
+Active version: `1.0.0` (`com.benz.patosolving`, `versionCode 1`, Shell 78)
+Status: **LIVE ON GITHUB PAGES (`https://benzanthonydp.github.io/patosolving/`) + SIGNED ANDROID APK (`PATOSOLVING VER 1.0.0.apk`)**
+- Single Repo: `https://github.com/benzanthonydp/patosolving` (`main` = source, `gh-pages` = locked PWA + signed APK + encrypted `pato.bin` + `version.json`)
+- Android Release APK: `PATOSOLVING\APK VERSIONS\LATEST\PATOSOLVING VER 1.0.0.apk` (550,763 bytes, signed with isolated local key in `PATOSOLVING\ANDROID\`, cert SHA-256 `2d85fc7f151a542266f99596763c5dabb1728ba0941e8f58a41e5dcd3394fd80`)
 
 ## What Changed (100% Verified)
 - **3 Bottom Tabs (`Dose`, `IV`, `Drills`) + `+` Tools Sheet:** Dedicated `Dose` tab (18 formulas across `Dose`, `Pedia`, `OB & Scores`) and `IV` tab (17 formulas across `Rates`, `Drips`, `Fluids`) with independent persisted state, plus `+` FAB launching a clean 2x2 Velvet Waterfall Tools sheet (`Basic Math`, `Converter`, `Drip Tapper`, `Reference`). Drugs section stays completely deleted (`drugs_core.js` & `slv3.js` absent).
@@ -23,5 +23,5 @@ Status: **LIVE ON GITHUB PAGES (`https://benzanthonydp.github.io/patosolving/`)*
 - `graphify update "SRC V1"`: **612 nodes, 1169 edges, 35 communities** written to `SRC V1\graphify-out\`.
 
 ## Exact Next Step
-1. Open the live app on phone/tablet/desktop at `https://benzanthonydp.github.io/patosolving/` (Add to Home Screen on iOS/Android for full offline PWA).
-2. Optional later: build Android Shell 78 (`com.benz.patosolving`) with an isolated signing key if Benz wants a native `.apk` + OTA `pato.bin` alongside the live PWA.
+1. Install on Android directly via `https://benzanthonydp.github.io/patosolving/patosolving.apk` (or open `https://benzanthonydp.github.io/patosolving/` on iPhone/Android/Desktop as an offline PWA).
+2. For future updates: bump `APP_VERSION` in `build.py` (and `versionCode` in `SIGN_SOLVING_SHELL78.py` if Android shell changes), rebuild `--install`, run `SIGN_SOLVING_SHELL78.py`, rebuild `--web "WEB RELEASE"`, and push `main` + `gh-pages` to `benzanthonydp/patosolving`. Keep `PATOSOLVING\ANDROID\` backed up safely off-git (never lose the signing key).

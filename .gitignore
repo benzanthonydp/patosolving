@@ -15,6 +15,8 @@ APK VERSIONS/
 PATOSOLVING APP V1.html
 WEB RELEASE/
 SRC V1/vnew.html
+SRC V1/SHELL/**/assets/pato.bin
+SRC V1/SHELL/**/build/
 
 # Python / OS / IDE / Graphify cache noise
 __pycache__/

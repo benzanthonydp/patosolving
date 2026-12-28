@@ -19,14 +19,16 @@
 - `SRC V1\DOCS\DRAFTS\`: `DRAFT 1.0.0 PATOSOLVING.html`, `DRAFT 1.0.0 PATOSOLVING IMAGES\` (24 2x PNGs), `GEN_DRAFT_100.py`, `CAPTURE_VERIFY_DRAFT_100.mjs` (31 checks)
 - `SRC V1\graphify-out\`: AST code knowledge graph (`graphify query "<question>"` from `PATOSOLVING\SRC V1\`)
 
-## Live & Repos
-- Live PWA: `https://benzanthonydp.github.io/patosolving/`
-- Public Pages Repo (locked `WEB RELEASE/` only): `https://github.com/benzanthonydp/patosolving`
-- Private Source Repo: `https://github.com/benzanthonydp/PATOSOLVING-SRC`
+## Live & Repo
+- Live PWA + APK + OTA: `https://benzanthonydp.github.io/patosolving/`
+- Single Repo: `https://github.com/benzanthonydp/patosolving` (`main` = source, `gh-pages` = locked `WEB RELEASE/` deployed to GitHub Pages)
+- Local-Only Secrets (STRICTLY `.gitignore`d, NEVER commit): `ANDROID\PATOSOLVING_KEY.p12`, `ANDROID\KEY_PASSWORD.txt`, `DAVIS DRUG GUIDE FOR NURSES 18TH EDITION.PDF`
 
 ## Build & Verify Commands
 - Build standalone: `python -B "SRC V1\PARTS\build.py" --install`
-- Build locked PWA: `python -B "SRC V1\PARTS\build.py" --web "WEB RELEASE"`
+- Build & sign native Android APK + encrypted `pato.bin`: `python -B "SRC V1\SHELL\SOLVING_SHELL78\SIGN_SOLVING_SHELL78.py" 1.0.0 1`
+- Regenerate Android mipmap icons: `python -B "SRC V1\SHELL\MAKE_ICONS.py"`
+- Build locked PWA (+ APK & OTA in `version.json`): `python -B "SRC V1\PARTS\build.py" --web "WEB RELEASE"`
 - Math audit: `node "SRC V1\TESTS\math_audit.mjs"`
 - Roundness & purity gate: `node "SRC V1\TESTS\verify_round.mjs"`
 - Full 9-viewport + Real-Pointer + `file:///` + PWA E2E suite: `node "SRC V1\TESTS\verify_100.mjs"`
