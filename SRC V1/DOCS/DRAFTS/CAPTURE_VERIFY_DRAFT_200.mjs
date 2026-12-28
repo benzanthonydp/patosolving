@@ -1,8 +1,8 @@
 // Pictures of DRAFT 2.0.0, then the check of the finished Studio.
 // node CAPTURE_VERIFY_DRAFT_200.mjs shots APP.html 0/3 (a third, run them side by side)   |   node CAPTURE_VERIFY_DRAFT_200.mjs studio OUT.png
-// a 4th word, after or before: the pictures of LOOK 2 (new look, or the look of branch v200)
+// a 4th word, after or before: the pictures of the newest LOOK (new, or the look before). A 5th word is its number, 3 if left out
 import { mkdirSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
-const HERE = import.meta.dirname, [mode, arg, part = '0/1', L2] = process.argv.slice(2), N = L2 ? 'DRAFT 2.0.0 LOOK 2 PATOSOLVING' : 'DRAFT 2.0.0 PATOSOLVING', [k, of] = part.split('/').map(Number), w = n => new Promise(r => setTimeout(r, n));
+const HERE = import.meta.dirname, [mode, arg, part = '0/1', L2, LK = '3'] = process.argv.slice(2), N = L2 ? `DRAFT 2.0.0 LOOK ${LK} PATOSOLVING` : 'DRAFT 2.0.0 PATOSOLVING', [k, of] = part.split('/').map(Number), w = n => new Promise(r => setTimeout(r, n));
 const { open } = await import(pathToFileURL(path.join(HERE, '../../TESTS/cdp.mjs')).href);
 const p = await open({ port: 9100 + Math.floor(Math.random() * 800), width: 393, height: 852, dpr: 2 }); let bad = 0;
 if (mode === 'studio') {
@@ -12,7 +12,7 @@ if (mode === 'studio') {
   o.btn=q('.qa-btn').length;q('.nav-tab')[1].click();await w(1200);const g=q('#p-gal img');g.forEach(i=>i.loading='eager');await w(1200);o.gal=[g.length,g.filter(i=>i.naturalWidth).length];q('.nav-tab')[2].click();await w(200);o.find=q('.audit-tbl tbody tr').length;q('.nav-tab')[0].click();q('.qa-btn[data-jump=home2]')[0].click();document.getElementById('btn-dark').click();await w(500);o.dark=d().documentElement.dataset.theme;document.getElementById('btn-light').click();o.themes=document.getElementById('sel-theme').options.length;await w(900);o.ov=document.documentElement.scrollWidth-document.documentElement.clientWidth;return o`);
   console.log(JSON.stringify(r), JSON.stringify(p.logs.slice(0, 5))); await p.shot(arg); await p.close(); process.exit(0);
 }
-const SHOTS = JSON.parse(execFileSync('python', ['-B', '-X', 'utf8', `${HERE}/GEN_DRAFT_200${L2 ? '_LOOK2' : ''}.py`, L2 === 'before' ? 'before' : 'list'], { encoding: 'utf8' })), dir = `${HERE}/${N} IMAGES`; mkdirSync(L2 ? dir + '/BEFORE' : dir, { recursive: true });
+const SHOTS = JSON.parse(execFileSync('python', ['-B', '-X', 'utf8', `${HERE}/GEN_DRAFT_200${L2 ? '_LOOK' + LK : ''}.py`, L2 === 'before' ? 'before' : 'list'], { encoding: 'utf8' })), dir = `${HERE}/${N} IMAGES`; mkdirSync(L2 ? dir + '/BEFORE' : dir, { recursive: true });
 await p.goto(pathToFileURL(arg).href, 900);
 for (const [f, st, W, H, hw, sat, sab, sal, sar, dark] of SHOTS.filter((_, i) => i % of === k)) {
   const n0 = p.logs.length, still = !/^(welcome|tour|tut|dots|lesson)/.test(st); await p.size(W, H);

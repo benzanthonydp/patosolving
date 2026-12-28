@@ -1,7 +1,7 @@
 [p] The doctor orders 750 milligrams. You open the drawer, and the tablets say 250. How many do you give? Let's work it out together, slowly, the way you'll do it for the rest of your life.
 [0] It's a medicine to give, so we go to Dose.
 [1] How many tablets or capsules. That's exactly our question.
-[2] Here's the formula, and it's really just a sentence. What was ordered, over what you have, times how much that comes in. Every empty box is a number you can find on the order or on the label.
+[2] Here's the formula, and it's really just a sentence. What was ordered, over what you have, times how much that comes in. It stays on top the whole time, and it fills in while you type.
 [3] The box with the light is what the doctor ordered. Seven hundred fifty.
 [4] On to the next box.
 [5] Now look at the label. One tablet has two hundred fifty.

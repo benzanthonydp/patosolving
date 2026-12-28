@@ -14,19 +14,20 @@ const tSolve = p => tp(tKey("="), p || "Tap {{=}}.", () => !!C && !!C.r);
 const tMenuIt = t => () => [...document.querySelectorAll("#sheet-root [data-pick],#sheet-root [data-pinto]")].find(e => e.getClientRects().length && e.textContent.includes(t)) || null;
 const tPick = (k, t, v, p, p2) => [tp(`.sv-cp [data-c="${k}"],.sv-cp [data-r="${k}"]`, p, () => !!tMenuIt("")()), tp(tMenuIt(t), p2, () => !!C && C.i[k] === v)];
 const tSwap = (t, id) => [tp("#cp-name", "Tap the {{name}}. Its neighbors are in there.", () => !!tMenuIt("")()), tp(tMenuIt(t), `Tap {{${t}}}.`, () => !!C && C.id === id)];
-const tBack = p => tp("#ab-back", p || "Tap the {{back arrow}}.", () => tab !== "calc" && tab !== "conv" && tab !== "taps", () => !see("#ab-back")); /* a wide screen has the list beside it */
+const tBack = p => tp("#ab-back", p || "Tap the {{back arrow}}.", () => tab !== "calc" && tab !== "conv" && tab !== "taps", () => !see("#ab-back") || isSplit() && isList(tab)); /* a wide screen has the list beside it */
 const tTool = (k, p) => [tp("#fab-add", "Tap the {{round button}}.", () => !!see('#sheet-root [data-do="tool-math"]')), tp(`#sheet-root [data-do="tool-${k}"]`, p, () => tab === k)];
 const tpNext = (k, p) => tp(tKey("next"), p, () => C && C.f === k);
 
 const TOUR = [
   ak(".sv-find", "This is {{Home}}. Type what you need, like drops or syrup."),
+  ak("#home-cal", "Your week. A dot is a day you did your five questions."),
   ak("#pin-rows", "Your own groups. {{Filter}} shows another one."),
   tp(tTab("dose"), "Tap {{Dose}}.", () => tab === "dose"),
   ak("#grp-rows", "Each row says what it solves. Tap one and it opens."),
   tp(tTab("iv"), "Tap {{IV}}.", () => tab === "iv"),
   ak("#grp-rows", "Drops, pumps, drips and fluids are here."),
   tp(tTab("drills"), "Tap {{Drills}}.", () => tab === "drills"),
-  ak(".sv-day", "Five short questions every day keep you ready."),
+  ak(".hero-duty.sv-day", "Five short questions every day keep you ready."),
   tp("#fab-add", "The round button has the {{Tools}}. Tap it.", () => !!see('#sheet-root [data-do="tool-math"]')),
   ak("#sheet-root .agroup", "A plain calculator, a converter, a drop counter and a reference."),
   tp("#pill-btn", "Tap your {{Profile}}.", () => tab === "profile"),
@@ -37,7 +38,7 @@ const LESSONS = [
   { id: "tablet", t: "Solve a tablet dose", steps: [
     tp(tTab("dose"), "Tap {{Dose}}.", () => tab === "dose"),
     tp(tCalc("oral_dose"), "The order is 750 mg. The tablets are 250 mg. Tap it.", () => !!C && C.id === "oral_dose"),
-    ak(".sv-nb", "This is the formula. Each box is one number from the order or the label."),
+    ak(".sv-top", "This is the formula. It fills in with your numbers."),
     ...tNum("desired", "750", "The lit box is what the doctor ordered. Type {{750}}."),
     tpNext("have", "Tap {{Next}}."),
     ...tNum("have", "250", "Now what one tablet has. Type {{250}}."),
@@ -67,6 +68,7 @@ const LESSONS = [
     ...tNum("weight", "68", "The patient weighs 68 kg. Type {{68}}."),
     tSolve(),
     ak(".sv-ans", "HOLD, and no number. Potassium is too low for insulin."),
+    tp('.sv-ans [data-do="holdopen"]', "Tap {{HOLD}} to see why.", () => !!see(".sv-next")),
     ak(".sv-ans .sv-next", "This is what to do now."),
     tp('.sv-ans [data-do="steps"]', "Tap {{Steps}}.", () => !!see("#st-in")),
     ak("#st-in .sv-no", "The number is only in here, to learn from. Never give it."),
@@ -134,7 +136,7 @@ const LESSONS = [
     tSolve(),
     ak(".sv-ans", "12 mL per hour. Drips like this need a second nurse to check."),
     ...tPick("mode", "The dose running now", "reverse", "The pump is running already? Tap {{Find}}.", "Tap {{The dose running now}}."),
-    ak(".sv-nb", "Now it starts from the pump and tells you the dose.")
+    ak(".sv-top", "Now it starts from the pump and tells you the dose.")
   ] },
   { id: "child", t: "Children's doses", steps: [
     tp(tTab("dose"), "Tap {{Dose}}.", () => tab === "dose"),
