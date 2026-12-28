@@ -1,0 +1,368 @@
+{
+  "DOCS/DRAFTS/CAPTURE_VERIFY_DRAFT_100.mjs": {
+    "mtime": 1798449070.422715,
+    "seen": 1798449617.731385,
+    "ast_hash": "37ee8b721c9154683ed1c421f3068575",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/GEN_DRAFT_100.py": {
+    "mtime": 1798449070.2615058,
+    "seen": 1798449617.7313988,
+    "ast_hash": "c15d1a6cd89388c4e54c456a4cf1ca03",
+    "semantic_hash": ""
+  },
+  "PARTS/build.py": {
+    "mtime": 1798448649.9600568,
+    "seen": 1798449617.7314053,
+    "ast_hash": "a340725f51951b036b5117ae91723739",
+    "semantic_hash": ""
+  },
+  "PARTS/drills.js": {
+    "mtime": 1798437498.41778,
+    "seen": 1798441742.2753227,
+    "ast_hash": "d5e96c18535860363a10a1c252a3050a",
+    "semantic_hash": ""
+  },
+  "PARTS/lock.py": {
+    "mtime": 1798448649.830531,
+    "seen": 1798449617.731415,
+    "ast_hash": "ff403ce22d3126379bac4f38af0d7dc2",
+    "semantic_hash": ""
+  },
+  "PARTS/math_core.js": {
+    "mtime": 1798440986.4695632,
+    "seen": 1798441742.275329,
+    "ast_hash": "4f9b6f33de8eeab74f56cd8d3b0041b8",
+    "semantic_hash": ""
+  },
+  "PARTS/math_formulas.js": {
+    "mtime": 1798438424.37903,
+    "seen": 1798441742.2753325,
+    "ast_hash": "9b3e544a790d6c06266eef6622acdfde",
+    "semantic_hash": ""
+  },
+  "PARTS/math_safety.js": {
+    "mtime": 1798441800.1245313,
+    "seen": 1798441861.5939648,
+    "ast_hash": "6dfb9c3ac5c95759a6f5f3e3f8af83fc",
+    "semantic_hash": ""
+  },
+  "PARTS/pb.js": {
+    "mtime": 1798270201.4003334,
+    "seen": 1798441742.2753391,
+    "ast_hash": "c6cef1551c5a7c55f67f0de50e64588e",
+    "semantic_hash": ""
+  },
+  "PARTS/pet.css": {
+    "mtime": 1798270201.4013336,
+    "seen": 1798441742.275342,
+    "ast_hash": "c276ee797ea07b5de9dc6a74dd229bc0",
+    "semantic_hash": ""
+  },
+  "PARTS/prof.css": {
+    "mtime": 1798090511.814188,
+    "seen": 1798441742.2753458,
+    "ast_hash": "177a06fe253ef4524cd094ce084ec3e2",
+    "semantic_hash": ""
+  },
+  "PARTS/ps-assets.json": {
+    "mtime": 1798090511.8233788,
+    "seen": 1798441742.2753499,
+    "ast_hash": "2b8d136f4c33648b0beac466e331a381",
+    "semantic_hash": ""
+  },
+  "PARTS/slv1.js": {
+    "mtime": 1798449347.3187783,
+    "seen": 1798449617.7314453,
+    "ast_hash": "b355ae3f8c6bf8e144abd5f4a4efd26d",
+    "semantic_hash": ""
+  },
+  "PARTS/slv2.js": {
+    "mtime": 1798448751.0647342,
+    "seen": 1798449617.7314487,
+    "ast_hash": "2511e0809f7e90c5956d46cc4b10b50d",
+    "semantic_hash": ""
+  },
+  "PARTS/slv4.js": {
+    "mtime": 1798448580.3075025,
+    "seen": 1798449617.7314522,
+    "ast_hash": "3a4090dd4982518fabc0cb766942df11",
+    "semantic_hash": ""
+  },
+  "PARTS/slv5.js": {
+    "mtime": 1798449408.7728586,
+    "seen": 1798449617.731456,
+    "ast_hash": "724ecfb3109f9b2a69e487fe127d6e02",
+    "semantic_hash": ""
+  },
+  "PARTS/solve.css": {
+    "mtime": 1798449354.4533887,
+    "seen": 1798449617.7314596,
+    "ast_hash": "15b1b2a78b9b024d985c38326c99042a",
+    "semantic_hash": ""
+  },
+  "PARTS/style.css": {
+    "mtime": 1798321882.4427526,
+    "seen": 1798441742.275365,
+    "ast_hash": "3a11ea2ee1961bc93856395d5400fa3e",
+    "semantic_hash": ""
+  },
+  "PARTS/upd30.css": {
+    "mtime": 1798448649.636228,
+    "seen": 1798449617.7314665,
+    "ast_hash": "aaf91d9822d8057d643ede6b29005486",
+    "semantic_hash": ""
+  },
+  "PARTS/v87.css": {
+    "mtime": 1798270201.403334,
+    "seen": 1798441742.2753687,
+    "ast_hash": "849a5887d46cd978138abbe03b386346",
+    "semantic_hash": ""
+  },
+  "PARTS/web/lock-loader.js": {
+    "mtime": 1798090511.978639,
+    "seen": 1798441742.27537,
+    "ast_hash": "4cb21ad05dc9d954a09826e0f3a13cf3",
+    "semantic_hash": ""
+  },
+  "PARTS/web/sw.js": {
+    "mtime": 1798434289.251761,
+    "seen": 1798441742.2753718,
+    "ast_hash": "65a6b0e061db3ea0bad4a416f178f786",
+    "semantic_hash": ""
+  },
+  "PARTS/web/web.js": {
+    "mtime": 1798434289.4262967,
+    "seen": 1798441742.2753747,
+    "ast_hash": "e77cdfed6e8a48438b4663ef491e5e1c",
+    "semantic_hash": ""
+  },
+  "PARTS/welcome.py": {
+    "mtime": 1798434288.6620984,
+    "seen": 1798441742.275376,
+    "ast_hash": "3cd5c9f1bda4e40bd81c40cd0401c155",
+    "semantic_hash": ""
+  },
+  "TESTS/cdp.mjs": {
+    "mtime": 1798434289.7552297,
+    "seen": 1798441742.275378,
+    "ast_hash": "063bebbf6f0ce4b14887d1c1e382854c",
+    "semantic_hash": ""
+  },
+  "TESTS/math_audit.mjs": {
+    "mtime": 1798441060.414084,
+    "seen": 1798441742.2753797,
+    "ast_hash": "e44f3e1bd104a0b3049c6892a75a7d49",
+    "semantic_hash": ""
+  },
+  "TESTS/verify_100.mjs": {
+    "mtime": 1798449315.7002525,
+    "seen": 1798449617.7314975,
+    "ast_hash": "f377a50b6072faccbd28b517e70c9004",
+    "semantic_hash": ""
+  },
+  "TESTS/verify_round.mjs": {
+    "mtime": 1798449070.6261046,
+    "seen": 1798449617.731501,
+    "ast_hash": "465b8e02be89be65b57f52ddd05f7454",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING.html": {
+    "mtime": 1798449437.3275788,
+    "seen": 1798449617.7315047,
+    "ast_hash": "0eb8d1b31f36d849532c11b060ce23cd",
+    "semantic_hash": ""
+  },
+  "DOCS/HANDOFFS/12-28-2026-HANDOFF-ACCOUNT-SWITCH.md": {
+    "mtime": 1798433920.65611,
+    "seen": 1798441742.2753863,
+    "ast_hash": "42e5b75dbe6b4ab32142542b6299d518",
+    "semantic_hash": ""
+  },
+  "DOCS/PLANS/12-28-2026-PLAN-1.0.0-PATOSOLVING.md": {
+    "mtime": 1798433920.5319965,
+    "seen": 1798441742.275388,
+    "ast_hash": "2a50b0338d3f24d50d66a01a85f57ae1",
+    "semantic_hash": ""
+  },
+  "DOCS/PLANS/12-28-2026-PLAN-1.0.0-REDESIGN.md": {
+    "mtime": 1798440907.3325524,
+    "seen": 1798441742.2753897,
+    "ast_hash": "852b861d03582852b62482c91df3d1a1",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/04_steps_proof_sheet.png": {
+    "mtime": 1798449443.111977,
+    "seen": 1798449617.7315314,
+    "ast_hash": "ff0089f2ddd4d20d7d3a58f93d5998e5",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/05_high_alert_hold_dka.png": {
+    "mtime": 1798449443.666244,
+    "seen": 1798449617.7315357,
+    "ast_hash": "95a2887c8d8f85482017677b45e89f5c",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/06_er_split_hold_v04.png": {
+    "mtime": 1798449444.2549,
+    "seen": 1798449617.7315395,
+    "ast_hash": "cb4c3a14d2abea0e3ab989e9efad4e01",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/07_ca_salt_trap_v51.png": {
+    "mtime": 1798449444.804299,
+    "seen": 1798449617.7315433,
+    "ast_hash": "b57c1f386cb66a8a14dc08f1d6756e54",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/08_plus_tools_sheet.png": {
+    "mtime": 1798449445.5807948,
+    "seen": 1798449617.7315462,
+    "ast_hash": "fd0d6dfdd05ebacaaead0ba2269e3dfa",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/23_landscape_di_852.png": {
+    "mtime": 1798449454.9561553,
+    "seen": 1798449617.731588,
+    "ast_hash": "59f93c8a50265cfa0227961dd2f88f1c",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/24_ipad_32_68_split.png": {
+    "mtime": 1798449455.9580371,
+    "seen": 1798449617.7315907,
+    "ast_hash": "39916b2be471666d9c17e2dac46c6899",
+    "semantic_hash": ""
+  },
+  "PARTS/web/apple-touch-icon.png": {
+    "mtime": 1798447949.7382808,
+    "seen": 1798449617.7315967,
+    "ast_hash": "e2f21d3b7cd0076324c162094610b4a5",
+    "semantic_hash": ""
+  },
+  "PARTS/web/icon-192.png": {
+    "mtime": 1798447949.2777894,
+    "seen": 1798449617.7315996,
+    "ast_hash": "047c3fd36ba194be2c3344b3929e2029",
+    "semantic_hash": ""
+  },
+  "PARTS/web/icon-512.png": {
+    "mtime": 1798447949.2186465,
+    "seen": 1798449617.7316024,
+    "ast_hash": "560f06c62d79ddc94569f00451564373",
+    "semantic_hash": ""
+  },
+  "PARTS/web/icon-maskable-512.png": {
+    "mtime": 1798447949.6842515,
+    "seen": 1798449617.7316055,
+    "ast_hash": "83ea176b962af7f1e8d9e0d4e7862854",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/01_welcome_orange_logo.png": {
+    "mtime": 1798449441.178945,
+    "seen": 1798449617.731519,
+    "ast_hash": "4f3073bbb0e16ce0c96f2f77c88439aa",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/02_dose_live_formula.png": {
+    "mtime": 1798449441.7245338,
+    "seen": 1798449617.7315235,
+    "ast_hash": "4487b696454e92ccfa3e3a189257f77f",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/03_iv_live_formula.png": {
+    "mtime": 1798449442.3041856,
+    "seen": 1798449617.731527,
+    "ast_hash": "7d629b6a28c823dcb19a76ef7b2876ce",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/09_basic_math_tool.png": {
+    "mtime": 1798449446.1130693,
+    "seen": 1798449617.7315493,
+    "ast_hash": "7c1575c67de97306ff9ecd33c6cf4077",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/10_formula_picker_sheet.png": {
+    "mtime": 1798449446.9158604,
+    "seen": 1798449617.7315524,
+    "ast_hash": "46eaeef16d59da29503be1e1fc58a2a1",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/11_tool_converter.png": {
+    "mtime": 1798449447.4320183,
+    "seen": 1798449617.7315552,
+    "ast_hash": "a48465b8f5e5a22440e6a9b448e32544",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/12_tool_drip_tapper.png": {
+    "mtime": 1798449447.941506,
+    "seen": 1798449617.731558,
+    "ast_hash": "6556d5bbafa98f7bbef07539e81936d0",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/13_tool_reference.png": {
+    "mtime": 1798449448.483257,
+    "seen": 1798449617.7315612,
+    "ast_hash": "10db3525c98b839e921a76e00be6412c",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/14_drills_hub.png": {
+    "mtime": 1798449449.0256605,
+    "seen": 1798449617.7315636,
+    "ast_hash": "f29931c9ae5bf618f9cd72eefcc6a438",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/15_drill_keypad_active.png": {
+    "mtime": 1798449449.5512226,
+    "seen": 1798449617.7315662,
+    "ast_hash": "513e1b8d7444d85c74f482f45265dc97",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/16_drills_trap_diagnosis.png": {
+    "mtime": 1798449450.3255095,
+    "seen": 1798449617.7315688,
+    "ast_hash": "9f1c86e741d15cfbd81ce4b4881c8858",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/17_drills_timed_exam.png": {
+    "mtime": 1798449450.8651638,
+    "seen": 1798449617.7315714,
+    "ast_hash": "da7cbdd184119a1afa598f3fbec437f1",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/18_profile_copar_1to1.png": {
+    "mtime": 1798449451.3993037,
+    "seen": 1798449617.7315738,
+    "ast_hash": "e6c8a3bb941c6751c88fcc6656f62f63",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/19_buddy_studio.png": {
+    "mtime": 1798449451.9363399,
+    "seen": 1798449617.7315762,
+    "ast_hash": "5e837001ec16abe8cb596046ed9a29ac",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/20_theme_studio.png": {
+    "mtime": 1798449452.4997613,
+    "seen": 1798449617.7315788,
+    "ast_hash": "c1168627591ff3b2dd8624f4883a5675",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/21_update_banner_preview.png": {
+    "mtime": 1798449453.2989733,
+    "seen": 1798449617.7315814,
+    "ast_hash": "e5e25f7bc09003a2920c9d9146dcda87",
+    "semantic_hash": ""
+  },
+  "DOCS/DRAFTS/DRAFT 1.0.0 PATOSOLVING IMAGES/22_dark_mode_compact_360.png": {
+    "mtime": 1798449454.1227727,
+    "seen": 1798449617.731584,
+    "ast_hash": "f9dc09eca5d403822564df4fca09faa4",
+    "semantic_hash": ""
+  },
+  "PARTS/logo_orange.svg": {
+    "mtime": 1798447949.739751,
+    "seen": 1798449617.7315936,
+    "ast_hash": "d9a821355c8afb7270edc0674eb108bc",
+    "semantic_hash": ""
+  }
+}

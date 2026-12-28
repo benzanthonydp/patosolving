@@ -1,0 +1,25 @@
+# Local copyrighted reference PDFs (NEVER commit or bundle)
+*.pdf
+*.PDF
+DAVIS*
+
+# Local Android signing keys, passwords, and built APKs
+ANDROID/
+*PASSWORD*
+*.p12
+*.jks
+*.keystore
+APK VERSIONS/
+
+# Generated app outputs
+PATOSOLVING APP V1.html
+WEB RELEASE/
+SRC V1/vnew.html
+
+# Python / OS / IDE / Graphify cache noise
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+**/graphify-out/cache/
