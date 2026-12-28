@@ -1,17 +1,17 @@
 # Graph Report - SRC V1  (2026-12-29)
 
 ## Corpus Check
-- 86 files · ~239,268 words
+- 86 files · ~239,280 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: .xml 7, .woff2 2, .webmanifest 1)
 
 ## Summary
-- 1773 nodes · 3486 edges · 78 communities (61 shown, 17 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 120 edges (avg confidence: 0.85)
+- 1773 nodes · 3467 edges · 75 communities (58 shown, 17 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 101 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4ebe3120`
+- Built from commit: `9e16098a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -66,7 +66,6 @@
 - ref_node_fs
 - exam
 - PatoSolving `1.0.0` Complete UI/UX Redesign Plan
-- exam
 - UpdateJob
 - animOn
 - wwDrawFrame
@@ -76,13 +75,11 @@
 - PARTS 2.0.0/draft_api.js
 - renderRun
 - PARTS/draft_api.js
-- renderRun
 - wvRun
 - wvExpand
 - CAPTURE_VERIFY_DRAFT_200.mjs
 - renderProfile
 - evalBasicExpr
-- renderProfile
 - .onShowFileChooser
 - PARTS 2.0.0/sol0.js
 - PARTS/sol0.js
@@ -96,12 +93,12 @@
 2. `Rat` - 34 edges
 3. `Bridge` - 20 edges
 4. `showScreen()` - 19 edges
-5. `cpDraw()` - 14 edges
-6. `ansHTML()` - 14 edges
-7. `cpDraw()` - 14 edges
+5. `ansHTML()` - 14 edges
+6. `cpDraw()` - 14 edges
+7. `w5Acts()` - 14 edges
 8. `ansHTML()` - 14 edges
-9. `w5Acts()` - 14 edges
-10. `animOn()` - 13 edges
+9. `cpDraw()` - 14 edges
+10. `boxesOf()` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Where We Stand Right Now` --references--> `Rat`  [INFERRED]
@@ -118,7 +115,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (78 total, 17 thin omitted)
+## Communities (75 total, 17 thin omitted)
 
 ### Community 0 - "PARTS 2.0.0/sol5.js"
 Cohesion: 0.08
@@ -190,7 +187,7 @@ Nodes (48): buzz(), renderDrills(), renderRef(), back(), checkUpdate(), deepNow(
 
 ### Community 22 - "PARTS/sol8.js"
 Cohesion: 0.06
-Nodes (48): buzz(), renderDrills(), renderRef(), back(), checkUpdate(), deepNow(), DO, drawTabs() (+40 more)
+Nodes (51): back(), checkUpdate(), deepNow(), DO, drawTabs(), ED, edAsk(), edDrop() (+43 more)
 
 ### Community 23 - "PARTS 2.0.0/sol4.js"
 Cohesion: 0.08
@@ -233,8 +230,8 @@ Cohesion: 0.12
 Nodes (29): closeGooeyMenu(), ensureGooFilter(), _gMenuApplyFrame(), _gMenuDestroy(), _gMenuEnsureGoo(), _gMenuKillGoo(), loadPic(), openGooeyMenu() (+21 more)
 
 ### Community 33 - "PARTS/sol6.js"
-Cohesion: 0.10
-Nodes (31): BN, clkTx(), clock(), convKey(), convPad(), daily(), K, kBox() (+23 more)
+Cohesion: 0.08
+Nodes (52): ansOf(), BN, check(), clkTx(), clock(), convKey(), convPad(), cur() (+44 more)
 
 ### Community 35 - "ducks.py"
 Cohesion: 0.14
@@ -246,7 +243,7 @@ Nodes (24): CL_AN, CL_CROP, CL_TABS, clFirst(), clThumb(), ISL_CAP, ISL_DI, ISL_
 
 ### Community 37 - "PARTS/sol2.js"
 Cohesion: 0.14
-Nodes (24): CL_AN, CL_CROP, CL_TABS, clFirst(), clThumb(), ISL_CAP, ISL_DI, ISL_IN (+16 more)
+Nodes (23): CL_AN, CL_CROP, CL_TABS, clFirst(), clThumb(), ISL_CAP, ISL_DI, ISL_IN (+15 more)
 
 ### Community 38 - "DUCKS.py"
 Cohesion: 0.15
@@ -292,10 +289,6 @@ Nodes (13): check(), cur(), exam(), finishRun(), gradeOf(), pickTrap(), RKEYS(),
 Cohesion: 0.15
 Nodes (12): 1. `Solve` Tab (Tactile Clinical Calculator — Zero Text Walls), 2. `+` Button (`#fab-add` -> Compact 4-Tile Tools Sheet), 3. `Drills` Tab (Minimal Hub + Keypad Drills), 4. Welcome Back (Replaces Scope Gate Completely), 5. Minimal Profile, Zero Medals, Zero Punch, Automated Tests, Goal Description, Mandatory Visual Audit (+4 more)
 
-### Community 52 - "exam"
-Cohesion: 0.31
-Nodes (13): check(), cur(), exam(), finishRun(), gradeOf(), pickTrap(), RKEYS(), runDraw() (+5 more)
-
 ### Community 54 - "animOn"
 Cohesion: 0.41
 Nodes (12): animOn(), closeGooeyMenu(), closeSheet(), ensureGooFilter(), openGooeyMenu(), openSheet(), patoSpring(), reduced() (+4 more)
@@ -328,10 +321,6 @@ Nodes (8): ansOf(), fbHTML(), renderResult(), renderRun(), revSheet(), trapT(), 
 Cohesion: 0.29
 Nodes (3): fillC(), jCalc(), STATES
 
-### Community 62 - "renderRun"
-Cohesion: 0.32
-Nodes (8): ansOf(), fbHTML(), renderResult(), renderRun(), revSheet(), trapT(), whyOf(), wrongs()
-
 ### Community 63 - "wvRun"
 Cohesion: 0.43
 Nodes (7): wvClean(), wvCleanOneClip(), wvCleanOneFrame(), wvIsTrans(), wvOpaqueBc(), wvRun(), wvStop()
@@ -352,10 +341,6 @@ Nodes (6): edPhotoUI(), face(), prow(), renderEdit(), renderProfile(), vrow()
 Cohesion: 0.67
 Nodes (6): evalBasicExpr(), parseExpr(), parsePostfix(), parsePrimary(), parseTerm(), parseUnary()
 
-### Community 68 - "renderProfile"
-Cohesion: 0.33
-Nodes (6): edPhotoUI(), face(), prow(), renderEdit(), renderProfile(), vrow()
-
 ### Community 70 - "PARTS 2.0.0/sol0.js"
 Cohesion: 0.50
 Nodes (3): runUpdate(), UPT, webUpdate()
@@ -371,16 +356,16 @@ Nodes (3): runUpdate(), UPT, webUpdate()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `setTheme()` connect `runThemeRipple` to `slv1.js`, `PARTS 2.0.0/sol2.js`, `PARTS/sol2.js`?**
-  _High betweenness centrality (0.115) - this node is a cross-community bridge._
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `Rat` (e.g. with `Where We Stand Right Now` and `Goal Description`) actually correct?**
   _`Rat` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Should `PARTS 2.0.0/sol5.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07552159858947988 - nodes in this community are weakly interconnected._
 - **Why does `WAVE` connect `PARTS 2.0.0/sol2.js` to `runThemeRipple`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `showScreen()` (e.g. with `renderBuddyStudio()` and `renderProfile()`) actually correct?**
   _`showScreen()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `pb.js` be split into smaller, more focused modules?**
   _Cohesion score 0.05070028011204482 - nodes in this community are weakly interconnected._
-- **Why does `WAVE` connect `PARTS/sol2.js` to `runThemeRipple`?**
-  _High betweenness centrality (0.078) - this node is a cross-community bridge._
+- **Why does `renderBuddyStudio()` connect `PARTS 2.0.0/sol2.js` to `PARTS 2.0.0/sol8.js`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._

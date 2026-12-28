@@ -141,10 +141,10 @@ const DO = {
 };
 let tabT = 0; /* two open tabs on the web: read what the other one saved */
 addEventListener("storage", e => { if (PRAC || !e.key || !/^psolv/.test(e.key)) return; clearTimeout(tabT); tabT = setTimeout(() => { if (!PRAC) loadAll(); }, 60); });
-/* a fast double tap: the second one must not hit what just came up under the finger. The keypad is typed on fast, so it is left out */
+/* a fast double tap: the second one must not hit what just came up under the finger. The keypad is typed on fast, so it is left out. A tutorial step has its own wait (T.busy) */
 let tap0 = null;
 addEventListener("click", e => {
-  if (!e.isTrusted || !e.detail || !(e.target instanceof Element) || e.target.matches("input,select,textarea") || e.target.closest(".sv-pad,#tap-go")) return; const b = e.target.closest("button,a,label"), n = { t: e.timeStamp, x: e.clientX, y: e.clientY, k: b ? b.id + JSON.stringify(b.dataset) : "" }, o = tap0;
+  if (T && !T.page || !e.isTrusted || !e.detail || !(e.target instanceof Element) || e.target.matches("input,select,textarea") || e.target.closest(".sv-pad,#tap-go")) return; const b = e.target.closest("button,a,label"), n = { t: e.timeStamp, x: e.clientX, y: e.clientY, k: b ? b.id + JSON.stringify(b.dataset) : "" }, o = tap0;
   if (o && n.t - o.t < 350 && Math.abs(n.x - o.x) < 24 && Math.abs(n.y - o.y) < 24 && n.k !== o.k) { e.preventDefault(); e.stopImmediatePropagation(); return; } tap0 = n;
 }, true);
 /* an iPhone gives a tap only to a place that listens for one */
