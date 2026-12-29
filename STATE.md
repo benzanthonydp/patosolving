@@ -1,14 +1,14 @@
 # PatoSolving state
 
 Updated: 12-29-2026
-**Live: 2.0.0** (web and Android, version code 2, shellMin 2), https://benzanthonydp.github.io/patosolving/. Benz called the app final and said "build, test, and push it live". That OK was for this one release.
+**Live: 2.0.1** (web and Android, version code 3, shellMin 3), https://benzanthonydp.github.io/patosolving/. Benz said "push it live" on 12-29-2026. That OK was for this one release.
 
-## 2.0.1, not published (local branch `v201`, code 3, shellMin 3: one full install, because the logo is in the Android part)
+## What 2.0.1 is (one full install, because the logo is in the Android part)
 - First start: Welcome, then the tour page, "Not now" leads to Home. No Edit details any more (Benz, 12-29-2026).
 - All screens checked on 60 sizes (30 devices, upright and sideways, 260x512 to 2560x1440) in both engines with the new `TESTS/sizes.mjs`. Fixed: keypad at the side was cut on low screens (Basic math on 480x320), flip phone covers, long names at 360 wide, the tour page on big screens. Patch notes said "Not out yet" for 2.0.0.
 - New logo in the style of PatoCOPAR, PatoAdmin and PatoStudy, orange (Benz, 12-29-2026). Picture: `SRC V1/DOCS/DRAFTS/LOGO 2.0.1.png`.
 - The update notice outside the app, tested on the Android 14 emulator with the app closed: it comes (checked every 6 hours by `UpdateJob`), one time per version, not while the app is open, and the job is still there after a restart. New: a tap leads to the Update button (`patoOpen`), and the permission is asked after the first tour, not at the second start. Phones with 2.0.0 already get the notice for 2.0.1, but there a tap only opens the app.
-- Next: Benz's OK, then `CLAUDE.md`, Release.
+- Release checks: Google Play Protect allows it; update from 2.0.0 keeps nickname and dark mode; the live files are the same as the tested ones; a real 2.0.0 got the real notice for 2.0.1 on the emulator. Not tested: real phones.
 
 ## What 2.0.0 is
 The total redesign, after four draft looks (`SRC V1/DOCS/DRAFTS/`): Home in PatoCOPAR's order, Dose, IV, Drills, Patient checks, 35 calculator pages, Steps, HOLD cards, Tools, Profile, Welcome back, tour, 10 tutorials, scripts for Chris, doctor duck icon. Last change: the keypad in the usual calculator order, with Delete, Next, Check and = in the third color; tour and tutorials match it. The math files are the same as in 1.0.0.
