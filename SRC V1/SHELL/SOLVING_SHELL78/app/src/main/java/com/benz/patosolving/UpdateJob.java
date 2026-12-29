@@ -97,8 +97,8 @@ public class UpdateJob extends JobService {
             nm.createNotificationChannel(new NotificationChannel(CHANNEL_ID, "App updates", NotificationManager.IMPORTANCE_DEFAULT));
             b = new Notification.Builder(c, CHANNEL_ID);
         } else b = new Notification.Builder(c);
-        PendingIntent pi = PendingIntent.getActivity(c, NOTICE_ID, new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        nm.notify(NOTICE_ID, b.setSmallIcon(R.drawable.ic_notif).setLargeIcon(BitmapFactory.decodeResource(c.getResources(), R.drawable.notif_duck)).setColor(0xff5c7a55)
+        PendingIntent pi = PendingIntent.getActivity(c, NOTICE_ID, new Intent(c, MainActivity.class).putExtra("open", "update").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        nm.notify(NOTICE_ID, b.setSmallIcon(R.drawable.ic_notif).setLargeIcon(BitmapFactory.decodeResource(c.getResources(), R.drawable.notif_duck)).setColor(0xffc8641f)
                 .setContentTitle(title).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text)).setAutoCancel(true).setContentIntent(pi).build());
     }
 

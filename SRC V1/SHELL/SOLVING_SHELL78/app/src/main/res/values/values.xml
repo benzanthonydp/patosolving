@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="bg">#f7f5ef</color>
-    <color name="ic_bg">#d9e3d3</color>
+    <color name="ic_bg">#f2954c</color>
     <item type="mipmap" name="ic_solve">@mipmap/ic_launcher</item>
     <item type="mipmap" name="ic_solve_round">@mipmap/ic_launcher_round</item>
     <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">

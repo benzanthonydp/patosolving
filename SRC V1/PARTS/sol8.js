@@ -49,7 +49,7 @@ const renderFaq = () => { childBar("Questions"); V().innerHTML = `<div class="ht
 const SG = [["Dose, IV and children", 1, 48], ["ICU, OB and emergency", 49, 118], ["Philippine laws and standards", 119, 153], ["How nurses learn dose math", 154, 170]]; let srQ = "", srF = -1;
 const srRows = () => { const q = srQ.toLowerCase().trim(); return SG.filter((g, i) => srF < 0 || i === srF).map(([t, a, b]) => { const l = Object.keys(SRC).filter(k => { const n = +k.slice(2); return n >= a && n <= b && (!q || SRC[k].join(" ").toLowerCase().includes(q)); }); return l.length ? `<h3 class="section-title">${t}</h3><section class="agroup">${l.map(k => `<div class="arow-btn sv-sr"><span class="am"><b>${esc(SRC[k][0])}</b><small>${esc([SRC[k][1], SRC[k][2]].filter(Boolean).join(", "))}</small></span></div>`).join("")}</section>` : ""; }).join("") || `<p class="nx-none">Nothing found</p>`; };
 function renderRefs() { childBar("Sources"); V().innerHTML = `${searchRow("sr-q", srQ, "Search sources", filtBtn("src", srF < 0 ? "All" : SG[srF][0]))}<div id="sr-rows" class="nx-body">${srRows()}</div>`; }
-const NOTES = [["2.0.1", "Dec 29, 2026", [["Changed", [["First start", "It asked for your nickname first.", "After Welcome comes the tour. Not now leads to Home."], ["Small screens", "Sideways, the last keys could be cut.", "All keys fit, and long names too."]]]]],
+const NOTES = [["2.0.1", "Dec 29, 2026", [["Changed", [["First start", "It asked for your nickname first.", "After Welcome comes the tour. Not now leads to Home."], ["Small screens", "Sideways, the last keys could be cut.", "All keys fit, and long names too."], ["Logo", "It did not match the other Pato apps.", "The same duck and style, in orange."], ["Update notice", "A tap only opened the app.", "A tap opens the app with the Update button."]]]]],
 ["2.0.0", "Dec 29, 2026", [
   ["New", [["Home", "The app opened inside a calculator.", "Search in plain words, your own groups, the last ones you used, and five questions a day."], ["Tutorials", "Five text boxes.", "A tour and guided tutorials in the real app."], ["Font", "Each phone used its own.", "The same letters as PatoCOPAR."]]],
   ["Changed", [["Dose and IV", "Two rows of buttons hid the 35 formulas.", "One list with a plain question for each."], ["Calculator", "It opened with a made-up order and its answer.", "It starts empty. One tap gives an example."], ["HOLD", "The blocked number still showed.", "It says what to stop, why, and what to do next. The number is only in the Steps."], ["Drills", "One long page.", "Every mistake is explained, and you can try only your mistakes again."], ["Words", "Short codes for experts.", "Plain words."]]]]],
@@ -77,13 +77,16 @@ function renderLesson() {
 /* ---------- updates */
 const verCmp = (a, b) => { const x = String(a).split("."), y = String(b).split("."); for (let i = 0; i < 3; i++) { const d = (+x[i] || 0) - (+y[i] || 0); if (d) return d; } return 0; };
 let upHas = null, /* a newer version is out: a dot on Profile until it is installed */
-  upNew = null; /* found while the Welcome page was still up: it shows when that page is gone */
+  upNew = null; /* found while the Welcome page or the tour was still up: it shows when that is gone */
 async function checkUpdate(quiet) {
   let m = null; if (!quiet) islandPush("Checking", { loading: true, key: "up" }); try { m = await (await fetchT((window.__psWeb ? "./version.json" : UPDATE_URL) + "?t=" + Date.now(), 9000)).json(); } catch (_) {}
   if (!m || !m.version) { if (!quiet) toast("No signal. Try again later.", "warn"); return; } if (verCmp(m.version, APP_VERSION) <= 0) { if (!quiet) toast("You have the latest version", "ok"); return; }
-  upHas = m; const pb = $("#pill-btn"); if (pb) { pb.outerHTML = profileAvatarBtn(); paintBuddy($("#appbar")); } if (quiet && $("#wel-back87")) { upNew = m; return; } upTell(m);
+  upHas = m; const pb = $("#pill-btn"); if (pb) { pb.outerHTML = profileAvatarBtn(); paintBuddy($("#appbar")); } if (quiet && ($("#wel-back87") || T)) { upNew = m; return; } upTell(m);
 }
 const upTell = m => document.body.classList.contains("island-active") && islKey === `Version ${m.version} is ready` || islandPush(`Version ${m.version} is ready`, { act: "Update", onTap: () => runUpdate(m), sub: "Your log and scores stay.", dur: 9000, prio: 2 });
+
+/* Home is free now: Android asks once if notices are allowed, and an update that was found shows */
+function homeFree() { try { if (SHELL && SHELL.askNotifyOnce) SHELL.askNotifyOnce(); } catch (_) {} if (upNew) { const m = upNew; upNew = null; setTimeout(upTell, 500, m); } }
 
 /* ---------- Welcome back: the shared PatoCOPAR page with solving words and pictures */
 function showWelcome(n) {
@@ -95,7 +98,7 @@ function showWelcome(n) {
     { t: ["Double-check", "together."], ok: "Checked", y: ["Same answer!", "Check the units!", "Thank you!"], c: [[i("syringe"), "0.47 mL"], [i("pump"), "125 mL/hr"], [i("heart"), "ICU"]] },
     { t: ["Five questions", "every day."], y: ["Correct!", "Got it!"], m: ["3 capsules", "31 gtt/min", "0.5 tablet"], d: ["1", "2", "3", "4", "5"], c: [[i("target"), "Daily 5"], [i("redo"), "Mistakes"]] }] });
   if (n != null) w._w5(n);
-  function close() { const e = $("#wel-back87"); if (!e || e.classList.contains("leaving")) return; if (!settings.asked && !settings.toured) { settings.asked = 1; saveSet(); tourStart(); return; } /* a new student: straight to the tour, so Home does not flash. "Not now" leads to Home */ e.classList.add("leaving"); setTimeout(() => { root.innerHTML = ""; waveRun(); try { if (SHELL && SHELL.askNotifyOnce) SHELL.askNotifyOnce(); } catch (_) {} if (upNew) { const m = upNew; upNew = null; setTimeout(upTell, 500, m); } }, animOn() ? 240 : 0); }
+  function close() { const e = $("#wel-back87"); if (!e || e.classList.contains("leaving")) return; if (!settings.asked && !settings.toured) { settings.asked = 1; saveSet(); tourStart(); return; } /* a new student: straight to the tour, so Home does not flash. "Not now" leads to Home */ e.classList.add("leaving"); setTimeout(() => { root.innerHTML = ""; waveRun(); homeFree(); }, animOn() ? 240 : 0); }
 }
 
 /* ---------- moving between pages */

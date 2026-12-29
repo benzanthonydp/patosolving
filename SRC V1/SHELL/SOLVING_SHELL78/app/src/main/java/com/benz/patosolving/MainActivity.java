@@ -83,7 +83,7 @@ public class MainActivity extends Activity {
     ValueCallback<Uri[]> picked;
     volatile String insetsJson = "{\"t\":0,\"b\":0,\"l\":0,\"r\":0,\"cw\":0,\"ch\":0,\"cx\":0,\"cy\":0,\"kind\":\"flat\",\"nav\":\"pill\"}";
     byte[] page;
-    boolean pageTried, loaded, usingOta;
+    boolean pageTried, loaded, usingOta, openUpdate;
     int barColor = 0xfff7f5ef;
     Runnable unregisterBack;
 
@@ -177,6 +177,7 @@ public class MainActivity extends Activity {
 
         UpdateJob.schedule(this);
         UpdateJob.clear(this);
+        openUpdate = state == null && wantsUpdate(getIntent());
         if (state != null) web.restoreState(state);
         if (web.getUrl() == null) web.loadUrl(HOME);
         if (Build.VERSION.SDK_INT >= 33) {
@@ -326,6 +327,7 @@ public class MainActivity extends Activity {
             drawn(v);
             v.postDelayed(() -> uncover(v), 3000);
             js("window.__patoSetInsets&&window.__patoSetInsets(" + insetsJson + ")");
+            if (openUpdate) { openUpdate = false; js("window.patoOpen&&window.patoOpen('update')"); }
         }
 
         @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
@@ -572,6 +574,18 @@ public class MainActivity extends Activity {
     public void onWindowFocusChanged(boolean has) {
         super.onWindowFocusChanged(has);
         if (has) requestHighRefreshRate();
+    }
+
+    /* opened from the update notice, not from the list of recent apps, which would send the same intent again */
+    static boolean wantsUpdate(Intent i) {
+        return i != null && "update".equals(i.getStringExtra("open")) && (i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0;
+    }
+
+    @Override protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        if (!wantsUpdate(i)) return;
+        UpdateJob.clear(this);
+        if (loaded) js("window.patoOpen&&window.patoOpen('update')"); else openUpdate = true;
     }
 
     @Override protected void onPause() { super.onPause(); if (web != null) web.onPause(); }

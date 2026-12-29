@@ -28,7 +28,7 @@ function tReset() { C = R = null; hQ = ""; grpF.dose = grpF.iv = grpF.check = ""
 const tSame = f => { const m = Math.random; let s = 15838; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; try { return f(); } finally { Math.random = m; } };
 /* the X of before, now in the three dots; the phone's Back does the same. A tutorial that is not finished keeps its place */
 function tourEnd() {
-  if (!T) return; const les = T.n != null; clearInterval(T.t); T = null; PRAC = null; drBack(); closeGooeyMenu(true); const r = $("#tour-root"); if (r) r.remove(); $("#wel-root").innerHTML = ""; delete HTML.dataset.tut; HTML.classList.remove("prac"); closeSheet(true); tReset(); if (les) { trail = [["home", 0], ["profile", 0]]; tab = "howto"; showScreen(); scrollTo(0, 0); }
+  if (!T) return; const les = T.n != null; clearInterval(T.t); T = null; PRAC = null; drBack(); closeGooeyMenu(true); const r = $("#tour-root"); if (r) r.remove(); $("#wel-root").innerHTML = ""; delete HTML.dataset.tut; HTML.classList.remove("prac"); closeSheet(true); tReset(); if (les) { trail = [["home", 0], ["profile", 0]]; tab = "howto"; showScreen(); scrollTo(0, 0); } homeFree();
 }
 /* "continue": the steps before it are done again quickly, and nothing can be tapped meanwhile */
 async function tRun(k) {

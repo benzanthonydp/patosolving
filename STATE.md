@@ -3,9 +3,11 @@
 Updated: 12-29-2026
 **Live: 2.0.0** (web and Android, version code 2, shellMin 2), https://benzanthonydp.github.io/patosolving/. Benz called the app final and said "build, test, and push it live". That OK was for this one release.
 
-## 2.0.1, not published (local branch `v201`, code 3, shellMin 2: a quick update)
+## 2.0.1, not published (local branch `v201`, code 3, shellMin 3: one full install, because the logo is in the Android part)
 - First start: Welcome, then the tour page, "Not now" leads to Home. No Edit details any more (Benz, 12-29-2026).
 - All screens checked on 60 sizes (30 devices, upright and sideways, 260x512 to 2560x1440) in both engines with the new `TESTS/sizes.mjs`. Fixed: keypad at the side was cut on low screens (Basic math on 480x320), flip phone covers, long names at 360 wide, the tour page on big screens. Patch notes said "Not out yet" for 2.0.0.
+- New logo in the style of PatoCOPAR, PatoAdmin and PatoStudy, orange (Benz, 12-29-2026). Picture: `SRC V1/DOCS/DRAFTS/LOGO 2.0.1.png`.
+- The update notice outside the app, tested on the Android 14 emulator with the app closed: it comes (checked every 6 hours by `UpdateJob`), one time per version, not while the app is open, and the job is still there after a restart. New: a tap leads to the Update button (`patoOpen`), and the permission is asked after the first tour, not at the second start. Phones with 2.0.0 already get the notice for 2.0.1, but there a tap only opens the app.
 - Next: Benz's OK, then `CLAUDE.md`, Release.
 
 ## What 2.0.0 is

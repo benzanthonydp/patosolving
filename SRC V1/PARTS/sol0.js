@@ -15,7 +15,7 @@ if (SHELL && SHELL.dump) try {
 async function fetchT(u, ms) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, { cache: "no-store", signal: c.signal }); if (!r.ok) throw 0; return new Response(await r.blob()); } finally { clearTimeout(t); } }
 
 window.patoBack = () => keyBack();
-window.patoOpen = p => { $("#wel-root").innerHTML = ""; if (p === "update") checkUpdate(); return true; };
+window.patoOpen = p => { tourEnd(); $("#wel-root").innerHTML = ""; if (p === "update") checkUpdate(); return true; };
 
 /* ---------- update inside the app ---------- */
 const UPT = { downloading: "Downloading", verifying: "Checking the file", reloading: "Opening the new version", permission: "Allow installing, then come back", installer: "Opening the installer", closing: "Installing. PatoSolving closes now. Open it again in a moment." };

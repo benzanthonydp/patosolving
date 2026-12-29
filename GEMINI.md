@@ -11,7 +11,7 @@ Offline nursing calculator and practice app, for Android and as a web app. It lo
   - **Byte-identical to PatoCOPAR 9.5.6, never edit:** `v87.css pb.js pet.css ps-assets.json web/lock-loader.js style.css prof.css int.css tally.css`.
   - `sol0.js` saves, phone shell. `sol1.js` layout, sheets, menus, island. `sol2.js` themes, buddies, wave. `sol3.js` the 35 names, search words, groups, HOLD words. `sol4.js` Home and lists. `sol5.js` calculator page and Steps. `sol6.js` Drills and Tools. `sol8.js` Profile, settings, updates, Welcome back, start. `lessons.js` tour and 10 tutorials (words, steps); `tour.js` plays them. `duck.js` the doctor duck with a calculator (2 drawings). `copar.js`, `upd30.css`, `base.css`, `solve.css`.
   - `draft_api.js` is only for tests (`--test`), never in a release. All js files run in one function: top-level names must be unique.
-- `SRC V1\SHELL\SOLVING_SHELL78\`: the Android part. Icons: `node TOOLS\DUCK_PNG.mjs`, `TOOLS\MAKE_WEB_ICONS.py`, `SHELL\MAKE_ICONS.py`, in this order.
+- `SRC V1\SHELL\SOLVING_SHELL78\`: the Android part. Icons: the art is in `TOOLS\MAKE_WEB_ICONS.py` (the family duck, nurse cap, calculator, desk, orange `#f2954c`, the same as `ic_bg` in `values.xml`); run it, then `SHELL\MAKE_ICONS.py`. The doctor duck inside the app (`duck.js`) is not the logo.
 - `SRC V1\DOCS\`: `DRAFTS\`, `LESSON SCRIPTS\` (for Chris, text only), `ARCHIVE\PARTS 1.0.0\` (old source).
 - Saved data: `psolv_*` keys. Never rename them, phones would lose their data.
 
