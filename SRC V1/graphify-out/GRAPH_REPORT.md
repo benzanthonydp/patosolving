@@ -1,17 +1,17 @@
 # Graph Report - SRC V1  (2026-12-29)
 
 ## Corpus Check
-- 88 files · ~250,130 words
+- 89 files · ~254,371 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: .xml 7, .woff2 2, .webmanifest 1)
 
 ## Summary
-- 499 nodes · 1004 edges · 17 communities
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 47 edges (avg confidence: 0.85)
+- 506 nodes · 1020 edges · 17 communities
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 48 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7395facb`
+- Built from commit: `f173a973`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,11 +40,11 @@
 3. `rowKeys()` - 14 edges
 4. `cpDraw()` - 14 edges
 5. `ansHTML()` - 14 edges
-6. `kindOf()` - 12 edges
-7. `renderHome()` - 11 edges
+6. `renderHome()` - 12 edges
+7. `kindOf()` - 12 edges
 8. `lblOf()` - 11 edges
-9. `eqHTML()` - 11 edges
-10. `solve()` - 11 edges
+9. `solve()` - 11 edges
+10. `typedText()` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `tShow()` --indirect_call--> `see()`  [INFERRED]
@@ -65,10 +65,10 @@ Nodes (15): LESSONS, LP, see(), tBack(), tDrill(), tKey(), tMenuIt(), tNum() (+7
 
 ### Community 3 - "PARTS/sol5.js"
 Cohesion: 0.07
-Nodes (93): ansHTML(), answerText(), boxesOf(), boxHTML(), calcOn(), canSkip(), chHTML(), chOf() (+85 more)
+Nodes (95): ansHTML(), answerText(), boxesOf(), boxHTML(), calcOn(), canSkip(), chHTML(), chOf() (+87 more)
 
 ### Community 6 - "GEN_DRAFT_200_LOOK2.py"
-Cohesion: 0.19
+Cohesion: 0.17
 Nodes (4): app(), main(), names(), tabs()
 
 ### Community 7 - "verify_round.mjs"
@@ -81,7 +81,7 @@ Nodes (52): buzz(), back(), checkUpdate(), deepNow(), DO, drawTabs(), ED, edAsk(
 
 ### Community 24 - "PARTS/sol4.js"
 Cohesion: 0.07
-Nodes (46): appSt, backBtn(), calCard(), calPut(), calTo(), childBar(), count(), crow() (+38 more)
+Nodes (46): appSt, backBtn(), calCard(), calPut(), calTo(), childBar(), crow(), crows() (+38 more)
 
 ### Community 25 - "PARTS/tour.js"
 Cohesion: 0.18
@@ -92,8 +92,8 @@ Cohesion: 0.10
 Nodes (31): animOn(), applyLook(), bar(), cleanBuddy(), closeSheet(), DEFAULT_SETTINGS(), esc(), IC (+23 more)
 
 ### Community 33 - "PARTS/sol6.js"
-Cohesion: 0.08
-Nodes (54): ansOf(), BN, check(), clkTx(), clock(), convKey(), convPad(), cur() (+46 more)
+Cohesion: 0.07
+Nodes (56): ansOf(), BN, check(), clkTx(), clock(), convKey(), convPad(), cur() (+48 more)
 
 ### Community 37 - "PARTS/sol2.js"
 Cohesion: 0.14
@@ -131,16 +131,16 @@ Nodes (3): CPX, DOC, DUCKS
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `buzz()` connect `PARTS/sol8.js` to `PARTS/sol1.js`?**
-  _High betweenness centrality (0.054) - this node is a cross-community bridge._
+  _High betweenness centrality (0.053) - this node is a cross-community bridge._
 - **Should `PARTS/sol5.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.071150766415008 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06929824561403508 - nodes in this community are weakly interconnected._
 - **Why does `renderHome()` connect `PARTS/sol4.js` to `PARTS/sol8.js`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
 - **Should `verify_round.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.12418300653594772 - nodes in this community are weakly interconnected._
 - **Should `PARTS/sol8.js` be split into smaller, more focused modules?**
   _Cohesion score 0.05974025974025974 - nodes in this community are weakly interconnected._
 - **Should `PARTS/sol4.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.06594071385359952 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06654567453115548 - nodes in this community are weakly interconnected._
 - **Should `PARTS/sol1.js` be split into smaller, more focused modules?**
   _Cohesion score 0.10252100840336134 - nodes in this community are weakly interconnected._

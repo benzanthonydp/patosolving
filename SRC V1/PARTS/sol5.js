@@ -109,11 +109,13 @@ const tokHTML = t => Array.isArray(t) ? `<span class="sv-fr"><span>${partHTML(t[
 /* a sign stays with the name after it, so no line ends with a loose × */
 const lineHTML = l => l.map((t, n) => { const op = x => typeof x === "string" && !defOf(C.id, x); return op(t) && n + 1 < l.length ? "" : n && op(l[n - 1]) ? `<span class="sv-g">${tokHTML(l[n - 1])}${tokHTML(t)}</span>` : tokHTML(t); }).join("");
 const partHTML = p => Array.isArray(p) ? p.map(tokHTML).join("") : tokHTML(p);
-/* one row for each number: its name, what is typed, its unit */
+/* a field like PatoCOPAR's Interview: its name on top, a round field, and the unit in its own round button */
+const fld = (l, h, on) => `<div class="field sv-f${on ? " on" : ""}"><span class="flabel" aria-hidden="true">${esc(l)}</span>${h}</div>`;
+const pickB = (at, l, v, more) => `<button type="button" class="pick" ${at} aria-haspopup="dialog" aria-label="${esc(l)}, ${esc(v || "choose")}"><span${v ? "" : ' class="no"'}>${esc(v || "Choose")}</span>${more || ""}${ico(IC.down, 16)}</button>`;
 function boxHTML(k) {
-  const { id, i } = C, kd = kindOf(id, k, i), u = unitOf(id, k, i), v = shown(k), opt = canSkip(id, k, i), on = C.f === k, l = lblOf(id, k), pick = kd === "pick" || kd === "date";
-  const u2 = u.k ? `<button type="button" class="sv-u" data-u="${u.k}" aria-haspopup="dialog" aria-label="Unit of ${esc(l)}, ${esc(u.v)}">${esc(uTx(u.v))}${ico(IC.down, 13)}</button>` : `<span class="sv-u">${u.v && kd !== "date" ? esc(uTx(u.v)) : pick ? ico(IC.down, 15) : ""}</span>`;
-  return `<div class="sv-box${on ? " on" : ""}${C.bad && on ? " need" : ""}"><button type="button" class="sv-b" data-${kd === "pick" ? "c" : "b"}="${k}"${kd === "pick" ? ' aria-haspopup="dialog"' : ` aria-pressed="${on}"`} aria-label="${esc(l)}${v ? ", " + esc(v) + (u.v ? " " + esc(u.v) : "") : opt ? ", you may skip it" : ", empty"}"><small>${esc(l)}</small><b${v === "" ? ' class="no"' : ""}>${v !== "" ? esc(v) : ""}${on && !pick ? '<i class="sv-cur"></i>' : v === "" ? pick ? "Choose" : opt ? "skip" : "–" : ""}</b></button>${u2}</div>`;
+  const { id, i } = C, kd = kindOf(id, k, i), u = unitOf(id, k, i), v = shown(k), opt = canSkip(id, k, i), on = C.f === k, l = lblOf(id, k), un = u.v && kd !== "date" ? uTx(u.v) : "";
+  if (kd === "pick") return fld(l, pickB(`data-c="${k}"`, l, v), on);
+  return fld(l, `<div class="sv-f2"><button type="button" class="pick sv-b" data-b="${k}" aria-pressed="${on}" aria-label="${esc(l)}${v ? ", " + esc(v) + (u.v ? " " + esc(u.v) : "") : opt ? ", you may skip it" : ", empty"}"><b${v === "" ? ' class="no"' : ""}>${esc(v)}${on && kd !== "date" ? '<i class="sv-cur"></i>' : v === "" ? kd === "date" ? "Pick a date" : opt ? "Optional" : "Type here" : ""}</b>${kd === "date" ? ico(IC.cal, 17) : un && !u.k ? `<small>${esc(un)}</small>` : ""}</button>${u.k ? `<button type="button" class="pick sv-u" data-u="${u.k}" aria-haspopup="dialog" aria-label="Unit of ${esc(l)}, ${esc(u.v)}"><span>${esc(un)}</span>${ico(IC.down, 15)}</button>` : ""}</div>`, on);
 }
 /* the block on top. A score has no formula, so it shows the points that are added */
 function fmHTML() {
@@ -124,21 +126,20 @@ function fmHTML() {
 function eqHTML() {
   const { id, i } = C, l = lines(id, i), m = boxesOf(id, i).filter(k => keysIn(id, moreOf(id, i)).includes(k)), bx = boxesOf(id, i).filter(k => !m.includes(k)); if (!l.length) return "";
   const h = val(F[id].hint, i);
-  const uw = Math.max(...boxesOf(id, i).map(k => { const u = unitOf(id, k, i); return uTx(u.v || "").length + (u.k ? 2.4 : 0); })); /* the units are one column, as wide as the longest */
-  return `<section class="sv-eq sv-nb" style="--uw:${uw}">${bx.map(boxHTML).join("")}${m.length ? `<p class="sv-if">If you have it</p>${m.map(boxHTML).join("")}` : ""}${h ? `<p class="sv-hint">${esc(h)}</p>` : ""}</section>`;
+  return `<section class="sv-eq sv-nb">${bx.map(boxHTML).join("")}${m.length ? `<p class="sv-if">If you have it</p>${m.map(boxHTML).join("")}` : ""}${h ? `<p class="sv-hint">${esc(h)}</p>` : ""}</section>`;
 }
 /* scores: one row for each sign */
 function rowsHTML() {
   const { id, i } = C, l = rowKeys(id, i); if (!l.length) return "";
-  return `<section class="agroup sv-rowsb">${l.map(k => { const o = rowsOf(id, k, i).find(x => x[0] === i[k]); return `<button type="button" class="arow-btn${C.f === k && !o ? " on" : ""}" data-r="${k}" aria-haspopup="dialog"><span class="am"><b>${esc(lblOf(id, k))}</b><small>${o ? esc(o[2]) : "Choose"}</small></span><span class="rval">${o ? `<b>${o[1]}</b>` : ""}${ico(IC.down, 16)}</span></button>`; }).join("")}</section>`;
+  return `<section class="sv-eq sv-rowsb">${l.map(k => { const o = rowsOf(id, k, i).find(x => x[0] === i[k]), n = lblOf(id, k); return fld(n, pickB(`data-r="${k}"`, n, o && o[2], o ? `<b>${o[1]}</b>` : ""), C.f === k && !o); }).join("")}</section>`;
 }
 /* a choice that changes the boxes comes first, the others come after them with the name of the medicine */
 const isMode = k => { const { id, i } = C, sig = j => JSON.stringify([boxesOf(id, j), rowKeys(id, j), lines(id, j)]), now = sig(i); return optsOf(id, k, i).some(v => { const j = Object.assign({}, i); setIn(id, j, k, v); return sig(j) !== now; }); };
-const chRow = k => `<div class="sv-box"><button type="button" class="sv-b" data-c="${k}" aria-haspopup="dialog"><small>${esc(lblOf(C.id, k))}</small><b>${esc(wordOf(C.id, k, C.i[k]))}</b></button><span class="sv-u">${ico(IC.down, 15)}</span></div>`;
+const chRow = k => fld(lblOf(C.id, k), pickB(`data-c="${k}"`, lblOf(C.id, k), wordOf(C.id, k, C.i[k])));
 const modeHTML = () => { const l = chOf(C.id, C.i).filter(isMode); return l.length ? `<section class="sv-eq sv-md">${l.map(chRow).join("")}</section>` : ""; };
 function chHTML() {
   const { id, i } = C, l = chOf(id, i).filter(k => !isMode(k)); if (!l.length && !F[id].drug) return "";
-  return `<section class="sv-eq sv-ch2">${l.map(chRow).join("")}${F[id].drug ? `<label class="sv-box sv-dr"><small>Medicine name</small><input type="text" id="cp-drug" value="${esc(i.drugName)}" placeholder="Not needed" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false"></label>` : ""}</section>`;
+  return `<section class="sv-eq sv-ch2">${l.map(chRow).join("")}${F[id].drug ? `<label class="field sv-f"><span class="flabel">Medicine name</span><input type="text" id="cp-drug" value="${esc(i.drugName)}" placeholder="Optional" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false"></label>` : ""}</section>`;
 }
 
 /* ---------- the keypad: it slides up when a number is asked, and down when the answer is there. The tall key says Next while a box is empty, then = */
@@ -150,16 +151,16 @@ const calcOn = () => tab === "calc" || !!C && isSplit() && isList(tab);
 const padUp = () => calcOn() ? !!C && !!C.f && hasPad() && /num|time/.test(kindOf(C.id, C.f, C.i)) : tab === "run" ? runPad() : tab === "conv" || tab === "math";
 let padT = null;
 /* on a wide screen it belongs to the calculator beside the list, not to the whole screen */
-function padFit() { const p = $("#pad"), m = innerWidth >= 600 && $(".sv-cp"), r = m && m.getBoundingClientRect(); p.style.left = r ? r.left + r.width / 2 + "px" : ""; p.style.width = r ? Math.min(r.width + (isSplit() ? 0 : 24), 744) + "px" : ""; }
+function padFit() { const p = $("#pad"), m = innerWidth >= 600 && $(".sv-cp"), r = m && m.getBoundingClientRect(); p.style.left = r ? r.left + r.width / 2 + "px" : ""; p.style.width = r ? Math.min(r.width, 720) + "px" : ""; }
 let padSd = false; window.addEventListener("resize", () => { if (padSd !== sidePad() && booted && /^(calc|run|conv|math|dose|iv|check)$/.test(tab)) showScreen(); padSd = sidePad(); if (HTML.classList.contains("has-pad")) padFit(); });
 function drawPad() {
   const p = $("#pad"), on = !sidePad() && padUp(), h = on ? calcOn() ? padHTML() : tab === "run" ? runPadHTML() : tab === "conv" ? convPad() : mathPad() : "", was = HTML.classList.contains("has-pad"), up = on && !!h;
-  if (up) { if (p._h !== h || !was) { p.innerHTML = p._h = h; } p.hidden = false; padFit(); HTML.style.setProperty("--padh", p.offsetHeight + "px"); }
-  if (up !== was) { HTML.classList.toggle("has-pad", up); if (padT) { padT.onfinish = null; padT.cancel(); padT = null; } if (animOn() && (up || p.innerHTML)) { padT = p.animate([{ translate: up ? "0 105%" : "0 0" }, { translate: up ? "0 0" : "0 105%" }], { duration: up ? 340 : 240, easing: up ? "cubic-bezier(.22,1,.36,1)" : "cubic-bezier(.4,0,1,1)", fill: up ? "none" : "forwards" }); padT.onfinish = () => { if (!HTML.classList.contains("has-pad")) { p.hidden = true; p._h = p.innerHTML = ""; } padT.cancel(); padT = null; }; } else if (!up) { p.hidden = true; p._h = p.innerHTML = ""; } }
+  if (up) { if (p._h !== h || !was) { p.innerHTML = p._h = h; } p.hidden = false; padFit(); HTML.style.setProperty("--padh", innerHeight - p.offsetTop + "px"); }
+  if (up !== was) { HTML.classList.toggle("has-pad", up); if (padT) { padT.onfinish = null; padT.cancel(); padT = null; } if (animOn() && (up || p.innerHTML)) { padT = p.animate([{ translate: up ? "0 calc(100% + 60px)" : "0 0" }, { translate: up ? "0 0" : "0 calc(100% + 60px)" }], { duration: up ? 340 : 240, easing: up ? "cubic-bezier(.22,1,.36,1)" : "cubic-bezier(.4,0,1,1)", fill: up ? "none" : "forwards" }); padT.onfinish = () => { if (!HTML.classList.contains("has-pad")) { p.hidden = true; p._h = p.innerHTML = ""; } padT.cancel(); padT = null; }; } else if (!up) { p.hidden = true; p._h = p.innerHTML = ""; } }
   padLit();
 }
 /* Next while another box is empty, = when all are filled */
-function padLit() { const e = document.querySelector(".sv-pad .sv-key.eq"); if (!e || !C || tab === "run" || tab === "math") return; const m = missing(C.id, C.i), nx = [...rowKeys(C.id, C.i), ...boxesOf(C.id, C.i)].some(k => k !== C.f && C.i[k] === "" && !canSkip(C.id, k, C.i)); e.dataset.k = nx ? "next" : "="; e.textContent = nx ? "Next" : "="; e.setAttribute("aria-label", nx ? "Next box" : "Solve"); e.classList.toggle("lit", !C.r && !m); }
+function padLit() { const e = document.querySelector(".sv-pad .sv-key.eq"); if (!e || !C || tab === "run" || tab === "math") return; const nx = [...rowKeys(C.id, C.i), ...boxesOf(C.id, C.i)].some(k => k !== C.f && C.i[k] === "" && !canSkip(C.id, k, C.i)); e.dataset.k = nx ? "next" : "="; e.textContent = nx ? "Next" : "="; e.setAttribute("aria-label", nx ? "Next box" : "Solve"); }
 const setF = k => { C.f = k; C.bad = ""; const p = $(".sv-pad"), t = p && p.querySelector('[data-k="."]'); if (t) t.textContent = k && kindOf(C.id, k, C.i) === "time" ? ":" : "."; };
 function edited() { C.r = null; C.open = 0; C.bad = ""; }
 function pressKey(k) {
@@ -174,10 +175,10 @@ function pressKey(k) {
   else if ((v + k).replace(/\D/g, "").length > 9) return; else v = v === "0" ? (k === "00" ? "0" : k) : v === "" && k === "00" ? "0" : v + k;
   if (v === i[C.f]) return; i[C.f] = v; edited(); cpDraw();
 }
-const seeBox = () => { const e = $(".sv-box.on,.sv-rowsb .on"); if (e) { const r = e.getBoundingClientRect(), b = innerHeight - (HTML.classList.contains("has-pad") ? $("#pad").offsetHeight : 0); if (r.bottom > b - 8 || r.top < 70) e.scrollIntoView({ block: "center", behavior: animOn() ? "smooth" : "auto" }); } };
+const seeBox = () => { const e = $(".sv-f.on"); if (e) { const r = e.getBoundingClientRect(), b = HTML.classList.contains("has-pad") ? $("#pad").offsetTop : innerHeight; if (r.bottom > b - 8 || r.top < 70) e.scrollIntoView({ block: "center", behavior: animOn() ? "smooth" : "auto" }); } };
 function solve(quiet) {
   const { id, i } = C, m = missing(id, i);
-  if (m) { C.r = null; setF(m); C.bad = quiet ? "" : `Fill in: ${lblOf(id, m)}`; cpDraw(); if (!quiet) { buzz(24); seeBox(); const e = $(".sv-box.on"); if (e && animOn()) e.animate([{ transform: "translateX(0)" }, { transform: "translateX(-5px)" }, { transform: "translateX(5px)" }, { transform: "none" }], { duration: 240 }); } return; }
+  if (m) { C.r = null; setF(m); C.bad = quiet ? "" : `Fill in: ${lblOf(id, m)}`; cpDraw(); if (!quiet) { buzz(24); seeBox(); const e = $(".sv-f.on"); if (e && animOn()) e.animate([{ transform: "translateX(0)" }, { transform: "translateX(-5px)" }, { transform: "translateX(5px)" }, { transform: "none" }], { duration: 240 }); } return; }
   try { C.r = PatoMath.solveCalculator(id, inputsFor(id, i), policy()); } catch (_) { C.r = { ok: false, halted: true, alerts: [{ tier: "block", code: "SAFETY_HALT" }], formulaSteps: [], daSteps: [] }; }
   C.f = ""; const s = stateOf(C.r); buzz(s === "ok" ? 14 : 30); appSt.solveCount = (appSt.solveCount || 0) + 1; if (s === "hold") appSt.holdsCaught = (appSt.holdsCaught || 0) + 1; saveSt();
   cpDraw(); scrollTo({ top: 0, behavior: animOn() ? "smooth" : "auto" }); const a = $(".sv-ans"); if (a && animOn()) a.animate([{ opacity: .2, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 320 / rate, easing: "cubic-bezier(.22,1,.36,1)" });

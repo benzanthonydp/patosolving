@@ -159,7 +159,8 @@ const LESSONS = [
     ak(".sv-ans", "HOLD. That is over the safe maximum, so you ask first.")
   ] },
   { id: "scores", t: "Scores and OB", steps: [
-    tp('#view [data-do="check"]', "What is not a medicine is in {{Checks}}. Tap it.", () => tab === "check"),
+    tp("#fab-add", "Tap the {{round button}}.", () => !!see('#sheet-root [data-do="check"]')),
+    tp('#sheet-root [data-do="check"]', "What is not a medicine is in {{Patient checks}}. Tap it.", () => tab === "check"),
     tp(tCalc("apgar"), "A baby was just born. Tap it.", () => !!C && C.id === "apgar"),
     ...tPick("appearance", "Pink body", "1", "Tap {{Color}}.", "Pink, but the hands are blue. Tap it."),
     ...tPick("pulse", "100 or more", "2", "Tap {{Pulse}}.", "It is 140. Tap {{100 or more}}."),
@@ -199,7 +200,7 @@ const LESSONS = [
     tBack(),
     ...tTool("taps", "Tap {{Drop counter}}."),
     ...[1, 2, 3, 4].map(n => tp("#tap-go", "Look at the drip chamber. Tap once for each drop.", () => tps.length >= n)),
-    ak("#tap-go", "It counts the drops per minute for you."),
+    ak(".sv-th", "It counts the drops per minute for you."),
     tBack(),
     tp(tTab("dose"), "Tap {{Dose}}.", () => tab === "dose"),
     tp(tCalc("oral_liquid"), "Let's keep the syrup close. Tap it.", () => !!C && C.id === "oral_liquid"),

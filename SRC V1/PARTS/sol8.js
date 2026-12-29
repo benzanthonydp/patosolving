@@ -170,7 +170,7 @@ function onTap(e) {
   if ((b = g("do")) && DO[b.dataset.do]) { DO[b.dataset.do](b, e); return; }
   if ((b = g("calc"))) { hQ = ""; openCalc(b.dataset.calc); return; } if ((b = g("topic"))) { startRun("topic", b.dataset.topic); return; } if ((b = g("trap"))) { pickTrap(+b.dataset.trap); return; } if ((b = g("rev"))) { revSheet(+b.dataset.rev); return; }
   if ((b = g("u"))) { const k = b.dataset.u; pickSheet("Unit", optsOf(C.id, k, C.i).map(v => [v, uTx(v)]), C.i[k], v => { if (C.i[k] === v) return; setIn(C.id, C.i, k, v); edited(); cpDraw(); picked(); }); return; }
-  if ((b = g("b"))) { const k = b.dataset.b; setF(k); cpDraw(); buzz(6); if (kindOf(C.id, k, C.i) === "date") openDate(k); return; } if ((b = g("c"))) { chSheet(b.dataset.c); return; } if ((b = g("r"))) { rowSheet(b.dataset.r); return; }
+  if ((b = g("b"))) { const k = b.dataset.b; setF(k); cpDraw(); seeBox(); buzz(6); if (kindOf(C.id, k, C.i) === "date") openDate(k); return; } if ((b = g("c"))) { chSheet(b.dataset.c); return; } if ((b = g("r"))) { rowSheet(b.dataset.r); return; }
   if ((b = g("hday"))) { calD = b.dataset.hday === today() ? "" : b.dataset.hday; calPut(); return; } if ((b = g("hwk"))) { calW += +b.dataset.hwk; calPut(); return; }
   if ((b = g("day")) && b.closest("#sheet-root")) { pickDay(b.dataset.day); return; } if ((b = g("mo"))) { mo += +b.dataset.mo; $("#sv-mon").innerHTML = dateK === "home" ? monHTML(calD || today(), 1) : monHTML(C.i[dateK]); waveEl($(".sv-cal")); return; }
   if ((b = g("chip"))) { const [k, v] = b.dataset.chip.split(":"); b.parentElement.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b))); b.scrollIntoView({ block: "nearest", inline: "nearest", behavior: animOn() ? "smooth" : "auto" }); buzz(8);
@@ -188,7 +188,7 @@ function onTap(e) {
 }
 document.addEventListener("input", e => {
   const t = e.target; if (t.id === "home-q") { hQ = t.value; homePut(); } else if (t.id === "ed-name") settings.name = t.value; else if (t.id === "pn-q") { pnQ = t.value; $("#pn-rows").innerHTML = pnRows(); } else if (t.id === "sr-q") { srQ = t.value; $("#sr-rows").innerHTML = srRows(); }
-  else if (t.id === "cp-drug") { C.i.drugName = t.value; if (C.r) { edited(); $(".sv-ans").outerHTML = ansHTML(); padLit(); } } else if (t.id === "tp-o") { t.value = tpGo = t.value.replace(/\D/g, ""); $("#tap-go") && ($("#tp-t").textContent = tpTx()); } else if (t.dataset.pinn != null) { pins[+t.dataset.pinn][0] = t.value.trim() || "Group"; savePins(); }
+  else if (t.id === "cp-drug") { C.i.drugName = t.value; if (C.r) { edited(); $(".sv-ans").outerHTML = ansHTML(); padLit(); } } else if (t.id === "tp-o") { t.value = tpGo = t.value.replace(/\D/g, ""); $("#tap-go") && tpPut(); } else if (t.dataset.pinn != null) { pins[+t.dataset.pinn][0] = t.value.trim() || "Group"; savePins(); }
 });
 document.addEventListener("change", async e => {
   if (e.target.id === "cp-drug") { if (C && !C.r && !C.f) picked(); return; }
