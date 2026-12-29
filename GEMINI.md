@@ -1,7 +1,7 @@
 # PatoSolving (`com.benz.patosolving`)
 
 Offline nursing calculator and practice app, for Android and as a web app. It looks and moves like PatoCOPAR `9.5.6`; the shell is PatoCOPAR's code as cleaned up in PatoStudy.
-**Live: 2.0.2** since 12-29-2026 (version code 4, shellMin 3), web and Android. Branch `main` is the same. State: `STATE.md`.
+**Live: 2.0.2** since 12-29-2026 (version code 4, shellMin 3), web and Android. Branch `main` is the same. State: `STATE.md`. **In a cloud chat read `CLOUD.md` first.**
 
 ## Folders
 - `PATOSOLVING APP V1.html`: the built app (`build.py --install`).
