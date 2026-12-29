@@ -1,13 +1,14 @@
 # PatoSolving state
 
 Updated: 12-29-2026
-**Live: 2.0.1** (web and Android, version code 3, shellMin 3), https://benzanthonydp.github.io/patosolving/. Benz said "push it live" on 12-29-2026. That OK was for this one release.
+**Live: 2.0.2** (web and Android, version code 4, shellMin 3), https://benzanthonydp.github.io/patosolving/. Benz said "push it live" on 12-29-2026. That OK was for this one release.
 
-## 2.0.2, not published (local branch `v202`, code 4, shellMin 3: a quick update)
+## What 2.0.2 is (a quick update)
 - Speed (Benz, 12-29-2026). All of PatoStudy's smooth fixes that apply were already in 2.0.0 (button first, light cascade, wave as one animation, sheets that rest what is behind). New: `build.py` leaves out 3,214 shared rules that no page here can use, 315 of 685 KB. The shared files are unchanged.
 - Measured with a 6 times slower processor: the first picture 0.96 to 0.80 seconds, a tap 76 to 74 ms on average.
 - Looked at, nothing to fix: on the emulator the first drawing takes about 4 seconds. One word on an empty page takes 2.5, and PatoCOPAR and PatoStudy have the same: the emulator has no real graphics chip. Do not search there again.
-- Next: Benz's OK, then `CLAUDE.md`, Release.
+- Release checks: Google Play Protect allows it; a real 2.0.1 on the emulator got the notice and updated itself with the Update button, dark mode kept; the live files are the same as the tested ones. All 60 sizes pass in both engines. Not tested: real phones.
+- On a new install Google may ask "Send app for a security check?", because it does not know the app yet. It is not a block; with "Don't send" the install goes on. Benz decides if it is sent once.
 
 ## What 2.0.1 is (one full install, because the logo is in the Android part)
 - First start: Welcome, then the tour page, "Not now" leads to Home. No Edit details any more (Benz, 12-29-2026).
