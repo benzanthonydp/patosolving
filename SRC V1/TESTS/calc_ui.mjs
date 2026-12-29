@@ -7,8 +7,8 @@ await many((A[0] || 'chromium').split(','), 2, async eng => {
   const b = await launch(eng);
   for (const [w, h] of sizes) {
     const g0 = await phone(b, url, w, h), all = JSON.parse(await g0.ev('JSON.stringify(CALC_IDS.flatMap(id=>PatoMath.getCalculator(id).presets.map((p,n)=>[id,n,p.label])))')); await g0.context().close(); const list = all.filter(x => !only || only.includes(x[0]));
-    const groups = Array.from({ length: 5 }, (_, k) => list.filter((_, i) => i % 5 === k));
-    await many(groups, 5, async grp => {
+    const at = eng === 'webkit' ? 2 : 5; /* more pages at once are too slow in Safari's engine here */ const groups = Array.from({ length: at }, (_, k) => list.filter((_, i) => i % at === k));
+    await many(groups, at, async grp => {
       const g = await phone(b, url, w, h, { seed: { psolv_settings_v1: JSON.stringify({ anim: 'off', asked: 1, toured: 1 }) } }), J = async x => JSON.parse(await g.ev(`JSON.stringify(${x})`)); let last = { x: 0, y: 0, t: 0 }; const tap = async q => { const e = g.locator(q).first(); await e.evaluate(x => { if (!x.matches('.sv-key')) x.scrollIntoView({ block: 'center' }); }, null, { timeout: 4000 }); await sl(40); /* out from under the keypad first, as a finger does */ const r = await e.boundingBox(), x = r.x + r.width / 2, y = r.y + r.height / 2; if (!q.startsWith('.sv-key') && (last.pick || Math.abs(x - last.x) < 40 && Math.abs(y - last.y) < 40)) await sl(Math.max(0, 370 - (Date.now() - last.t))); /* the app ignores a second tap on the same spot within 350 ms on purpose */ await e.tap({ timeout: 4000 }); if (!q.startsWith('.sv-key')) last = { x, y, t: Date.now(), pick: q.includes('data-pick') }; };
       for (const [id, n, label] of grp) {
         const t = `${eng} ${w}x${h} ${id} ${label}`; try {

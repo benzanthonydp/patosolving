@@ -1,17 +1,17 @@
 # Graph Report - SRC V1  (2026-12-29)
 
 ## Corpus Check
-- 89 files · ~254,371 words
+- 89 files · ~252,901 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: .xml 7, .woff2 2, .webmanifest 1)
 
 ## Summary
-- 506 nodes · 1020 edges · 17 communities
+- 516 nodes · 1038 edges · 17 communities
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 48 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f173a973`
+- Built from commit: `2cdc0186`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,8 +40,8 @@
 3. `rowKeys()` - 14 edges
 4. `cpDraw()` - 14 edges
 5. `ansHTML()` - 14 edges
-6. `renderHome()` - 12 edges
-7. `kindOf()` - 12 edges
+6. `kindOf()` - 12 edges
+7. `renderHome()` - 12 edges
 8. `lblOf()` - 11 edges
 9. `solve()` - 11 edges
 10. `typedText()` - 10 edges
@@ -68,8 +68,8 @@ Cohesion: 0.07
 Nodes (95): ansHTML(), answerText(), boxesOf(), boxHTML(), calcOn(), canSkip(), chHTML(), chOf() (+87 more)
 
 ### Community 6 - "GEN_DRAFT_200_LOOK2.py"
-Cohesion: 0.17
-Nodes (4): app(), main(), names(), tabs()
+Cohesion: 0.11
+Nodes (7): app(), main(), names(), tabs(), put(), duck(), icon()
 
 ### Community 7 - "verify_round.mjs"
 Cohesion: 0.12
@@ -104,7 +104,7 @@ Cohesion: 0.08
 Nodes (22): CALC_IDS, CONV_UNITS, F, findCalcs(), GROUPS, GRP_OF, HAY, HOLDS (+14 more)
 
 ### Community 41 - "pw.mjs"
-Cohesion: 0.13
+Cohesion: 0.15
 Nodes (10): A, { ok, end }, sizes, A, D, dark, f, { ok, end } (+2 more)
 
 ### Community 44 - "verify_200.mjs"
@@ -131,16 +131,16 @@ Nodes (3): CPX, DOC, DUCKS
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `buzz()` connect `PARTS/sol8.js` to `PARTS/sol1.js`?**
-  _High betweenness centrality (0.053) - this node is a cross-community bridge._
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **Should `PARTS/sol5.js` be split into smaller, more focused modules?**
   _Cohesion score 0.06929824561403508 - nodes in this community are weakly interconnected._
 - **Why does `renderHome()` connect `PARTS/sol4.js` to `PARTS/sol8.js`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+- **Should `GEN_DRAFT_200_LOOK2.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.10826210826210826 - nodes in this community are weakly interconnected._
 - **Should `verify_round.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.12418300653594772 - nodes in this community are weakly interconnected._
 - **Should `PARTS/sol8.js` be split into smaller, more focused modules?**
   _Cohesion score 0.05974025974025974 - nodes in this community are weakly interconnected._
 - **Should `PARTS/sol4.js` be split into smaller, more focused modules?**
   _Cohesion score 0.06654567453115548 - nodes in this community are weakly interconnected._
-- **Should `PARTS/sol1.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.10252100840336134 - nodes in this community are weakly interconnected._
