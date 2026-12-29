@@ -25,7 +25,7 @@ ROOT = os.path.dirname(S)
 rd = lambda p: open(p, encoding="utf-8", newline="").read()
 wr = lambda p, s: open(p, "w", encoding="utf-8", newline="").write(s)
 
-APP_VERSION = "2.0.0"
+APP_VERSION = "2.0.1"
 SHELL_MIN = 2  # 2.0.0 needs the new Android part: one full install
 APK_LINK = "https://benzanthonydp.github.io/patosolving/patosolving.apk"
 OTA_LINK = "https://benzanthonydp.github.io/patosolving/pato.bin"

@@ -3,6 +3,11 @@
 Updated: 12-29-2026
 **Live: 2.0.0** (web and Android, version code 2, shellMin 2), https://benzanthonydp.github.io/patosolving/. Benz called the app final and said "build, test, and push it live". That OK was for this one release.
 
+## 2.0.1, not published (local branch `v201`, code 3, shellMin 2: a quick update)
+- First start: Welcome, then the tour page, "Not now" leads to Home. No Edit details any more (Benz, 12-29-2026).
+- All screens checked on 60 sizes (30 devices, upright and sideways, 260x512 to 2560x1440) in both engines with the new `TESTS/sizes.mjs`. Fixed: keypad at the side was cut on low screens (Basic math on 480x320), flip phone covers, long names at 360 wide, the tour page on big screens. Patch notes said "Not out yet" for 2.0.0.
+- Next: Benz's OK, then `CLAUDE.md`, Release.
+
 ## What 2.0.0 is
 The total redesign, after four draft looks (`SRC V1/DOCS/DRAFTS/`): Home in PatoCOPAR's order, Dose, IV, Drills, Patient checks, 35 calculator pages, Steps, HOLD cards, Tools, Profile, Welcome back, tour, 10 tutorials, scripts for Chris, doctor duck icon. Last change: the keypad in the usual calculator order, with Delete, Next, Check and = in the third color; tour and tutorials match it. The math files are the same as in 1.0.0.
 

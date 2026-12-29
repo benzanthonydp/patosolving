@@ -273,9 +273,10 @@ button.arow-btn .am b,button.arow-btn .am small{white-space:normal;text-wrap:pre
 #appbar .bn{font-size:min(1.25rem,6.4vw)}
 /* the three dots of the tour: above the light and Pato */
 #tour-menu .sheet-bg{z-index:1295}#tour-menu .sheet{z-index:1296}
-@media (max-width:339px){.sv-nm b{font-size:1rem;line-height:1.15;-webkit-line-clamp:3}}
+@media (max-width:379px){.sv-nm b{font-size:1.06rem;-webkit-line-clamp:3}}
+@media (max-width:359px){.sv-nm b{font-size:1rem;line-height:1.15;-webkit-line-clamp:3}}
 /* very low: a phone on its side */
-@media (max-height:340px){html[data-lay="side"] .sv-top h2{display:none}html[data-lay="side"] .sv-top{padding:10px 14px}html[data-lay="side"] .sv-ans[data-s="0"]{margin:-10px 0}html[data-lay="side"] .sv-k .sv-key{min-height:44px}}
+@media (max-height:340px){html[data-lay="side"] .sv-top h2{display:none}html[data-lay="side"] .sv-top{padding:10px 14px}html[data-lay="side"] .sv-ans[data-s="0"]{margin:-10px 0}}
 @media (max-height:480px){html[data-lay="side"] .sv-res{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;text-align:left}html[data-lay="side"] .sv-res>:not(:first-child){grid-column:2}html[data-lay="side"] .sv-res>:first-child{grid-row:1/9}}
 /* a big screen: the bar stays with the page, not at the far edge */
 @media (min-width:1420px){html[data-lay="split"] #tabbar{left:calc((100vw - 1420px)/2 + 12px)!important}html[data-lay="split"] #fab-add{left:calc((100vw - 1420px)/2 + 18px)!important}}
@@ -286,3 +287,13 @@ button.arow-btn .am b,button.arow-btn .am small{white-space:normal;text-wrap:pre
 @media (max-width:359px){.st88-th-tile b{white-space:normal!important}.sv-nm small{white-space:nowrap}}
 .sv-cd .cal6-dot.none{background:transparent!important}
 @media (max-width:399px){.st88-th-tile small{white-space:normal!important}}
+/* the keypad at the side: all its rows fit in the height of the screen (Basic math has 5) */
+.sv-k{--r:4;--g:8px}.sv-mt5 .sv-k{--r:5}
+.sv-k .sv-key{min-height:clamp(27px,calc((100vh - 86px - var(--sat,0px) - var(--sab,0px) - (var(--r) - 1)*var(--g))/var(--r)),46px)}
+@media (max-height:420px){.sv-k{--g:4px}html .sv-k{padding:5px}.sv-k .sv-pad{gap:var(--g)}.sv-k .sv-key{font-size:1.25rem;line-height:1}}
+/* the cover of a flip phone */
+@media (max-width:319px){#appbar .iconbtn{width:40px;height:40px;min-width:40px;min-height:40px}.sv-nm{gap:2px;padding:0}.sv-nm small{display:none}.sv-nm b{font-size:.92rem}.sv-nm .ic{width:14px;height:14px}}
+@media (max-width:279px){#appbar .ab-title{white-space:normal!important;text-wrap:wrap;font-size:1rem!important;line-height:1.1}#tabbar button[data-tab]{min-width:0!important;padding-inline:0!important;flex:1 1 0!important}.sv-nm b{font-size:.84rem;-webkit-line-clamp:4}#brand-btn{gap:4px}#brand-btn *{font-size:.94rem}}
+/* big screens: the drawing of the tour grows like the one of Welcome back, and its two buttons stay near each other */
+@media (min-width:1000px) and (orientation:landscape){.lp .w5-st{--u:min(100cqw/340,100cqh/372,3.4px)}.lp .w5-ft.two{grid-template-columns:repeat(2,minmax(0,320px))}}
+@media (min-width:1000px) and (orientation:portrait){.lp .w5-st{--u:min(100cqw/340,100cqh/372,3.4px)}}

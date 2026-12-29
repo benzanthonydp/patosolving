@@ -26,9 +26,9 @@ function renderMore() {
 }
 
 /* ---------- Edit details: photo and nickname. Back asks before it saves */
-const ED = [["photo", "Photo"], ["name", "Nickname"]]; let edO = null, newHere = false; /* newHere: a new student, the tour comes after the name */
+const ED = [["photo", "Photo"], ["name", "Nickname"]]; let edO = null;
 const edDrop = () => { if (edO) Object.assign(settings, edO); edO = null; }, edSave = () => { settings.name = settings.name.trim(); edO = null; saveSet(); };
-const edOut = () => { if (newHere) { newHere = false; go("home", "l"); tourStart(); return; } const p = trail.pop() || ["profile", 0]; go(p[0], "l", p[1]); };
+const edOut = () => { const p = trail.pop() || ["profile", 0]; go(p[0], "l", p[1]); };
 function edAsk() {
   if (!edO) return false; const l = ED.filter(([k]) => (settings[k] || "").trim() !== (edO[k] || "")); if (!l.length) { edO = null; return false; }
   openSheet("Save changes?", `<div class="cal-chg-list ed-chg">${l.map(([k, n]) => `<div class="cal-chg-row"><span>${n}</span><span class="cal-chg-vals">${k === "photo" ? `<b>${settings.photo ? "New" : "Removed"}</b>` : `${edO[k] ? `<s>${esc(edO[k])}</s><span>&rarr;</span>` : ""}<b>${esc(settings[k] || "None")}</b>`}</span></div>`).join("")}</div><div class="nx-gap">${btn2("Discard", "Save", "edno", "edyes")}</div>`); return true;
@@ -49,7 +49,8 @@ const renderFaq = () => { childBar("Questions"); V().innerHTML = `<div class="ht
 const SG = [["Dose, IV and children", 1, 48], ["ICU, OB and emergency", 49, 118], ["Philippine laws and standards", 119, 153], ["How nurses learn dose math", 154, 170]]; let srQ = "", srF = -1;
 const srRows = () => { const q = srQ.toLowerCase().trim(); return SG.filter((g, i) => srF < 0 || i === srF).map(([t, a, b]) => { const l = Object.keys(SRC).filter(k => { const n = +k.slice(2); return n >= a && n <= b && (!q || SRC[k].join(" ").toLowerCase().includes(q)); }); return l.length ? `<h3 class="section-title">${t}</h3><section class="agroup">${l.map(k => `<div class="arow-btn sv-sr"><span class="am"><b>${esc(SRC[k][0])}</b><small>${esc([SRC[k][1], SRC[k][2]].filter(Boolean).join(", "))}</small></span></div>`).join("")}</section>` : ""; }).join("") || `<p class="nx-none">Nothing found</p>`; };
 function renderRefs() { childBar("Sources"); V().innerHTML = `${searchRow("sr-q", srQ, "Search sources", filtBtn("src", srF < 0 ? "All" : SG[srF][0]))}<div id="sr-rows" class="nx-body">${srRows()}</div>`; }
-const NOTES = [["2.0.0", "Not out yet", [
+const NOTES = [["2.0.1", "Dec 29, 2026", [["Changed", [["First start", "It asked for your nickname first.", "After Welcome comes the tour. Not now leads to Home."], ["Small screens", "Sideways, the last keys could be cut.", "All keys fit, and long names too."]]]]],
+["2.0.0", "Dec 29, 2026", [
   ["New", [["Home", "The app opened inside a calculator.", "Search in plain words, your own groups, the last ones you used, and five questions a day."], ["Tutorials", "Five text boxes.", "A tour and guided tutorials in the real app."], ["Font", "Each phone used its own.", "The same letters as PatoCOPAR."]]],
   ["Changed", [["Dose and IV", "Two rows of buttons hid the 35 formulas.", "One list with a plain question for each."], ["Calculator", "It opened with a made-up order and its answer.", "It starts empty. One tap gives an example."], ["HOLD", "The blocked number still showed.", "It says what to stop, why, and what to do next. The number is only in the Steps."], ["Drills", "One long page.", "Every mistake is explained, and you can try only your mistakes again."], ["Words", "Short codes for experts.", "Plain words."]]]]],
 ["1.0.0", "Dec 28, 2026", [["New", [["PatoSolving", "", "The first version: 35 formulas, drills and tools."]]]]]];
@@ -94,7 +95,7 @@ function showWelcome(n) {
     { t: ["Double-check", "together."], ok: "Checked", y: ["Same answer!", "Check the units!", "Thank you!"], c: [[i("syringe"), "0.47 mL"], [i("pump"), "125 mL/hr"], [i("heart"), "ICU"]] },
     { t: ["Five questions", "every day."], y: ["Correct!", "Got it!"], m: ["3 capsules", "31 gtt/min", "0.5 tablet"], d: ["1", "2", "3", "4", "5"], c: [[i("target"), "Daily 5"], [i("redo"), "Mistakes"]] }] });
   if (n != null) w._w5(n);
-  function close() { const e = $("#wel-back87"); if (!e || e.classList.contains("leaving")) return; e.classList.add("leaving"); setTimeout(() => { root.innerHTML = ""; if (!settings.asked && !settings.toured) { settings.asked = 1; saveSet(); newHere = true; go("edit"); } else { waveRun(); try { if (SHELL && SHELL.askNotifyOnce) SHELL.askNotifyOnce(); } catch (_) {} } if (upNew) { const m = upNew; upNew = null; setTimeout(upTell, 500, m); } }, animOn() ? 240 : 0); }
+  function close() { const e = $("#wel-back87"); if (!e || e.classList.contains("leaving")) return; if (!settings.asked && !settings.toured) { settings.asked = 1; saveSet(); tourStart(); return; } /* a new student: straight to the tour, so Home does not flash. "Not now" leads to Home */ e.classList.add("leaving"); setTimeout(() => { root.innerHTML = ""; waveRun(); try { if (SHELL && SHELL.askNotifyOnce) SHELL.askNotifyOnce(); } catch (_) {} if (upNew) { const m = upNew; upNew = null; setTimeout(upTell, 500, m); } }, animOn() ? 240 : 0); }
 }
 
 /* ---------- moving between pages */
