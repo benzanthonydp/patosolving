@@ -83,7 +83,7 @@ def _load_crypto():
         from cryptography.hazmat.primitives.ciphers.aead import AESGCM
         return AESGCM
     except ImportError:
-        libs = r"C:\Users\Eiko\Desktop\DEVELOPMENT\PATOSTUDY APK\SRC\libs"
+        libs = os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 4, "PATOSTUDY APK", "SRC", "libs")
         if os.path.isdir(libs):
             sys.path.insert(0, libs)
             from cryptography.hazmat.primitives.ciphers.aead import AESGCM

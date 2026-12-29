@@ -1,8 +1,8 @@
 // The look and the rules, on every screen of the new app: nothing boxy, no phone pickers, no X buttons, no long dashes or emojis, nothing removed comes back, the shared files are PatoCOPAR's own. node verify_round.mjs
 import { createHash } from 'node:crypto'; import { existsSync, readFileSync, readdirSync } from 'node:fs'; import path from 'node:path'; import { serve, launch, phone, report, sl } from './pw.mjs';
-const PARTS = path.join(import.meta.dirname, '../PARTS'), COPAR = path.join(import.meta.dirname, '../../../PATOWORKSPACE/PATOCOPAR APK/SRC V7/PARTS'), { ok, end } = report(), sha = p => createHash('sha256').update(readFileSync(p)).digest('hex'), rd = f => readFileSync(path.join(PARTS, f), 'utf8');
-const SHARED = ['v87.css', 'pb.js', 'pet.css', 'ps-assets.json', 'web/lock-loader.js', 'style.css', 'prof.css', 'int.css', 'tally.css'];
-for (const f of SHARED) ok(`${f} is PatoCOPAR's own file`, existsSync(path.join(COPAR, f)) && sha(path.join(PARTS, f)) === sha(path.join(COPAR, f)), 'quiet');
+const PARTS = path.join(import.meta.dirname, '../PARTS'), { ok, end } = report(), sha = p => createHash('sha256').update(readFileSync(p)).digest('hex'), rd = f => readFileSync(path.join(PARTS, f), 'utf8');
+const SUM = JSON.parse(readFileSync(path.join(import.meta.dirname, 'shared.json'), 'utf8')), SHARED = Object.keys(SUM); // fingerprints of PatoCOPAR 9.5.6's own files
+for (const f of SHARED) ok(`${f} is PatoCOPAR's own file`, sha(path.join(PARTS, f)) === SUM[f], 'quiet');
 ok('no drugs files', !existsSync(path.join(PARTS, 'drugs_core.js')) && !existsSync(path.join(PARTS, 'slv3.js')));
 const all = readdirSync(PARTS, { recursive: true }).map(x => x.replace(/\\/g, '/')).filter(f => /\.(js|css|py|webmanifest|json|html)$/i.test(f) && !f.includes('__pycache__')), own = all.filter(f => !SHARED.includes(f)), hit = (l, re) => l.filter(f => re.test(rd(f)));
 const DASH = /\u2014/, EMO = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u; ok('no long dashes in the source', !hit(own, DASH).length, hit(own, DASH).join()); ok('no emojis in the source', !hit(own, EMO).length, hit(own, EMO).join());

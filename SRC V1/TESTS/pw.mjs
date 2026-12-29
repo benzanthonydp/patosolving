@@ -1,7 +1,8 @@
 // The test page in Chrome's and Safari's engine: build.py --test writes it, a small server gives it out. window.__ev(code) looks inside the app.
 import { createRequire } from 'node:module'; import path from 'node:path'; import fs from 'node:fs'; import os from 'node:os'; import http from 'node:http'; import { execFileSync } from 'node:child_process';
-const pw = createRequire(path.join(process.env.APPDATA, 'npm/node_modules/@playwright/cli/package.json'))('playwright-core'), PW = path.join(process.env.LOCALAPPDATA, 'ms-playwright');
-const exe = (d, f) => path.join(PW, fs.readdirSync(PW).filter(x => x.startsWith(d)).sort().pop(), f), EXE = { chromium: () => exe('chromium_headless_shell-', 'chrome-headless-shell-win64/chrome-headless-shell.exe'), webkit: () => exe('webkit-', 'Playwright.exe') };
+import { CHROME } from './cdp.mjs';
+const WIN = process.platform === 'win32', pw = createRequire(WIN ? path.join(process.env.APPDATA, 'npm/node_modules/@playwright/cli/package.json') : path.join(os.homedir(), '.pato/package.json'))('playwright-core'), PW = WIN && path.join(process.env.LOCALAPPDATA, 'ms-playwright'); // cloud: SETUP_CLOUD.sh
+const exe = (d, f) => path.join(PW, fs.readdirSync(PW).filter(x => x.startsWith(d)).sort().pop(), f), EXE = { chromium: () => !WIN ? CHROME : exe('chromium_headless_shell-', 'chrome-headless-shell-win64/chrome-headless-shell.exe'), webkit: () => !WIN ? pw.webkit.executablePath() : exe('webkit-', 'Playwright.exe') };
 export const sl = ms => new Promise(r => setTimeout(r, ms));
 export function report() { let bad = 0; const ok = (n, c, v = '') => { if (!c) bad++; if (!c || v !== 'quiet') console.log((c ? 'ok   ' : 'FAIL ') + n, v); return c; }; return { ok, end: () => { console.log(bad ? bad + ' FAILED' : 'ALL PASS'); process.exit(bad ? 1 : 0); } }; }
 let html = '';
