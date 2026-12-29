@@ -44,12 +44,12 @@ function renderRun() {
 const ansOf = it => it.kind === "trap" ? `Step ${it.errorStepIndex + 1}` : nice(it.expectedDisplay + (it.unit ? " " + it.unit : ""));
 const fbHTML = (it, g) => `<section class="sv-fb" data-ok="${g.ok ? 1 : 0}" role="status"><b>${ico(g.ok ? IC.check : IC.close, 18)}${g.ok ? "Right" : "Not yet"}${g.ok ? "" : `<em>${(KIND[g.domain] || KIND.Conceptual)[0]}</em>`}</b>${g.ok && it.kind !== "trap" ? "" : `<p>${esc(nice(whyOf(it, g)))}</p>`}${g.ok ? "" : `<p>The answer is <strong>${esc(ansOf(it))}</strong></p>`}</section>`;
 /* under the question: the keypad, then Steps and Next */
-const RKEYS = () => KEYS.map(k => k[0] === "=" ? ["ok", exam() ? "Next" : "Check", exam() ? "Next question" : "Check the answer", "eq"] : k[0] === "00" ? ["skip", "Skip", "Skip this one"] : k);
+const RKEYS = () => KEYS.map(k => k[0] === "=" ? ["ok", exam() ? "Next" : "Check", exam() ? "Next question" : "Check the answer", "eq po"] : k[0] === "00" ? ["."] : k[0] === "." ? ["skip", "Skip", "Skip this one"] : k);
 function runPadHTML() {
   if (!R || R.done) return ""; const it = cur();
   if (seen() && !exam()) return `<div class="sv-nx"><button type="button" class="btn ghost" data-do="runsteps">${ico(IC.steps, 17)}<span>Steps</span></button><button type="button" class="btn" data-do="runnext">${R.at + 1 < R.items.length ? "Next" : "See my result"}</button></div>`;
   if (it.kind === "trap") return exam() ? `<div class="sv-nx one"><button type="button" class="btn" data-do="runnext"${R.v === "" ? " disabled" : ""}>Next</button></div>` : "";
-  return `<div class="sv-pad" role="group" aria-label="Keypad">${RKEYS().map(([k, l, a, c]) => `<button type="button" class="sv-key${c ? " " + c : ""}${k === "ok" && R.v !== "" ? " lit" : ""}" data-k="${k}"${a ? ` aria-label="${a}"` : ""}>${k === "del" ? ico(l, 21) : l || k}</button>`).join("")}</div>`;
+  return `<div class="sv-pad" role="group" aria-label="Keypad">${RKEYS().map(([k, l, a, c]) => `<button type="button" class="sv-key${c ? " " + c : ""}" data-k="${k}"${a ? ` aria-label="${a}"` : ""}>${k === "del" ? ico(l, 21) : l || k}</button>`).join("")}</div>`;
 }
 function runDraw() { const y = scrollY; renderRun(); drawPad(); scrollTo(0, y); }
 function runKey(k) {
@@ -85,7 +85,7 @@ const TOOLS = [["check", IC.heart, "Patient checks", "Scores, pregnancy, newborn
 const openTools = () => openSheet("Tools", `<section class="agroup">${TOOLS.map(t => row(t[0] === "check" ? "check" : "tool-" + t[0], t[1], t[2], t[3])).join("")}</section>`);
 
 let mx = "", mAns = "", mErr = "";
-const MK = [["C", "C", "Clear", "fn"], ["("], [")"], ["÷", "÷", "Divide", "fn"], ["7"], ["8"], ["9"], ["×", "×", "Times", "fn"], ["4"], ["5"], ["6"], ["−", "−", "Minus", "fn"], ["1"], ["2"], ["3"], ["+", "+", "Plus", "fn"], ["."], ["0"], ["del", IC.del, "Delete", "fn"], ["=", "=", "Equals", "eq"]];
+const MK = [["C", "C", "Clear", "fn"], ["("], [")"], ["÷", "÷", "Divide", "fn"], ["7"], ["8"], ["9"], ["×", "×", "Times", "fn"], ["4"], ["5"], ["6"], ["−", "−", "Minus", "fn"], ["1"], ["2"], ["3"], ["+", "+", "Plus", "fn"], ["0"], ["."], ["del", IC.del, "Delete", "po"], ["=", "=", "Equals", "eq po"]];
 const mathPad = () => `<div class="sv-pad" role="group" aria-label="Keypad">${MK.map(([k, l, a, c]) => `<button type="button" class="sv-key${c ? " " + c : ""}" data-k="${k}"${a ? ` aria-label="${a}"` : ""}>${k === "del" ? ico(l, 21) : l || k}</button>`).join("")}</div>`;
 const mScr = () => `<section class="sv-ans sv-mscr" role="status" aria-live="polite"><small>${esc(mx || "\u00a0")}</small><div class="sv-n"><b>${esc(mErr || mAns || "0")}</b></div></section>`;
 function renderMath() { childBar("Basic math"); V().innerHTML = `<div class="sv-cp sv-mt5"><div class="sv-m">${mScr()}<div class="sv-ch sv-q5">${[["÷ 2.2", "lb to kg"], ["× 2.2", "kg to lb"], ["× 1000", "g to mg"], ["÷ 1000", "mg to g"], ["× 60", "hr to min"]].map(([a, t]) => `<button type="button" class="sv-c" data-mq="${a}"><span><small>${t}</small><b>${a}</b></span></button>`).join("")}</div></div>${!sidePad() ? "" : `<div class="sv-k">${mathPad()}</div>`}</div>`; }

@@ -19,17 +19,18 @@ const tTool = (k, p) => [tp("#fab-add", "Tap the {{round button}}.", () => !!see
 const tpNext = (k, p) => tp(tKey("next"), p, () => C && C.f === k);
 
 const TOUR = [
-  ak(".sv-find", "This is {{Home}}. Type what you need, like drops or syrup."),
+  ak(".hero-duty.sv-day", "This is {{Home}}. Five short questions wait here every day."),
   ak("#home-cal", "Your week. A dot is a day you did your five questions."),
+  ak(".sv-find", "Type what you need, like drops or syrup."),
   ak("#pin-rows", "Your own groups. {{Filter}} shows another one."),
   tp(tTab("dose"), "Tap {{Dose}}.", () => tab === "dose"),
   ak("#grp-rows", "Each row says what it solves. Tap one and it opens."),
   tp(tTab("iv"), "Tap {{IV}}.", () => tab === "iv"),
   ak("#grp-rows", "Drops, pumps, drips and fluids are here."),
   tp(tTab("drills"), "Tap {{Drills}}.", () => tab === "drills"),
-  ak(".hero-duty.sv-day", "Five short questions every day keep you ready."),
+  ak("#view .agroup", "Find a mistake in a solved problem, or try the exam."),
   tp("#fab-add", "The round button has the {{Tools}}. Tap it.", () => !!see('#sheet-root [data-do="tool-math"]')),
-  ak("#sheet-root .agroup", "A plain calculator, a converter, a drop counter and a reference."),
+  ak("#sheet-root .agroup", "Patient checks, a plain calculator, a converter, a drop counter and a reference."),
   tp("#pill-btn", "Tap your {{Profile}}.", () => tab === "profile"),
   ak('#view [data-do="howto"]', "The tutorials are here. The first one takes a minute.")
 ];
@@ -40,8 +41,10 @@ const LESSONS = [
     tp(tCalc("oral_dose"), "The order is 750 mg. The tablets are 250 mg. Tap it.", () => !!C && C.id === "oral_dose"),
     ak(".sv-top", "This is the formula. It fills in with your numbers."),
     ...tNum("desired", "750", "The lit box is what the doctor ordered. Type {{750}}."),
+    ak(".sv-pad", "{{C}} clears the box. The key above it takes one number away."),
     tpNext("have", "Tap {{Next}}."),
     ...tNum("have", "250", "Now what one tablet has. Type {{250}}."),
+    ak('.sv-cp [data-u="haveUnit"]', "The unit is its own button. The label says mg, so it stays."),
     tp(tKey("="), "Per 1 is filled in already. Tap {{=}}.", () => !!C && stateOf(C.r) === "ok"),
     ak(".sv-ans", "Three. Always ask yourself if that makes sense."),
     tp('.sv-ans [data-do="steps"]', "Tap {{Steps}}.", () => !!see("#st-in")),
@@ -201,6 +204,7 @@ const LESSONS = [
     ...tTool("taps", "Tap {{Drop counter}}."),
     ...[1, 2, 3, 4].map(n => tp("#tap-go", "Look at the drip chamber. Tap once for each drop.", () => tps.length >= n)),
     ak(".sv-th", "It counts the drops per minute for you."),
+    ak(".sv-to", "Type the order here, and the line shows slow or fast."),
     tBack(),
     tp(tTab("dose"), "Tap {{Dose}}.", () => tab === "dose"),
     tp(tCalc("oral_liquid"), "Let's keep the syrup close. Tap it.", () => !!C && C.id === "oral_liquid"),

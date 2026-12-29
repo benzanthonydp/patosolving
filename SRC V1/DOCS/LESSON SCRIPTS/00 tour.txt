@@ -1,15 +1,16 @@
 [p] Hi, I'm Pato. Numbers can feel scary when there's a real patient at the end of them. I know. So let's take one short walk, and I'll show you where everything is before you ever need it.
-[0] This is Home. You don't have to know the name of a formula here. Just write what you need, the way you'd say it. Drops. Syrup. How many tablets.
-[1] And this is your week. Every day you finish your five questions gets a dot. You don't have to be perfect. Just come back.
-[2] These are your groups. When you go on duty in the ward for children, or in the delivery room, the right calculators are already waiting together. The filter shows another group.
-[3] Now let's look at Dose.
-[4] Every line here says what it solves, in the words you'd use at the medicine cart. Choose one, and its calculator opens.
-[5] And next to it is IV.
-[6] Everything that runs through a line lives here. Drops, pumps, the strong drips of the ICU, and fluids.
-[7] Then there's Drills, where you get better at this.
-[8] Five questions a day. That's all. Five minutes while you wait for your ride, and in a month you'll be surprised at yourself.
-[9] See the round button? Your tools are in there.
-[10] A plain calculator, a converter, a counter for drops, and a small page with the rules you always forget. I forget them too.
-[11] One last stop. This is your own page.
-[12] The tutorials live here. The first one takes about a minute, and you can't break anything.
+[0] This is Home. And right at the top, five questions are waiting for you. Five minutes while you wait for your ride, and in a month you'll be surprised at yourself.
+[1] Under it is your week. Every day you finish your five gets a dot. You don't have to be perfect. Just come back.
+[2] You don't have to know the name of a formula here. Just write what you need, the way you'd say it. Drops. Syrup. How many tablets.
+[3] These are your groups. When you go on duty in the ward for children, or in the delivery room, the right calculators are already waiting together. The filter shows another group.
+[4] Now let's look at Dose.
+[5] Every line here says what it solves, in the words you'd use at the medicine cart. Choose one, and its calculator opens.
+[6] And next to it is IV.
+[7] Everything that runs through a line lives here. Drops, pumps, the strong drips of the ICU, and fluids.
+[8] Then there's Drills, where you get better at this.
+[9] Here you can look for the wrong step in a problem that somebody already solved. That's how you learn to catch a mistake. And when you feel ready, there's a small exam.
+[10] See the round button? Your tools are in there.
+[11] Scores and labs for your patient, a plain calculator, a converter, a counter for drops, and a small page with the rules you always forget. I forget them too.
+[12] One last stop. This is your own page.
+[13] The tutorials live here. The first one takes about a minute, and you can't break anything.
 [z] And that's the whole walk! I'll show you every step of every answer, so you never have to just believe me. But remember, I only help you check. You are the nurse. Now, go on and solve something. Quack!

@@ -7,15 +7,16 @@
 [5] And once more to the tools.
 [6] This is the one I promised you. The drop counter.
 [7] Imagine you're standing at the bed, looking into the chamber. Every time a drop falls, you touch the screen. Drop. Drop. Drop.
-[8] It counts the time for you and tells you the drops in a minute. Write down what was ordered, and it'll even tell you to open the clamp a little, or to close it.
-[9] Let's go back.
-[10] Now, something for you. We go to Dose.
-[11] Let's say you'll be with the children next week, and you'll need the syrup a lot.
-[12] See the little pin at the top?
-[13] It goes into the group for children.
-[14] And back.
-[15] Now have a look at Home.
-[16] There it is, together with the others. No searching anymore.
-[17] And if you want to change more, it's right here.
-[18] Give a group your own name, move it up, take things out. Make one for every place you go on duty.
+[8] It counts the time for you and tells you the drops in a minute.
+[9] Write down what was ordered, and the line shows you if you're too slow or too fast. It'll even tell you to open the clamp a little, or to close it.
+[10] Let's go back.
+[11] Now, something for you. We go to Dose.
+[12] Let's say you'll be with the children next week, and you'll need the syrup a lot.
+[13] See the little pin at the top?
+[14] It goes into the group for children.
+[15] And back.
+[16] Now have a look at Home.
+[17] There it is, together with the others. No searching anymore.
+[18] And if you want to change more, it's right here.
+[19] Give a group your own name, move it up, take things out. Make one for every place you go on duty.
 [z] And that was the last one. You know the whole app now. Be careful, be curious, and when something doesn't feel right, ask. I'm proud of you. Quack!

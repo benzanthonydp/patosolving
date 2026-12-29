@@ -143,7 +143,7 @@ function chHTML() {
 }
 
 /* ---------- the keypad: it slides up when a number is asked, and down when the answer is there. The tall key says Next while a box is empty, then = */
-const KEYS = [["7"], ["8"], ["9"], ["del", IC.del, "Delete", "fn"], ["4"], ["5"], ["6"], ["C", "C", "Clear this box", "fn"], ["1"], ["2"], ["3"], ["=", "=", "Solve", "eq"], ["."], ["0"], ["00"]];
+const KEYS = [["7"], ["8"], ["9"], ["del", IC.del, "Delete", "po"], ["4"], ["5"], ["6"], ["C", "C", "Clear this box", "fn"], ["1"], ["2"], ["3"], ["=", "=", "Solve", "eq po"], ["0"], ["00"], ["."]];
 const padKeys = (l, t) => `<div class="sv-pad" role="group" aria-label="Keypad">${l.map(([k, w, a, c]) => `<button type="button" class="sv-key${c ? " " + c : ""}" data-k="${k}"${a ? ` aria-label="${a}"` : ""}>${k === "del" ? ico(w, 21) : k === "." && t ? ":" : w || k}</button>`).join("")}</div>`;
 const padHTML = () => padKeys(KEYS, C && C.f && kindOf(C.id, C.f, C.i) === "time");
 /* on a wide screen a calculator is open beside its list, so the tab is still the list */

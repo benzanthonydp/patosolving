@@ -9,9 +9,9 @@ Offline nursing calculator and practice app, for Android and as a web app. It lo
 - `SRC V1\PARTS\`: the app. Edit only here. `build.py` puts it together; `APP_VERSION` and `SHELL_MIN` are there.
   - **Never changed by even one letter:** `math_core.js`, `math_safety.js`, `math_formulas.js`, `drills.js`. A clinical mistake is reported to Benz, not fixed silently.
   - **Byte-identical to PatoCOPAR 9.5.6, never edit:** `v87.css pb.js pet.css ps-assets.json web/lock-loader.js style.css prof.css int.css tally.css`.
-  - `sol0.js` saves, phone shell. `sol1.js` layout, sheets, menus, island. `sol2.js` themes, buddies, wave. `sol3.js` the 35 names, search words, groups, HOLD words. `sol4.js` Home and lists. `sol5.js` calculator page and Steps. `sol6.js` Drills and Tools. `sol8.js` Profile, settings, updates, Welcome back, start. `lessons.js` tour and 10 tutorials (words, steps); `tour.js` plays them. `duck.js` the 3 nurse ducks. `copar.js`, `upd30.css`, `base.css`, `solve.css`.
+  - `sol0.js` saves, phone shell. `sol1.js` layout, sheets, menus, island. `sol2.js` themes, buddies, wave. `sol3.js` the 35 names, search words, groups, HOLD words. `sol4.js` Home and lists. `sol5.js` calculator page and Steps. `sol6.js` Drills and Tools. `sol8.js` Profile, settings, updates, Welcome back, start. `lessons.js` tour and 10 tutorials (words, steps); `tour.js` plays them. `duck.js` the doctor duck with a calculator (2 drawings). `copar.js`, `upd30.css`, `base.css`, `solve.css`.
   - `draft_api.js` is only for tests (`--test`), never in a release. All js files run in one function: top-level names must be unique.
-- `SRC V1\SHELL\SOLVING_SHELL78\`: the Android part. `SRC V1\TOOLS\MAKE_WEB_ICONS.py [0|1|2]` then `SHELL\MAKE_ICONS.py`: icons from the chosen duck.
+- `SRC V1\SHELL\SOLVING_SHELL78\`: the Android part. Icons: `node TOOLS\DUCK_PNG.mjs`, `TOOLS\MAKE_WEB_ICONS.py`, `SHELL\MAKE_ICONS.py`, in this order.
 - `SRC V1\DOCS\`: `DRAFTS\`, `LESSON SCRIPTS\` (for Chris, text only), `ARCHIVE\PARTS 1.0.0\` (old source).
 - Saved data: `psolv_*` keys. Never rename them, phones would lose their data.
 
@@ -29,6 +29,7 @@ A change in `SHELL\` needs a new version code and `SHELL_MIN`; anything else is 
 - Never sign, push or publish without Benz's OK. Never read, print, copy or commit `ANDROID\` (key, password). Never make a new key: phones would refuse updates.
 - Never bundle or copy anything from the Davis PDF. It stays out of git.
 - A HOLD replaces the answer. The number is only in Steps, marked "Do not give", also out of Copy, log, island and screen reader.
+- Look (Benz, 12-29-2026): Home in PatoCOPAR's order (today's five, calendar, search and list), no tiles. Keypad in the usual calculator order; Delete, Next, Check and = in the third color, C and the signs in PatoCOPAR's Next design. Fields like PatoCOPAR's Interview, the unit is its own button. The gooey menu is only for Filter, everything else is a sheet that slides up.
 - No silent install in the Android part (suspect for Google blocking PatoStudy 7.2.1).
 - None of these come back: Backup & Data, Drugs section, Scope Gate, Medals, Punch, prank. No em dashes, emojis, boxy cards, OS pickers or X buttons on sheets.
 - The source stays public on GitHub (Benz decided, do not raise it again).

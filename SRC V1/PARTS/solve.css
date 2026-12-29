@@ -129,13 +129,16 @@ html .sv-k{position:sticky;top:calc(66px + var(--sat,0px))}
 .sv-c>span{display:grid;min-width:0}
 .sv-c small{font:500 .78rem/1.3 var(--font-body);color:color-mix(in srgb,var(--ink) 74%,transparent)}
 .sv-c b{font:700 .92rem/1.25 var(--font-body);overflow-wrap:anywhere}
-/* the keypad: PatoCOPAR's Previous and Next bar, made bigger. Numbers look like Previous; Delete, C and Next look like Next */
+/* the keypad: PatoCOPAR's Previous and Next bar, made bigger. Numbers look like Previous, C and the signs look like Next */
 .sv-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .sv-key{min-height:52px;border:1px solid var(--line);border-radius:24px;background:var(--paper);color:var(--ink);font:600 1.42rem var(--font-body);font-variant-numeric:tabular-nums;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 9%,transparent)}
 .anim .sv-key{transition:transform 110ms var(--ease-out),background-color 110ms ease}
 .sv-key:active{transform:scale(.955);background:color-mix(in srgb,var(--ink) 11%,var(--paper))}
-.sv-key.fn,.sv-key.eq{font-size:1.15rem;font-weight:700;color:var(--btn-ink);background:color-mix(in srgb,var(--accent) 22%,var(--paper));border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:none}
-.sv-key.fn:active,.sv-key.eq:active{background:color-mix(in srgb,var(--accent) 36%,var(--paper))}
+.sv-key.fn,.sv-key.po{font-size:1.15rem;font-weight:700;color:var(--btn-ink);background:color-mix(in srgb,var(--accent) 22%,var(--paper));border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:none}
+.sv-key.fn:active{background:color-mix(in srgb,var(--accent) 36%,var(--paper))}
+/* Delete, Next and = are the third color, like the round + button */
+.sv-key.po{color:var(--sv-wn);background:color-mix(in srgb,var(--pop) 20%,var(--paper));border-color:color-mix(in srgb,var(--pop) 45%,transparent)}
+.sv-key.po:active{background:color-mix(in srgb,var(--pop) 34%,var(--paper))}
 .sv-key.eq{grid-row:span 2}
 .sv-key.eq[data-k="="]{font-size:1.9rem}
 .sv-mt5 .sv-key.eq,#pad .sv-pad:has([data-k="("]) .sv-key.eq{grid-row:auto}

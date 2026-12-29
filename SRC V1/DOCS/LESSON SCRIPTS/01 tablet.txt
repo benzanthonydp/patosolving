@@ -3,10 +3,12 @@
 [1] How many tablets or capsules. That's exactly our question.
 [2] Here's the formula, and it's really just a sentence. What was ordered, over what you have, times how much that comes in. It stays on top the whole time, and it fills in while you type.
 [3] The box with the light is what the doctor ordered. Seven hundred fifty.
-[4] On to the next box.
-[5] Now look at the label. One tablet has two hundred fifty.
-[6] That's for one tablet, and the one is already there for you. So let's get the answer.
-[7] Three tablets. But don't stop there. Look at it and ask, does this make sense? Two fifty, five hundred, seven fifty. Yes. It does.
-[8] Now let's see how we got there.
-[9] Every step is written down. If your teacher asks you why it's three, this is your answer.
+[4] Look at the keys for a moment. They sit where they sit on every calculator you know. The C clears the whole box, and the one above it takes away only the last number.
+[5] On to the next box.
+[6] Now look at the label. One tablet has two hundred fifty.
+[7] And next to it is the unit. It has its own button. If the label says grams and not milligrams, you change it there. Ours says milligrams, so we leave it.
+[8] That's for one tablet, and the one is already there for you. So let's get the answer.
+[9] Three tablets. But don't stop there. Look at it and ask, does this make sense? Two fifty, five hundred, seven fifty. Yes. It does.
+[10] Now let's see how we got there.
+[11] Every step is written down. If your teacher asks you why it's three, this is your answer.
 [z] Ordered, over what you have, times what it comes in. You'll use that one more than any other. And if the answer ever looks strange, like twelve tablets, stop and read the order again. Next, let's read those steps properly.

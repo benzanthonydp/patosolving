@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 """Generates all Android mipmap icons (legacy, round, adaptive foreground) from the web icon (TOOLS/MAKE_WEB_ICONS.py)."""
-import json
 import os
-import re
 from PIL import Image, ImageDraw
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,15 +32,12 @@ for dpi, k in (("mdpi", 1), ("hdpi", 1.5), ("xhdpi", 2), ("xxhdpi", 3), ("xxxhdp
     put(fg, RES, d, "ic_launcher_fg.png")
 
 # The update notice: a small white duck (Android uses only its shape) and the icon in color
-_, w, h, paths = json.loads(re.search(r"const DUCKS = (\[.*?\]);", open(os.path.join(S, "PARTS", "duck.js"), encoding="utf-8").read(), re.S)[1])[0]
-shape = Image.new("L", (max(w, h) + 2,) * 2, 0)
-ox, oy = (shape.width - w) // 2, (shape.height - h) // 2
-for color, path in paths:
-    c = color.lstrip("#")
-    c = "".join(x * 2 for x in c) if len(c) == 3 else c
-    light = sum(int(c[i:i + 2], 16) for i in (0, 2, 4)) > 240  # the dark lines stay open, so it still reads as a duck
-    for x, y, n in re.findall(r"M(\d+) (\d+)h(\d+)", path):
-        ImageDraw.Draw(shape).rectangle((ox + int(x), oy + int(y), ox + int(x) + int(n) - 1, oy + int(y)), fill=255 if light else 0)
+duck = Image.open(os.path.join(S, "TOOLS", "DUCK.png")).convert("RGBA").resize((24, 25), Image.NEAREST).crop((0, 0, 24, 24))
+shape = Image.new("L", (26, 26), 0)
+for x in range(24):
+    for y in range(24):
+        r, g, b, a = duck.getpixel((x, y))
+        if a > 200 and r + g + b > 240: shape.putpixel((x + 1, y + 1), 255)  # the dark lines stay open, so it still reads as a duck
 big = shape.resize((shape.width * 16,) * 2, Image.NEAREST)
 for dpi, px in (("mdpi", 24), ("hdpi", 36), ("xhdpi", 48), ("xxhdpi", 72), ("xxxhdpi", 96)):
     im = Image.new("RGBA", (px, px), (255, 255, 255, 0))
