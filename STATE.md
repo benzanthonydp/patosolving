@@ -28,5 +28,6 @@ The total redesign, after four draft looks (`SRC V1/DOCS/DRAFTS/`): Home in Pato
 - Not tested: real phones; a nurse reading the 35 titles and the 15 HOLD texts.
 
 ## Open
+- The three dots of the tour and tutorials open a sheet that slides up. Benz (12-29-2026) wants the gooey menu there, like PatoCOPAR. Draft first. Everything else stays a sheet.
 - Reported, not changed: in the math files the oxytocin alert says "resting tone < 60 sec"; some drill titles and Steps use expert words.
 - Tutorial voices are not recorded; the scripts are in `SRC V1/DOCS/LESSON SCRIPTS/`.
