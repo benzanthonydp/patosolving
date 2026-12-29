@@ -17,7 +17,7 @@ Offline nursing calculator and practice app, for Android and as a web app. It lo
 
 ## Commands (from `PATOSOLVING\`)
 - Build: `python -B "SRC V1\PARTS\build.py" --install`
-- Tests in `SRC V1\TESTS\`, run with `node`: `math_audit.mjs`, `calc.test.mjs`, `words.test.mjs`, `verify_round.mjs`, `verify_200.mjs`, `calc_ui.mjs [engines] [WxH,..] [calculators]` (77 examples typed by touch), `lessons.mjs [engines] [WxH,..] [ids|more]`, `sizes.mjs engine part/parts [WxH,..]` (every screen on 60 sizes; run it in 6 parts, about 3 minutes). Engines: `chromium`, `webkit` (Safari's). Independent ones can run at the same time, about 4 at once.
+- Tests in `SRC V1\TESTS\`, run with `node`: `math_audit.mjs`, `calc.test.mjs`, `words.test.mjs`, `verify_round.mjs`, `verify_200.mjs`, `calc_ui.mjs [engines] [WxH,..] [calculators]` (77 examples typed by touch), `lessons.mjs [engines] [WxH,..] [ids|more]`, `sizes.mjs engine part/parts [WxH,..]` (every screen on 60 sizes; run it in 6 parts, about 3 minutes). `styles.mjs`: `build.py` leaves out the shared styles that no page here uses, this checks that none is missed; run it after every new page or name. `speed.mjs`: every touch with a 6 times slower processor, run it alone. Engines: `chromium`, `webkit` (Safari's). Independent ones can run at the same time, about 4 at once.
 - Android with a throwaway key, for the emulator: `python -B "SRC V1\SHELL\SOLVING_SHELL78\SIGN_SOLVING_SHELL78.py" 2.0.1 3 --test FOLDER`
 - Code map: `graphify update "SRC V1"`, then `graphify query "<question>"` from `SRC V1\`
 

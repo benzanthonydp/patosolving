@@ -25,7 +25,7 @@ ROOT = os.path.dirname(S)
 rd = lambda p: open(p, encoding="utf-8", newline="").read()
 wr = lambda p, s: open(p, "w", encoding="utf-8", newline="").write(s)
 
-APP_VERSION = "2.0.1"
+APP_VERSION = "2.0.2"
 SHELL_MIN = 3  # 2.0.1 has a new icon: one full install
 APK_LINK = "https://benzanthonydp.github.io/patosolving/patosolving.apk"
 OTA_LINK = "https://benzanthonydp.github.io/patosolving/pato.bin"
@@ -118,6 +118,64 @@ def older_engine(t):
     return "".join(out) + t[i:]
 
 
+BODY = '''<div class="wrap"><header id="appbar" class="appbar"></header><main id="view"></main></div>
+<div id="pad" hidden></div><nav id="tabbar" aria-label="App"></nav>
+<button type="button" id="fab-add" hidden aria-label="Tools"></button>
+<div id="island-host" aria-live="polite"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="sheet-root"></div><div id="gate-root"></div><div id="wel-root"></div>
+'''
+
+
+def used_only(t, code):
+    """The styles shared with PatoCOPAR also dress pages that are not here (clients, tally, map ..). A rule goes when one of its class or id names is nowhere in the code,
+    also not as the start or the end of a name that the code puts together. The shared files stay as they are. TESTS/styles.mjs looks for a rule that is missed."""
+    # shortcut: names joined from three or more pieces are not seen, use styles.mjs after a new page
+    starts = {m for m in re.findall(r"([A-Za-z_][\w-]*)(?=\$\{|[\"'`]\s*\+)", code)}
+    ends = {m for m in re.findall(r"(?:\}|\+\s*[\"'`])([\w-]{3,})", code)}
+    known = {}
+
+    def used(n):
+        if n not in known:
+            known[n] = n in code or n.rstrip("0123456789") in starts or any(len(p) > 1 and n.startswith(p) for p in starts) or any(n.endswith(e) for e in ends)
+        return known[n]
+
+    def alive(sel):
+        plain = re.sub(r":(?:not|is|where|has)\((?:[^()]|\([^()]*\))*\)", "", re.sub(r"/\*.*?\*/", "", sel, flags=re.S))
+        return any(all(used(n) for n in re.findall(r"[.#]([A-Za-z_][\w-]*)", one)) for one in plain.split(","))
+
+    def walk(x):
+        out, i = [], 0
+        while (j := x.find("{", i)) >= 0:
+            d, k = 1, j + 1
+            while d:
+                d += {"{": 1, "}": -1}.get(x[k], 0)
+                k += 1
+            sel, inner = x[i:j], x[j + 1:k - 1]
+            name = sel.strip()
+            if name.startswith(("@media", "@supports")):
+                inner = walk(inner)
+                if inner.strip():
+                    out.append(sel + "{" + inner + "}")
+            elif name.startswith("@") or alive(sel):
+                out.append(x[i:k])
+            else:
+                gone.append(name)
+            i = k
+        return "".join(out) + x[i:]
+
+    gone = []
+    t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+    small = walk(t)
+    print("styles: %d of %d KB, %d rules left out" % (len(small) // 1024, len(t) // 1024, len(gone)))
+    if "--gone" in sys.argv:
+        with open(sys.argv[sys.argv.index("--gone") + 1], "w", encoding="utf-8") as f:
+            json.dump(gone, f)
+    return small
+
+
+if "--all-styles" not in sys.argv:
+    css = used_only(css, re.sub(r"base64,[\w+/=]+", "", js + "".join(rd(os.path.join(N, "web", f)) for f in ("web.js", "lock-loader.js"))) + BODY)
 css = older_engine(css)
 head = (
     '<!doctype html><html lang="en" data-theme="light" data-accent="sorrel"><head><meta charset="utf-8">'
@@ -128,13 +186,7 @@ head = (
     '<script>try{var s=JSON.parse(localStorage.getItem("psolv_settings_v1"))||{},d=document.documentElement;d.dataset.theme=s.theme==="dark"?"dark":"light";if(/^[a-z0-9-]+$/.test(s.accent||""))d.dataset.accent=s.accent}catch(e){}</script>'
     f'<style>#sk0{{position:fixed;inset:0;z-index:999;background:var(--cream,#f7f5ef)}}\n{css}\n</style></head><body><div id="sk0"></div>\n'
 )
-body = f'''<div class="wrap"><header id="appbar" class="appbar"></header><main id="view"></main></div>
-<div id="pad" hidden></div><nav id="tabbar" aria-label="App"></nav>
-<button type="button" id="fab-add" hidden aria-label="Tools"></button>
-<div id="island-host" aria-live="polite"></div>
-<div id="toast" role="status" aria-live="polite"></div>
-<div id="sheet-root"></div><div id="gate-root"></div><div id="wel-root"></div>
-<script>
+body = BODY + f'''<script>
 (function(){{
 "use strict";
 {js}

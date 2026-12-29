@@ -3,6 +3,12 @@
 Updated: 12-29-2026
 **Live: 2.0.1** (web and Android, version code 3, shellMin 3), https://benzanthonydp.github.io/patosolving/. Benz said "push it live" on 12-29-2026. That OK was for this one release.
 
+## 2.0.2, not published (local branch `v202`, code 4, shellMin 3: a quick update)
+- Speed (Benz, 12-29-2026). All of PatoStudy's smooth fixes that apply were already in 2.0.0 (button first, light cascade, wave as one animation, sheets that rest what is behind). New: `build.py` leaves out 3,214 shared rules that no page here can use, 315 of 685 KB. The shared files are unchanged.
+- Measured with a 6 times slower processor: the first picture 0.96 to 0.80 seconds, a tap 76 to 74 ms on average.
+- Looked at, nothing to fix: on the emulator the first drawing takes about 4 seconds. One word on an empty page takes 2.5, and PatoCOPAR and PatoStudy have the same: the emulator has no real graphics chip. Do not search there again.
+- Next: Benz's OK, then `CLAUDE.md`, Release.
+
 ## What 2.0.1 is (one full install, because the logo is in the Android part)
 - First start: Welcome, then the tour page, "Not now" leads to Home. No Edit details any more (Benz, 12-29-2026).
 - All screens checked on 60 sizes (30 devices, upright and sideways, 260x512 to 2560x1440) in both engines with the new `TESTS/sizes.mjs`. Fixed: keypad at the side was cut on low screens (Basic math on 480x320), flip phone covers, long names at 360 wide, the tour page on big screens. Patch notes said "Not out yet" for 2.0.0.

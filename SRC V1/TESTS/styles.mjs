@@ -1,0 +1,14 @@
+// build.py leaves out the styles that no page here can use. This walks every screen in 4 layouts, light and dark, and notes every class and id that is ever on the page, also for a moment: no rule that was left out may fit. node styles.mjs
+import { execFileSync } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { serve, launch, phone, sl, many, report } from './pw.mjs';
+const { ok, end } = report(), D = fs.mkdtempSync(path.join(os.tmpdir(), 'psolv-st-')), F = path.join(D, 'a.html'), J = path.join(D, 'g.json'); execFileSync('python', ['-B', path.join(import.meta.dirname, '../PARTS/build.py'), '--test', F, '--gone', J], { stdio: 'pipe' }); const url = await serve(F), gone = JSON.parse(fs.readFileSync(J, 'utf8')), b = await launch('chromium'), seen = new Set();
+const L = [[393, 852, 'di', 54, 24, 0, 0], [852, 393, 'di', 10, 18, 56, 24], [1280, 800, 'flat', 20, 16, 0, 0], [320, 568, 'flat', 20, 10, 0, 0]];
+await many(L, 4, async ([w, h, ...hw]) => {
+  const g = await phone(b, url, w, h, { seed: { psolv_settings_v1: JSON.stringify({ asked: 1, toured: 1 }) } });
+  await g.evaluate(() => { const s = window.__seen = new Set(), add = e => { if (e.id) s.add(e.id); if (e.classList) e.classList.forEach(c => s.add(c)); }, all = e => { add(e); e.querySelectorAll && e.querySelectorAll('*').forEach(add); }; all(document.documentElement); new MutationObserver(l => l.forEach(m => m.type === 'attributes' ? (add(m.target), m.attributeName === 'class' && String(m.oldValue || '').split(/\s+/).forEach(c => c && s.add(c))) : m.addedNodes.forEach(n => n.nodeType === 1 && all(n)))).observe(document, { subtree: true, childList: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'id'] }); });
+  await g.evaluate(a => window.__draftApi.setHardware(...a), hw); const st = await g.evaluate(() => window.__draftApi.states ? window.__draftApi.states() : []); if (w === 393) ok('the list of screens', st.length > 50, st.length);
+  for (const dark of [false, true]) { await g.evaluate(d => window.__draftApi.setDark(d), dark); for (const s of st) { await g.evaluate(x => window.__draftApi.jump(x), s); await sl(170); } }
+  await g.evaluate(() => { window.__draftApi.testIsland(); }); await sl(700); await g.evaluate(() => window.__draftApi.jump('home')); await g.locator('#theme-btn').tap(); await sl(1500);
+  (await g.evaluate(() => [...window.__seen])).forEach(x => seen.add(x)); ok(`${w}x${h}: no errors`, !g.errs.length, g.errs[0] || 'quiet'); await g.context().close();
+});
+await b.close(); fs.rmSync(D, { recursive: true, force: true }); const bad = gone.filter(sel => sel.replace(/:(?:not|is|where|has)\((?:[^()]|\([^()]*\))*\)/g, '').split(',').some(o => (o.match(/[.#]([A-Za-z_][\w-]*)/g) || []).every(n => seen.has(n.slice(1)))));
+ok(`${gone.length} rules left out, ${seen.size} names seen: none of them fits`, !bad.length, bad.slice(0, 12).join(' | ')); end();

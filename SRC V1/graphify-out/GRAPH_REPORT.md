@@ -1,17 +1,17 @@
 # Graph Report - SRC V1  (2026-12-29)
 
 ## Corpus Check
-- 89 files · ~254,678 words
+- 91 files · ~255,907 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: .xml 7, .woff2 2, .webmanifest 1)
 
 ## Summary
-- 1489 nodes · 3032 edges · 56 communities (44 shown, 12 thin omitted)
+- 1509 nodes · 3073 edges · 59 communities (47 shown, 12 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 108 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `37b65d62`
+- Built from commit: `a6d77a65`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -63,8 +63,11 @@
 - PARTS/lessons.js
 - README.md
 - PARTS 2.0.0/calc.test.mjs
-- lessons.mjs
-- PARTS 2.0.0/calc.test.mjs
+- exam
+- styles.mjs
+- sl
+- renderRun
+- renderProfile
 - PARTS/draft_api.js
 - CAPTURE_VERIFY_DRAFT_200.mjs
 - PARTS/duck.js
@@ -88,15 +91,15 @@
   PARTS/build.py → DOCS/DRAFTS/PARTS 2.0.0/mk_app.py
 - `web_folder()` --calls--> `rd()`  [INFERRED]
   PARTS/build.py → DOCS/DRAFTS/PARTS 2.0.0/mk_app.py
+- `WAVE` --indirect_call--> `setTheme()`  [INFERRED]
+  DOCS/DRAFTS/PARTS 2.0.0/sol2.js → DOCS/ARCHIVE/PARTS 1.0.0/slv1.js
 - `cut()` --calls--> `logo()`  [INFERRED]
-  SHELL/MAKE_ICONS.py → TOOLS/MAKE_WEB_ICONS.py
-- `cut()` --calls--> `safe()`  [INFERRED]
   SHELL/MAKE_ICONS.py → TOOLS/MAKE_WEB_ICONS.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (56 total, 12 thin omitted)
+## Communities (59 total, 12 thin omitted)
 
 ### Community 0 - "PARTS 2.0.0/sol5.js"
 Cohesion: 0.08
@@ -108,7 +111,7 @@ Nodes (66): buzz(), back(), boot(), CL_AN, CL_CROP, CL_TABS, clearViewEdgeDrag()
 
 ### Community 2 - "PARTS 2.0.0/sol8.js"
 Cohesion: 0.06
-Nodes (52): buzz(), back(), checkUpdate(), deepNow(), DO, drawTabs(), ED, edAsk() (+44 more)
+Nodes (48): buzz(), renderDrills(), renderRef(), back(), checkUpdate(), deepNow(), DO, drawTabs() (+40 more)
 
 ### Community 3 - "PARTS/sol5.js"
 Cohesion: 0.07
@@ -119,12 +122,12 @@ Cohesion: 0.09
 Nodes (55): activeCalcInputs, activeCalcLint, bishopDilationBucket(), bishopEffBucket(), buildDefaultInputs(), CALC_ROUTE, CALC_TABS, clearStaleOnEdit() (+47 more)
 
 ### Community 5 - "PARTS 2.0.0/sol6.js"
-Cohesion: 0.08
-Nodes (54): ansOf(), BN, check(), clkTx(), clock(), convKey(), convPad(), cur() (+46 more)
+Cohesion: 0.10
+Nodes (31): BN, clkTx(), clock(), convKey(), convPad(), daily(), K, kBox() (+23 more)
 
 ### Community 6 - "SIGN_SOLVING_SHELL78.py"
-Cohesion: 0.06
-Nodes (32): app(), app(), main(), names(), tabs(), tabs(), tabs(), main() (+24 more)
+Cohesion: 0.05
+Nodes (36): app(), app(), main(), names(), tabs(), tabs(), tabs(), main() (+28 more)
 
 ### Community 7 - "verify_round.mjs"
 Cohesion: 0.13
@@ -239,11 +242,11 @@ Cohesion: 0.08
 Nodes (22): CALC_IDS, CONV_UNITS, F, findCalcs(), GROUPS, GRP_OF, HAY, HOLDS (+14 more)
 
 ### Community 41 - "pw.mjs"
-Cohesion: 0.14
-Nodes (17): A, { ok, end }, sizes, EXE, launch(), many(), phone(), pw (+9 more)
+Cohesion: 0.10
+Nodes (21): A, { ok, end }, sizes, A, D, dark, f, { ok, end } (+13 more)
 
 ### Community 44 - "verify_200.mjs"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (19): APP, build(), engs, leak, locked, mf, node(), { ok, end } (+11 more)
 
 ### Community 45 - "PARTS/lessons.js"
@@ -254,21 +257,33 @@ Nodes (15): LESSONS, LP, see(), tBack(), tDrill(), tKey(), tMenuIt(), tNum() (+7
 Cohesion: 0.15
 Nodes (10): all, bad, codes, src, W, all, bad, codes (+2 more)
 
-### Community 50 - "lessons.mjs"
-Cohesion: 0.25
-Nodes (7): A, D, dark, f, { ok, end }, shots, sizes
+### Community 50 - "exam"
+Cohesion: 0.31
+Nodes (13): check(), cur(), exam(), finishRun(), gradeOf(), pickTrap(), RKEYS(), runDraw() (+5 more)
 
-### Community 51 - "PARTS 2.0.0/calc.test.mjs"
-Cohesion: 0.29
-Nodes (6): bad, js, N, out, P, w
+### Community 51 - "styles.mjs"
+Cohesion: 0.20
+Nodes (8): bad, D, F, gone, J, L, { ok, end }, seen
+
+### Community 53 - "sl"
+Cohesion: 0.31
+Nodes (7): phone(), sl(), met(), ot, step(), t00, jump()
+
+### Community 54 - "renderRun"
+Cohesion: 0.32
+Nodes (8): ansOf(), fbHTML(), renderResult(), renderRun(), revSheet(), trapT(), whyOf(), wrongs()
+
+### Community 55 - "renderProfile"
+Cohesion: 0.33
+Nodes (6): edPhotoUI(), face(), prow(), renderEdit(), renderProfile(), vrow()
 
 ### Community 61 - "PARTS/draft_api.js"
 Cohesion: 0.29
 Nodes (3): fillC(), jCalc(), STATES
 
 ### Community 65 - "CAPTURE_VERIFY_DRAFT_200.mjs"
-Cohesion: 0.14
-Nodes (9): [k, of], [mode, arg, part = '0/1', L2, LK = '3'], SHOTS, bad, js, N, out, P (+1 more)
+Cohesion: 0.10
+Nodes (15): [k, of], [mode, arg, part = '0/1', L2, LK = '3'], SHOTS, bad, js, N, out, P (+7 more)
 
 ### Community 74 - "PARTS/duck.js"
 Cohesion: 0.40
@@ -281,16 +296,16 @@ Nodes (3): CPX, DOC, DUCKS
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `setTheme()` connect `runThemeRipple` to `slv1.js`, `PARTS 2.0.0/sol2.js`, `PARTS/sol2.js`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+  _High betweenness centrality (0.063) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `showScreen()` (e.g. with `renderBuddyStudio()` and `renderProfile()`) actually correct?**
   _`showScreen()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `PARTS 2.0.0/sol5.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07552159858947988 - nodes in this community are weakly interconnected._
 - **Why does `WAVE` connect `PARTS 2.0.0/sol2.js` to `runThemeRipple`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
+  _High betweenness centrality (0.059) - this node is a cross-community bridge._
 - **Should `slv5.js` be split into smaller, more focused modules?**
   _Cohesion score 0.05352112676056338 - nodes in this community are weakly interconnected._
 - **Why does `buzz()` connect `slv5.js` to `slv1.js`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Should `PARTS 2.0.0/sol8.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.05974025974025974 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06259426847662142 - nodes in this community are weakly interconnected._
