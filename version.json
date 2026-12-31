@@ -1,8 +1,8 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "shellMin": 3,
   "apk": "https://benzanthonydp.github.io/patosolving/patosolving.apk",
-  "apkSha": "4f6f171c929c05b124afd187531a3515d3bc023843909ef859428389bf09f534",
+  "apkSha": "806eb9f7f436105e28ca48d393fa2ddda654ac5c14e8642b16d2d46faf5844df",
   "ota": "https://benzanthonydp.github.io/patosolving/pato.bin",
-  "otaSha": "32a49d87be24787312a00198fb6aac56b4ffea60abd41063611e8bd22841b5dc"
+  "otaSha": "f211b0b64b1481741f7edfc926e3c2a66509802ca7e62eaf48fe62aac41a1aab"
 }
