@@ -1,5 +1,5 @@
 /* PatoSolving service worker: offline app cache; never caches .apk, pato.bin, or version.json */
-const CACHE = "patosolving-v2.2.0-0c5430c341";
+const CACHE = "patosolving-v2.2.1-ce6d168ea4";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
